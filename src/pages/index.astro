@@ -13,11 +13,13 @@ import { SITE_URL } from '../consts';
 const sortedPrompts = [...prompts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 const sortedBlogPosts = [...blogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
+const metaDescription = `${prompts.length}+ enterprise-grade AI prompts for HR, marketing, SEO, course creation, and SaaS dev. Search, copy, and deploy — free.`;
+
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'AI Prompting Playbook',
-  description: 'Enterprise-grade AI prompts across every niche. Search, copy, and deploy with confidence.',
+  description: metaDescription,
   url: SITE_URL,
   potentialAction: {
     '@type': 'SearchAction',
@@ -29,7 +31,7 @@ const schema = JSON.stringify({
 
 <Layout
   title="Enterprise-Grade AI Prompting Playbook"
-  description="Search, copy, and deploy prompts across niches. Enterprise-grade AI prompts for HR, marketing, course creators, SEO, and SaaS."
+  description={metaDescription}
   schema={schema}
 >
   <Hero

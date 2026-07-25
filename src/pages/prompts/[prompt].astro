@@ -23,11 +23,13 @@ const related = prompts
   .filter((p) => p.category === prompt.category && p.id !== prompt.id)
   .slice(0, 3);
 
+const metaDescription = prompt.metaDescription || prompt.description;
+
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: prompt.title,
-  description: prompt.description,
+  description: metaDescription,
   about: {
     '@type': 'Thing',
     name: prompt.tags.join(', '),
@@ -38,7 +40,7 @@ const schema = JSON.stringify({
 
 <Layout
   title={prompt.title}
-  description={prompt.description}
+  description={metaDescription}
   canonical={`${SITE_URL}/prompts/${prompt.slug}`}
   schema={schema}
   ogType="article"

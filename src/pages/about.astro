@@ -4,16 +4,27 @@ import { SITE_URL } from '../consts';
 
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  name: 'About AI Prompting Playbook',
-  description: 'Our mission to provide enterprise-grade AI prompts across every niche.',
-  url: `${SITE_URL}/about`,
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      name: 'About AI Prompting Playbook',
+      description: 'Learn about the AI Prompting Playbook — our mission, founder Mrittunjoy Das, and approach to enterprise-grade AI prompting.',
+      url: `${SITE_URL}/about`,
+      mainEntity: {
+        '@type': 'Person',
+        name: 'Mrittunjoy Das',
+        jobTitle: 'Founder & Creator',
+        knowsAbout: ['Prompt Engineering', 'SEO Strategy', 'Financial Software', 'Web Development'],
+        sameAs: ['https://taxdebtwealthsuite.com']
+      }
+    }
+  ]
 });
 ---
 
 <Layout
   title="About"
-  description="Learn about the AI Prompting Playbook — our mission, vision, and approach to enterprise-grade AI prompting."
+  description="Learn about the AI Prompting Playbook — our mission, founder Mrittunjoy Das, and approach to enterprise-grade AI prompting."
   canonical={`${SITE_URL}/about`}
   schema={schema}
 >
@@ -21,7 +32,7 @@ const schema = JSON.stringify({
     <div class="text-center">
       <span class="inline-block rounded-full bg-violet/20 px-3 py-1 text-xs font-medium text-violet-soft font-mono">About</span>
       <h1 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-        Our <span class="gradient-text">Mission</span>
+        Our <span class="gradient-text">Mission & Story</span>
       </h1>
     </div>
 
@@ -37,6 +48,19 @@ const schema = JSON.stringify({
         HR, marketing, education, SEO, or software development, you will find prompts that save you hours of trial 
         and error.
       </p>
+
+      <div class="my-10 rounded-xl border border-link/20 bg-surface/80 p-6 sm:p-8 backdrop-blur-sm shadow-lg">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-link/10 text-link font-bold text-lg font-mono">MD</span>
+          <div>
+            <h2 class="text-xl font-semibold text-canvas">Mrittunjoy Das</h2>
+            <p class="text-xs font-mono text-link">Founder & Creator</p>
+          </div>
+        </div>
+        <p class="text-sm text-body leading-relaxed">
+          The AI Prompting Playbook was created and is actively curated by <strong>Mrittunjoy Das</strong>. Mrittunjoy also built and runs <a href="https://taxdebtwealthsuite.com" target="_blank" rel="noopener noreferrer" class="text-link underline hover:text-link-deep transition-colors">TaxDebtWealthSuite.com</a>, a specialized financial calculator platform. He engineered this prompt library using the same SEO-first, niche-focused approach—ensuring every prompt delivers high-value, production-ready outputs for real-world professional workflows.
+        </p>
+      </div>
 
       <h2 class="text-xl font-semibold text-canvas">Why We Built This</h2>
       <p>

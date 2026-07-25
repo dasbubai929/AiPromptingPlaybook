@@ -4,6 +4,7 @@ import CategoryTabs from '../../components/CategoryTabs.astro';
 import PromptGrid from '../../components/PromptGrid.astro';
 import { categories } from '../../data/categories';
 import { prompts } from '../../data/prompts';
+import { categoryContentMap } from '../../data/category-content';
 import { SITE_URL } from '../../consts';
 
 export async function getStaticPaths() {
@@ -24,6 +25,8 @@ const categoryPrompts = [...prompts]
   .filter((p) => p.category === category.id)
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
+const content = categoryContentMap[category.id];
+
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -39,7 +42,7 @@ const schema = JSON.stringify({
   canonical={`${SITE_URL}/category/${category.slug}`}
   schema={schema}
 >
-  <section class="relative overflow-hidden py-20 sm:py-24">
+  <section class="relative overflow-hidden py-16 sm:py-20">
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 mesh-gradient opacity-[0.06] blur-3xl"></div>
     <div class="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
       <span class="text-4xl" aria-hidden="true">{category.icon}</span>
@@ -52,12 +55,47 @@ const schema = JSON.stringify({
 
   <CategoryTabs activeCategory={category.id} />
 
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="mb-6 flex items-center justify-between">
-      <p class="text-sm text-mute">
+  {content && (
+    <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="rounded-2xl bg-surface/60 border border-white/5 p-6 sm:p-10 backdrop-blur-sm shadow-xl">
+        <div class="flex items-center gap-2 mb-6">
+          <span class="inline-block rounded-full bg-link/10 px-3 py-1 text-xs font-mono font-medium text-link">
+            Category Guide & Playbooks
+          </span>
+        </div>
+
+        <div class="prose prose-invert max-w-none space-y-4 text-sm leading-relaxed text-body sm:text-base">
+          {content.introParagraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+
+        <div class="mt-8 rounded-xl border border-link/20 bg-link/5 p-5 sm:p-6">
+          <div class="flex items-center gap-2 text-link font-semibold text-sm sm:text-base mb-2">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+            How to Use These Prompts
+          </div>
+          <p class="text-xs sm:text-sm text-heading leading-relaxed">
+            {content.howToUseSteps}
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div class="mb-6 flex items-center justify-between border-b border-white/5 pb-4">
+      <div>
+        <h2 class="text-xl font-semibold text-heading">Featured {category.name} Playbooks</h2>
+        <p class="text-xs text-mute mt-1">Ready-to-deploy prompts designed for real-world workflows</p>
+      </div>
+      <p class="text-sm font-mono text-mute">
         {categoryPrompts.length} prompt{categoryPrompts.length !== 1 ? 's' : ''} available
       </p>
     </div>
     <PromptGrid prompts={categoryPrompts} />
   </section>
 </Layout>
+
