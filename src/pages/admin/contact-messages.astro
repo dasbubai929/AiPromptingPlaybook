@@ -9,6 +9,7 @@ import { CONTACT_FORM } from '../../lib/store';
 const adminPass = import.meta.env.ADMIN_PASS || process.env.ADMIN_PASS || 'default-secret-change-me';
 
 let isAuthenticated = false;
+let loginError = '';
 
 // Check cookie
 const authCookie = Astro.cookies.get('admin_auth');
@@ -23,11 +24,14 @@ if (Astro.request.method === 'POST') {
   
   if (action === 'logout') {
     Astro.cookies.delete('admin_auth', { path: '/' });
-    isAuthenticated = false;
+    return Astro.redirect(Astro.url.pathname);
   } else if (action === 'login') {
-    if (data.get('password') === adminPass) {
+    const passwordInput = data.get('password')?.toString();
+    if (passwordInput === adminPass) {
       Astro.cookies.set('admin_auth', adminPass, { path: '/', httpOnly: true, maxAge: 60 * 60 * 24 });
-      isAuthenticated = true;
+      return Astro.redirect(Astro.url.pathname);
+    } else {
+      loginError = 'Invalid password. Please check your credentials and try again.';
     }
   } else if (isAuthenticated) {
     if (action === 'delete') {
@@ -47,6 +51,7 @@ if (Astro.request.method === 'POST') {
         keys.forEach(k => CONTACT_FORM.delete(k.toString()));
       }
     }
+    return Astro.redirect(Astro.url.pathname);
   }
 }
 
@@ -86,6 +91,11 @@ if (isAuthenticated) {
     {!isAuthenticated ? (
       <div class="mx-auto mt-16 max-w-sm rounded-xl border border-white/10 bg-white/5 p-8 shadow-xl">
         <h2 class="mb-6 text-center text-xl font-medium text-canvas">Admin Login</h2>
+        {loginError && (
+          <div class="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400 text-center font-medium">
+            {loginError}
+          </div>
+        )}
         <form method="POST" class="space-y-5">
           <input type="hidden" name="action" value="login" />
           <div>
@@ -99,7 +109,7 @@ if (isAuthenticated) {
               class="block w-full rounded-lg border border-white/10 bg-ink px-4 py-2 text-canvas placeholder:text-mute focus:border-link/50 focus:outline-none focus:ring-2 focus:ring-link/20" 
             />
           </div>
-          <button type="submit" class="w-full rounded-lg bg-canvas px-4 py-2 font-semibold text-ink transition-all hover:bg-white/90">
+          <button type="submit" class="w-full rounded-lg bg-canvas px-4 py-2 font-semibold text-ink transition-all hover:bg-white/90 cursor-pointer">
             Secure Login
           </button>
         </form>
