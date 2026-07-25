@@ -1,0 +1,19 @@
+name: Manual Deploy to Cloudflare
+on:
+  workflow_dispatch: # Enables the "Run workflow" button
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: "YOUR_PROJECT_NAME"
+          directory: "YOUR_BUILD_OUTPUT_DIRECTORY"
+          
