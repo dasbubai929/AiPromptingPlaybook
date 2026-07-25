@@ -20,7 +20,9 @@ if (!category) {
   return Astro.redirect('/404');
 }
 
-const categoryPrompts = prompts.filter((p) => p.category === category.id);
+const categoryPrompts = [...prompts]
+  .filter((p) => p.category === category.id)
+  .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
 const schema = JSON.stringify({
   '@context': 'https://schema.org',

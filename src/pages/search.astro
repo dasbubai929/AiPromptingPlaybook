@@ -11,13 +11,16 @@ import { categories } from '../data/categories';
 const initialQuery = Astro.url.searchParams.get('q') || '';
 const trimmedQuery = initialQuery.trim().toLowerCase();
 
+const sortedPrompts = [...prompts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+const sortedBlog = [...blogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
 const matchedPrompts = trimmedQuery
-  ? prompts.filter((p) =>
+  ? sortedPrompts.filter((p) =>
       p.title.toLowerCase().includes(trimmedQuery) ||
       p.description.toLowerCase().includes(trimmedQuery) ||
       p.tags.some((t) => t.toLowerCase().includes(trimmedQuery))
     )
-  : prompts;
+  : sortedPrompts;
 
 const matchedCodes = trimmedQuery
   ? allPromptCodes.filter((c) =>
@@ -29,12 +32,12 @@ const matchedCodes = trimmedQuery
   : allPromptCodes;
 
 const matchedBlog = trimmedQuery
-  ? blogPosts.filter((b) =>
+  ? sortedBlog.filter((b) =>
       b.title.toLowerCase().includes(trimmedQuery) ||
-      b.description.toLowerCase().includes(trimmedQuery) ||
+      b.excerpt.toLowerCase().includes(trimmedQuery) ||
       b.tags.some((t) => t.toLowerCase().includes(trimmedQuery))
     )
-  : blogPosts;
+  : sortedBlog;
 
 const totalResults = matchedPrompts.length + matchedCodes.length + matchedBlog.length;
 ---

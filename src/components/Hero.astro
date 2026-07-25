@@ -13,7 +13,7 @@ const { title, subtitle, showSearch = false } = Astro.props;
 const searchIndexData = JSON.stringify({
   prompts: prompts.map((p) => ({ title: p.title, slug: p.slug, category: p.category, description: p.description, tags: p.tags })),
   categories: categories.map((c) => ({ name: c.name, slug: c.slug, icon: c.icon })),
-  blog: blogPosts.map((b) => ({ title: b.title, slug: b.slug, description: b.description })),
+  blog: blogPosts.map((b) => ({ title: b.title, slug: b.slug, description: b.excerpt })),
 });
 ---
 

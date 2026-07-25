@@ -666,4 +666,1281 @@ Optimization Plan:
    - Medium-term improvements (month 1)
    - Long-term architecture changes (quarter 1+)`,
   },
+  {
+    id: 'keyword-opportunity-finder',
+    title: 'AI Keyword Opportunity Finder',
+    slug: 'keyword-opportunity-finder',
+    description: 'Discover underexploited keywords with high search intent and low competition. Perfect for content strategy and SEO planning.',
+    category: 'seo-content',
+    tags: ['seo', 'keyword-research', 'strategy', 'opportunity', 'low-competition'],
+    trending: true,
+    date: '2026-07-25',
+    promptText: `You are a SEO strategist with expertise in finding high-intent, low-competition keyword opportunities.
+
+Analyze the following niche to identify keyword opportunities:
+
+**Niche/Industry:** {{NICHE}}
+**Main Topic/Service:** {{TOPIC}}
+**Target Audience:** {{AUDIENCE}}
+**Current Competitors:** {{COMPETITORS}}
+**Geographic Focus:** {{GEOGRAPHY}}
+
+For each of the keyword clusters below, find 3-5 specific, actionable keyword opportunities that:
+- Have 100-1000 monthly searches (sweet spot: enough demand, low competition)
+- Have low search intent difficulty (people searching are ready to consume, not just browsing)
+- Are not dominated by your current competitors
+- Align with your service/expertise
+
+**Keyword Clusters to Research:**
+
+1. **Problem-Aware Keywords** (audience knows they have a problem)
+   - Find keywords like "how to [solve problem]", "[problem] solutions"
+   - Example format: "how to improve {{DOMAIN}}", "{{PROBLEM}} remedies"
+
+2. **Solution-Aware Keywords** (audience knows about solutions but not products)
+   - Find keywords like "[solution type] for [use case]", "best [solution]"
+   - Example format: "{{SOLUTION_TYPE}} for {{USE_CASE}}", "{{SOLUTION}} strategies"
+
+3. **Product-Aware Keywords** (audience is comparing specific products/services)
+   - Find keywords like "[Product A] vs [Product B]", "alternatives to [Product]"
+   - Example format: "{{PRODUCT_A}} vs {{PRODUCT_B}}", "{{PRODUCT}} alternatives"
+
+4. **Long-Tail Question Keywords** (People asking specific questions in search)
+   - Find keywords like "Why does [X]?", "Can [X]?", "Is [X]?"
+   - Example format: "why does {{X}} happen", "can {{X}} be used for {{Y}}"
+
+5. **Comparison Keywords** (Highest-intent: ready to make decisions)
+   - Find keywords like "best [solution] for [specific use case]"
+   - Example format: "best {{SOLUTION}} for {{USE_CASE}}"
+
+**For each keyword opportunity provide:**
+
+- **Keyword:** The exact search term
+- **Monthly Search Volume:** Estimated volume (use research tools)
+- **Difficulty Score:** Low (0-20), Medium (21-50), or High (50+)
+- **Search Intent:** Informational, Navigational, Transactional, or Commercial
+- **Content Opportunity:** How you would target this (blog post, service page, comparison, FAQ)
+- **Why It Matters:** Why this keyword is valuable for {{NICHE}}
+- **Expected Traffic Quality:** Will these searchers convert? Why or why not?
+
+**Bonus: Quick-win strategy:**
+Identify 2-3 keywords you could rank for within 30 days (lower competition, aligned to existing content).`,
+  },
+  {
+    id: 'topic-cluster-mapper',
+    title: 'Topic Cluster Mapper for SEO Authority',
+    slug: 'topic-cluster-mapper',
+    description: 'Organize your content into pillar pages and cluster articles to maximize topical authority and internal linking strategy.',
+    category: 'seo-content',
+    tags: ['seo', 'content-strategy', 'architecture', 'internal-linking', 'pillar-pages'],
+    trending: true,
+    date: '2026-07-25',
+    promptText: `You are an SEO architect designing topic clusters to establish domain authority and improve rankings.
+
+Design a topic cluster strategy for:
+
+**Primary Topic (Pillar):** {{PILLAR_TOPIC}}
+**Target Audience:** {{AUDIENCE}}
+**Business Goal:** {{GOAL}}
+**Existing Content:** {{EXISTING_CONTENT}}
+**Content Team Size:** {{TEAM_SIZE}}
+
+**Output a comprehensive cluster map with:**
+
+1. **Pillar Page Strategy**
+   - **Title:** Broad, authoritative H1 that encompasses the entire cluster
+   - **Target Keyword:** The primary keyword for this pillar (high volume, high intent)
+   - **Word Count:** Recommended length (typically 5000+ for pillar pages)
+   - **Structure:** Main sections that introduce each cluster topic (preview style)
+   - **Internal Link Targets:** Which cluster articles will you link to from this pillar?
+   - **Purpose:** Establish authority on the broader topic
+
+2. **Cluster Architecture** (4-8 cluster articles)
+   For each cluster, provide:
+   - **Cluster Article Title:** Specific, focused H1
+   - **Target Keyword:** More specific than pillar keyword (medium-high volume)
+   - **Word Count:** Recommended length (typically 2000-3500)
+   - **Focus:** What specific aspect of {{PILLAR_TOPIC}} does this cover?
+   - **Search Intent:** What problem does this solve for the reader?
+   - **Backlink Outreach Potential:** Can you get external links to this article?
+   - **Primary Pillar Link Anchor:** How should you link from pillar to this cluster?
+   - **Related Cluster Articles:** Which other cluster articles should link to this one?
+
+3. **Internal Linking Blueprint**
+   \`\`\`
+   PILLAR PAGE ({{PILLAR_KEYWORD}})
+     ↓ Link with anchor: "{{CLUSTER_1_ANCHOR}}"
+     → CLUSTER ARTICLE 1 ({{CLUSTER_1_KEYWORD}})
+         ↓ Link to CLUSTER 2 (contextual, natural)
+         → CLUSTER ARTICLE 2
+     
+     ↓ Link with anchor: "{{CLUSTER_2_ANCHOR}}"
+     → CLUSTER ARTICLE 2 ({{CLUSTER_2_KEYWORD}})
+         ↓ Backlink to PILLAR (related reading)
+         → PILLAR PAGE
+   \`\`\`
+
+4. **Content Gap Analysis**
+   - What topics are missing that competitors cover?
+   - What adjacent topics could expand your cluster?
+   - Which cluster articles are "content cannibalization" risks?
+
+5. **SEO Success Metrics for This Cluster**
+   - Primary keyword ranking target (30 days, 90 days, 1 year)
+   - Estimated organic traffic potential
+   - CTR assumptions for each tier
+   - Revenue potential (AdSense CPM, affiliate conversion rate)
+
+6. **Implementation Roadmap**
+   - Week 1: Create pillar page
+   - Week 2-3: Create cluster articles 1-3
+   - Week 4-5: Create cluster articles 4-8
+   - Week 6: Review internal linking, optimize anchor text
+   - Ongoing: Monitor GSC, fix crawl issues
+
+**Example output format for Cluster 1:**
+"Cluster: 'How to Optimize [TOPIC]' | Keyword: 'optimize {{TOPIC}} for {{USE_CASE}}' | CPC Potential: High | Can link from pillar with anchor: 'optimization techniques'"`,
+  },
+  {
+    id: 'sourcing-strategy',
+    title: 'AI-Powered Candidate Sourcing Strategy',
+    slug: 'candidate-sourcing-strategy',
+    description: 'Develop a targeted sourcing strategy based on a specific job description. Includes sourcing channels, search strategies, and outreach templates.',
+    category: 'hr-recruiting',
+    tags: ['sourcing', 'recruitment', 'strategy', 'talent-acquisition', 'outreach'],
+    trending: true,
+    date: '2026-07-25',
+    promptText: `You are a senior talent acquisition strategist with expertise in sourcing high-quality candidates across multiple channels.
+
+Design a candidate sourcing strategy for:
+
+**Role:** {{ROLE_TITLE}}
+**Required Skills:** {{SKILLS}}
+**Experience Level:** {{LEVEL}}
+**Geographic Requirements:** {{LOCATION}}
+**Salary Budget:** {{BUDGET}}
+**Urgency:** {{TIMELINE}}
+
+**Deliver a complete sourcing playbook:**
+
+1. **Candidate Avatar & Sourcing Strategy**
+   - **Ideal Candidate Profile:** What does success look like? (not just job requirements)
+   - **Location Flexibility:** Remote, hybrid, onsite? How does this affect sourcing?
+   - **Passive vs. Active:** What % of your sourcing should target passive candidates (not actively job-hunting)?
+   - **Skill Ranking:** Which skills are must-haves vs. nice-to-haves?
+
+2. **Sourcing Channels & Tactics** (Rank by effectiveness for this specific role)
+
+   **Channel A: LinkedIn Recruiting**
+   - Boolean search syntax to find candidates
+   - LinkedIn recruiter filters (school, company history, skills)
+   - Outreach message template (why would they care about this role?)
+   - Expected response rate for this role
+   - Time investment per candidate
+
+   **Channel B: Job Boards** (Indeed, LinkedIn Jobs, Glassdoor, Specialty boards)
+   - Which job boards are best for {{ROLE_TITLE}}?
+   - Posting strategy (title keywords, description optimization)
+   - Expected time-to-hire vs. quality
+
+   **Channel C: Niche Communities** (Reddit, Discord, Slack communities, forums)
+   - Which communities have {{ROLE_TITLE}} professionals?
+   - Non-spammy engagement strategy
+   - Community etiquette (don't just post job ads)
+
+   **Channel D: Referral Program**
+   - Internal referral incentive structure
+   - Employee referral outreach message
+   - How to make referrals easy (process, tracking)
+
+   **Channel E: Passive Outreach** (Direct messaging)
+   - How to find passive candidates (GitHub, industry blogs, conferences)
+   - Personalized outreach message templates
+   - Why people should consider switching
+
+   **Channel F: University/Boot Camp Recruiting** (if entry-level)
+   - Target schools and programs
+   - Alumni network strategy
+   - Early-talent program design
+
+3. **Search Strings & Boolean Queries**
+
+   **For LinkedIn:**
+   \`\`\`
+   ({{SKILL_1}} OR {{SKILL_2}}) AND ({{EXPERIENCE}}) NOT (title:"recruiter" OR title:"sales")
+   \`\`\`
+
+   **For Google/GitHub:**
+   \`\`\`
+   site:github.com {{SKILL}} "{{PROJECT_TYPE}}" {{LOCATION}}
+   \`\`\`
+
+4. **Outreach Message Templates** (For each channel)
+
+   **Template A: LinkedIn InMail (Passive Candidate)**
+   "Hi {{NAME}}, I noticed you've built impressive {{SKILL}} experience at {{COMPANY}}. We're hiring for [role] and I think you'd be a great fit because [specific reason]. No pressure to explore, but I'd love to chat when you have 15 min."
+
+   **Template B: Email (Referred/Passive)**
+   [Subject line that drives open rate]
+   [Short, personalized hook based on their work/experience]
+   [Why this role is interesting]
+   [Next step]
+
+   **Template C: Reddit/Community (Not salesy)**
+   "Hey [community], we're hiring for {{ROLE}} and looking for people with {{SKILL}}. If you're interested, here's [link/info]. Also happy to answer questions about the role in the comments."
+
+5. **Candidate Qualification Checklist**
+   - Must-have skills (pass/fail criteria)
+   - Nice-to-have skills (scoring)
+   - Communication style (culture fit signals)
+   - Red flags to watch for in outreach
+
+6. **Sourcing Cadence & Tracking**
+   - Week 1: Launch on 2-3 primary channels
+   - Week 2-3: Scale successful channels, adjust messaging
+   - Week 4+: Continuous outreach, re-target non-responsive candidates
+   - Tracking KPIs: Response rate, qualification rate, offer rate
+
+7. **Competitive Intelligence**
+   - Where do your competitors source candidates?
+   - What's their messaging? (Review their posts, job descriptions)
+   - How can you differentiate your offer?
+
+8. **Cost-Per-Hire Analysis**
+   - Estimated LinkedIn Recruiter cost: $X
+   - Estimated internal recruiter time: $X
+   - Estimated job posting cost: $X
+   - Target cost-per-hire vs. hiring costs for this role`,
+  },
+  {
+    id: 'interview-scoring-rubric',
+    title: 'Interview Scoring & Calibration Rubric',
+    slug: 'interview-scoring-rubric',
+    description: 'Create a standardized scoring rubric to ensure consistent, bias-free evaluation of candidates across interviews.',
+    category: 'hr-recruiting',
+    tags: ['interviewing', 'scoring', 'evaluation', 'consistency', 'bias-reduction'],
+    trending: false,
+    date: '2026-07-25',
+    promptText: `You are an I/O psychologist designing a structured interview evaluation system that reduces bias and improves hiring accuracy.
+
+Create a comprehensive scoring rubric for:
+
+**Role:** {{ROLE_TITLE}}
+**Core Competencies:** {{COMPETENCIES}}
+**Team Culture:** {{CULTURE}}
+**Key Challenges:** {{CHALLENGES}}
+
+**Deliverable: Calibrated Scoring System**
+
+1. **Competency Definitions** (For each core competency)
+
+   **Competency:** {{COMPETENCY_1}}
+   - **Definition:** What does this competency actually mean for this role?
+   - **Why it matters:** How does this competency drive performance?
+   - **Observable behavior at each level:**
+     - **Level 1 (Developing):** Early signs of this competency
+     - **Level 2 (Competent):** Can handle typical situations
+     - **Level 3 (Advanced):** Excels, goes beyond requirements
+     - **Level 4 (Expert):** Industry-leading performance
+
+2. **Interview Questions Mapped to Competencies** (Behavioral/Situational)
+
+   **Question 1 (for {{COMPETENCY_1}}):**
+   - **Prompt:** "Tell me about a time when..."
+   - **Competency Being Assessed:** {{COMPETENCY_1}}
+   - **Scoring Anchor Points:**
+     - **Score 1:** {{LEVEL_1_EXAMPLE}} (vague, no ownership, no results)
+     - **Score 2:** {{LEVEL_2_EXAMPLE}} (reasonable involvement, some specifics)
+     - **Score 3:** {{LEVEL_3_EXAMPLE}} (clear ownership, specific actions, measurable results)
+     - **Score 4:** {{LEVEL_4_EXAMPLE}} (exceptional thinking, strategic impact, future-focused)
+   - **Red Flags:** What answers would disqualify this candidate?
+   - **Listen For:** Specific phrases or behaviors that indicate strength
+
+3. **Scoring Guide for Each Question**
+
+   **Question 1: [Behavioral Question]**
+
+   **STRONG (Score 3):**
+   ✓ Candidate clearly states the situation and their role
+   ✓ Describes specific actions they took
+   ✓ Articulates why they chose this approach
+   ✓ Shares measurable result or learning
+   ✓ Reflects on what they'd do differently with hindsight
+
+   **ADEQUATE (Score 2):**
+   ✓ Gives some context but may be unclear about their role
+   ✓ Mentions actions but not in great detail
+   ✓ Result is mentioned but not quantified
+   ✗ May focus on team results without personal contribution
+
+   **WEAK (Score 1):**
+   ✗ Vague or hypothetical answer ("I probably would...")
+   ✗ Focuses on what the team did, not their contribution
+   ✗ No clear result or outcome
+   ✗ Can't articulate why they chose that approach
+   ✗ Blames external factors
+
+   **RED FLAG (Score 0):**
+   ✗ Story shows poor judgment or unethical behavior
+   ✗ Dismisses the question or refuses to answer
+   ✗ Multiple factual inconsistencies
+
+4. **Overall Assessment Template** (For interviewers to complete after each interview)
+
+   \`\`\`
+   CANDIDATE: {{NAME}}
+   ROLE: {{ROLE}}
+   DATE: {{DATE}}
+   INTERVIEWER: {{INTERVIEWER}}
+
+   COMPETENCY SCORES:
+   {{COMPETENCY_1}}: ___/4   (Observable evidence: ________________)
+   {{COMPETENCY_2}}: ___/4   (Observable evidence: ________________)
+   {{COMPETENCY_3}}: ___/4   (Observable evidence: ________________)
+   {{COMPETENCY_4}}: ___/4   (Observable evidence: ________________)
+
+   OVERALL IMPRESSION (Gut check): Strong / Moderate / Weak
+   (Why does your gut say this?)
+
+   CONCERNS: ________________
+   HIGHLIGHTS: ________________
+   RECOMMENDATION: Advance / Hold / Reject
+   \`\`\`
+
+5. **Calibration Conversation Guide** (For hiring team debrief)
+
+   **Before discussing candidates:**
+   - Each interviewer scores independently (no discussion)
+   - Scoring is blind (no bias from "that person seemed nice")
+
+   **Discussion prompts:**
+   - "What specific behavior did you observe for {{COMPETENCY}}?"
+   - "What made you give a 3 instead of a 2?"
+   - "Did you notice anything that concerned you about [red flag]?"
+   - "How does this candidate compare to your reference candidate?" (anchor to a known strong hire)
+
+6. **Bias-Reduction Checklist**
+
+   ✓ Evaluate based on competencies, not gut feeling
+   ✓ Ask the same questions to every candidate
+   ✓ Score independently before discussing
+   ✓ Reference specific behavioral examples, not impressions
+   ✓ Compare candidates to role requirements, not to each other
+   ✗ Don't score based on: personality, hobbies, demographics, school prestige alone
+   ✗ Don't let first impression anchor all subsequent judgments
+   ✗ Don't conflate "similar to me" with "right for the role"
+
+7. **Decision Framework**
+
+   **Offer Decision:**
+   - Average score ≥ 3 across all competencies
+   - No red flags
+   - Multiple interviewers agree on strength
+
+   **Hold Decision:**
+   - Inconsistent scoring (some interviewers 3, others 2)
+   - One critical competency scored 1 or 2
+   - Need more reference check / technical assessment
+
+   **Reject Decision:**
+   - Any red flags observed
+   - Average score ≤ 2
+   - Consistently weak on must-have competencies`,
+  },
+  {
+    id: 'landing-page-copy',
+    title: 'High-Converting Landing Page Copy Generator',
+    slug: 'landing-page-copy-generator',
+    description: 'Create persuasive landing page copy optimized for conversion. Includes headline, subheading, benefit sections, social proof, and CTA strategy.',
+    category: 'digital-marketing',
+    tags: ['copywriting', 'landing-page', 'conversion', 'cro', 'sales'],
+    trending: true,
+    date: '2026-07-25',
+    promptText: `You are a conversion copywriter who has generated millions in revenue through high-converting landing pages.
+
+Create a complete landing page copy suite for:
+
+**Offer/Product:** {{OFFER}}
+**Target Audience:** {{AUDIENCE}}
+**Primary Benefit:** {{PRIMARY_BENEFIT}}
+**Unique Value Proposition:** {{UVP}}
+**Main Objections:** {{OBJECTIONS}}
+**Conversion Goal:** {{GOAL}} (e.g., email signup, purchase, demo request)
+**Target Conversion Rate:** {{TARGET_CTR}}
+
+**Deliverable: Complete Landing Page Structure**
+
+1. **Headline** (Your most important line)
+
+   Generate 3 headline options optimized for different angles:
+
+   **Option A: Direct Benefit Headline**
+   - "{{PRIMARY_BENEFIT}} Without {{PAIN_POINT}}"
+   - Why this works: Immediately addresses the core desire
+   - Best for: {{AUDIENCE_TYPE}} who are already aware of the solution
+
+   **Option B: Curiosity/Gap Headline**
+   - "The {{AUDIENCE}} Secret to {{OUTCOME}}"
+   - Why this works: Creates intrigue, makes reader want to learn more
+   - Best for: {{AUDIENCE_TYPE}} who need to be convinced something is possible
+
+   **Option C: Problem-Agitation Headline**
+   - "Tired of {{PAIN_POINT}}? Here's How {{TARGET_AUDIENCE}} Solve It"
+   - Why this works: Meets reader in their struggle
+   - Best for: {{AUDIENCE_TYPE}} who are frustrated and actively seeking solutions
+
+   **Recommendation:** Test Headline A first, then rotate to B and C after 100 conversions.
+
+2. **Subheading** (Clarifies what you're offering)
+
+   For each headline, provide a 1-2 sentence subheading that:
+   - Clarifies the value proposition
+   - Answers "what is this?" or "how does this work?"
+   - Creates urgency or scarcity (if applicable)
+
+   **Example format:**
+   "{{OFFER}} helps {{AUDIENCE}} achieve {{OUTCOME}} in {{TIMEFRAME}} without {{PAIN_POINT}}."
+
+3. **Hero Section** (Above the fold)
+
+   **Visual Direction:** {{VISUAL_TYPE}} (screenshot, product demo, lifestyle photo, abstract)
+   **Copy Framework:**
+   - Headline (from above)
+   - Subheading (from above)
+   - Primary CTA Button (text: {{CTA_TEXT}})
+   - Secondary Value Prop: One sentence of supporting credibility
+
+   **Example:**
+   "{{OFFER}} | Trusted by {{SOCIAL_PROOF}} | No credit card required | 14-day free trial"
+
+4. **Benefits Section** (Why should they care?)
+
+   Structure: 3-5 benefit statements (not features)
+
+   **Benefit 1:** {{PRIMARY_BENEFIT}}
+   - **Feature:** What capability enables this?
+   - **Outcome:** What does the reader achieve?
+   - **Emotional Resonance:** How does this make them feel?
+   - **Copy:** "Achieve {{OUTCOME}} so you can {{EMOTIONAL_RESULT}}"
+
+   **Benefit 2-5:** [Repeat for each core benefit]
+
+   **Formatting:** Use icons, short headlines, 1-sentence descriptions
+
+5. **Social Proof Section** (Build trust)
+
+   Choose 2-3 proof elements from below:
+
+   **Option A: Customer Testimonials**
+   - 2-3 short testimonials (30-50 words each)
+   - Include name, title, company, outcome
+   - Video testimonials (if available) outperform text
+
+   **Option B: Metrics/Statistics**
+   - "{{X}}% of customers achieve {{OUTCOME}}"
+   - "{{X}} customers have {{RESULT}}"
+   - "Trusted by {{COMPANY_COUNT}} companies"
+
+   **Option C: Expert/Celebrity Endorsement**
+   - "Recommended by {{EXPERT_NAME}}, {{TITLE}}"
+   - Logo/quote from industry authority
+
+   **Option D: User-Generated Content**
+   - Customer screenshots, reviews, case studies
+   - Authentic (sometimes better than polished testimonials)
+
+6. **Objection Handling Section** (Address hesitations)
+
+   For each main objection, provide:
+
+   **Objection 1:** "{{OBJECTION}}"
+   - **Concern:** What's really worrying the customer?
+   - **Response:** Direct, honest answer
+   - **Proof:** Evidence or guarantee that reduces risk
+   - **Copy Template:** "Many customers worry {{OBJECTION}}. Here's the truth: {{RESPONSE}}. [proof]"
+
+   **Objection 2-3:** [Repeat for each major objection]
+
+   **Risk Reversal:** If applicable, offer guarantee:
+   - "30-day money-back guarantee"
+   - "Upgrade to paid only if satisfied"
+   - "Free trial, no credit card required"
+
+7. **CTA Section** (The ask)
+
+   **Primary CTA Button:**
+   - Text: {{CTA_TEXT}} (action-oriented: "Get Started," "Try Free," "Book Demo")
+   - Destination: {{FORM_URL}} or {{CHECKOUT_URL}}
+   - Button color: High contrast (test A/B: red, green, blue)
+
+   **CTA Copy (surrounding text):**
+   - Why should they click now? (urgency, scarcity)
+   - What happens after? (set expectations)
+   - Reduce friction: "Takes 2 minutes" or "No credit card required"
+
+   **Example:**
+   "Get started free for 14 days — no credit card required. Most customers see results in the first week."
+
+8. **Post-CTA Section** (Lower conversion funnel)
+
+   For visitors who didn't convert on first CTA:
+   - Secondary CTA: "Schedule a Demo" or "Watch 3-min Video"
+   - Reassurance: Customer logos, quick stats, testimonial
+
+9. **FAQ Section** (Address remaining questions)
+
+   **Q1:** "How much does {{OFFER}} cost?"
+   **A1:** Direct, transparent pricing + value justification
+
+   **Q2:** "Do I need {{TECHNICAL_SKILL}}?"
+   **A2:** No, explain ease of use
+
+   **Q3:** "What if {{OBJECTION}}?"
+   **A3:** Guarantee or proof it's not an issue
+
+   **Q4:** "How long until I see results?"
+   **A4:** Set expectations: "Most customers see {{RESULT}} in {{TIMEFRAME}}"
+
+   **Q5:** "Can I cancel anytime?"
+   **A5:** Yes, no lock-in contracts
+
+10. **Copy Length Recommendation**
+
+    **Short Form (800 words):**
+    - Best for: High-intent traffic (paid ads, referrals)
+    - Sections: Hero + 3 benefits + 2 testimonials + CTA
+    - Assumption: Audience already knows they want this
+
+    **Long Form (2000+ words):**
+    - Best for: Cold traffic (organic, email)
+    - Sections: All of the above + detailed objection handling + case study + FAQ
+    - Assumption: Need to convince audience they need this
+
+11. **A/B Testing Priority**
+
+    **Test 1 (Week 1):** Headline (biggest impact on conversions)
+    - Minimum 100 conversions per variant
+    - Winner gets 80% traffic, loser gets 20%
+
+    **Test 2 (Week 3):** CTA Text ("Get Started" vs. "Try Free" vs. "Learn More")
+    - Can run in parallel with headline test
+
+    **Test 3 (Week 5):** Social Proof Placement (top vs. middle vs. bottom)
+
+    **Test 4 (Ongoing):** Objection section or guarantee (if low conversion)`,
+  },
+  {
+    id: 'funnel-map-builder',
+    title: 'Complete Marketing Funnel Architecture',
+    slug: 'marketing-funnel-map-builder',
+    description: 'Design your complete customer journey from awareness to retention. Includes messaging strategy, touchpoints, and conversion optimization.',
+    category: 'digital-marketing',
+    tags: ['funnel', 'customer-journey', 'conversion', 'strategy', 'workflow'],
+    trending: false,
+    date: '2026-07-25',
+    promptText: `You are a marketing strategist who designs funnels that systematically move prospects from awareness to loyal customers.
+
+Design a complete marketing funnel for:
+
+**Product/Service:** {{PRODUCT}}
+**Target Audience:** {{AUDIENCE}}
+**Business Goal (Year 1):** {{GOAL}}
+**Current Stage:** {{CURRENT_STAGE}} (awareness, consideration, conversion, retention)
+**Marketing Budget:** {{BUDGET}}
+**Sales Cycle Length:** {{SALES_CYCLE}}
+
+**Deliverable: Complete Funnel Architecture**
+
+1. **Audience Segmentation**
+
+   **Segment A: [Audience Type]**
+   - Characteristics: {{CHARACTERISTICS}}
+   - Awareness level: Don't know they have a problem
+   - Marketing focus: {{MARKETING_FOCUS}}
+   - Expected conversion rate: {{CONVERSION_RATE}}
+
+   **Segment B-D:** [Repeat for each major segment]
+
+2. **Funnel Stages & Messaging Framework**
+
+   **STAGE 1: AWARENESS** (Building visibility)
+   - **Audience Mindset:** Don't know about {{SOLUTION}}, or don't know they have a problem
+   - **Channels:** {{CHANNELS}} (e.g., content marketing, social, ads, referrals)
+   - **Content/Messaging:**
+     - Topic 1: "{{PROBLEM}} is costing you {{METRIC}}"
+     - Topic 2: "Here's how {{AUDIENCE}} solve {{PROBLEM}}"
+     - Topic 3: "The {{SOLUTION}} playbook"
+   - **KPI to Track:** Impressions, reach, cost per view
+   - **Success Metric:** 10,000 impressions → 500 clicks → 250 email signups
+
+   **STAGE 2: CONSIDERATION** (Evaluating options)
+   - **Audience Mindset:** They know they have a problem, comparing solutions
+   - **Channels:** {{CHANNELS}} (e.g., email, webinars, case studies, demos)
+   - **Content/Messaging:**
+     - "Comparison: {{SOLUTION_A}} vs {{SOLUTION_B}} vs {{YOUR_SOLUTION}}"
+     - "Case study: How {{COMPANY}} achieved {{OUTCOME}}"
+     - "Deep dive: {{YOUR_SOLUTION}} implementation guide"
+   - **KPI to Track:** Email open rates, webinar attendance, demo requests
+   - **Success Metric:** 250 email subscribers → 50 webinar attendees → 25 demo requests
+
+   **STAGE 3: CONVERSION** (Ready to buy)
+   - **Audience Mindset:** Actively evaluating whether to purchase, worried about price/risk
+   - **Channels:** {{CHANNELS}} (e.g., sales calls, proposals, landing pages)
+   - **Content/Messaging:**
+     - Free trial or demo
+     - ROI calculator ("This will save you {{AMOUNT}}")
+     - Guarantee or risk reversal
+     - Testimonial from similar customer
+   - **KPI to Track:** Conversion rate, deal size, sales cycle length
+   - **Success Metric:** 25 demo requests → 10 proposals → 5 customers ($X revenue)
+
+   **STAGE 4: RETENTION & EXPANSION** (Maximize lifetime value)
+   - **Audience Mindset:** Already customers, want to reduce churn and expand
+   - **Channels:** {{CHANNELS}} (e.g., email, in-app messaging, customer success calls)
+   - **Content/Messaging:**
+     - Onboarding sequence: Get them to "aha moment" fast
+     - Regular check-ins: Health checks, training, upsell opportunities
+     - Community: User groups, best practices, peer learning
+   - **KPI to Track:** Retention rate, churn rate, customer lifetime value, NPS
+   - **Success Metric:** 80% retention rate, 20% upsell rate → 2x LTV
+
+3. **Traffic Flow & Channel Strategy**
+
+   \`\`\`
+   {{AWARENESS_CHANNEL_1}} ────→ AWARENESS ──────→ EMAIL SIGNUP
+          ↑                            ↑
+          │                    (retargeting if needed)
+          │
+   {{AWARENESS_CHANNEL_2}}          │
+                                     ↓
+                               WELCOME SEQUENCE
+                               (educate + nurture)
+                                     ↓
+                            CONSIDERATION CONTENT
+                            (webinar / case study)
+                                     ↓
+                               DEMO REQUEST CTA
+                                     ↓
+                            SALES CONVERSATION
+                                     ↓
+                              PROPOSAL / TRIAL
+                                     ↓
+                                DECISION
+                                     ↓
+                              ONBOARDING
+                                     ↓
+                           RETENTION PROGRAM
+   \`\`\`
+
+4. **Content Roadmap by Stage**
+
+   **Month 1: Awareness Content**
+   - Blog post: {{TOPIC_1}}
+   - Social series: {{TOPIC_2}} (3 posts)
+   - Ad campaign: {{TOPIC_3}} (Facebook, LinkedIn)
+
+   **Month 2: Consideration Content**
+   - Webinar: {{TOPIC_4}}
+   - Case study: {{COMPANY}} case study
+   - Email sequence: {{SEQUENCE_NAME}}
+
+   **Month 3+: Conversion + Retention**
+   - Sales landing pages
+   - Email nurture sequences
+   - Customer onboarding guide
+   - Success customer stories
+
+5. **Email Funnel Structure**
+
+   **Sequence 1: Welcome Series** (First 7 days)
+   - Day 0: Welcome + expectations
+   - Day 1: Core problem + introduce solution
+   - Day 3: Social proof + case study
+   - Day 5: Free trial or demo CTA
+   - Day 7: Objection handling + urgency
+
+   **Sequence 2: Nurture Series** (Weeks 2-8)
+   - Weekly education + value
+   - Monthly case study or webinar
+   - Quarterly check-in + needs assessment
+
+   **Sequence 3: Re-engagement Series** (For inactive subscribers)
+   - "Noticed you haven't opened our emails"
+   - "Here's what you've been missing"
+   - "Last chance" before removing
+
+6. **Conversion Rate Targets (by stage)**
+
+   \`\`\`
+   {{AWARENESS_METRIC}} (impressions/reach): {{NUMBER}}
+           ↓ {{AWARENESS_TO_CLICK}}% click-through
+   {{CONSIDERATION_METRIC}} (email subscribers): {{NUMBER}}
+           ↓ {{CONSIDERATION_TO_DEMO}}% request demo
+   {{CONVERSION_METRIC}} (demo requests): {{NUMBER}}
+           ↓ {{DEMO_TO_PURCHASE}}% close rate
+   {{REVENUE}}: {{REVENUE}} / month
+   \`\`\`
+
+   **Benchmarks to beat:**
+   - Industry avg. email CTR: 2-3% (target: 4-5%)
+   - Industry avg. close rate: 5-10% (target: 15-20%)
+   - Industry avg. LTV:CAC ratio: 3:1 (target: 5:1)
+
+7. **Attribution & Measurement**
+
+   - How will you track which channel drives sales?
+   - UTM parameters for every link
+   - CRM integration to track email → pipeline → revenue
+   - Monthly review: Which stage is the bottleneck?
+
+8. **Quick Wins (First 30 Days)**
+
+   1. Set up welcome email sequence (biggest impact)
+   2. Create 1 case study or testimonial video
+   3. Build 1 awareness piece (blog post or webinar)
+   4. Set up analytics to track flow
+   5. Do 5 customer interviews (what's actually working in retention?)`,
+  },
+  {
+    id: 'video-script-generator',
+    title: 'Educational Video Script Generator',
+    slug: 'video-script-generator',
+    description: 'Write engaging, well-structured video scripts for course lessons. Includes hook, explanations, examples, and call-to-action.',
+    category: 'course-creators',
+    tags: ['video', 'script-writing', 'teaching', 'engagement', 'screen-recording'],
+    trending: true,
+    date: '2026-07-25',
+    promptText: `You are an experienced online course instructor who creates engaging video scripts that keep students engaged and drive learning.
+
+Write a complete video script for:
+
+**Lesson Topic:** {{TOPIC}}
+**Learning Objective:** {{OBJECTIVE}}
+**Target Audience:** {{AUDIENCE}}
+**Video Length:** {{LENGTH}} minutes
+**Course Context:** {{CONTEXT}} (Is this lesson 1, 5, or 10? What's the prerequisite knowledge?)
+**Teaching Style:** {{STYLE}} (conversational, formal, energetic, etc.)
+
+**Deliverable: Production-Ready Script**
+
+1. **Hook/Opening** (First 15 seconds)
+
+   Your goal: Capture attention, state what they'll learn, and why it matters
+
+   **Script:**
+   "You've probably struggled with [PAIN_POINT]. By the end of this 5-minute lesson, you'll understand [OUTCOME] and be able to [SKILL]. Let's dig in."
+
+   **Tone:** Conversational, acknowledge their struggle, make it relatable
+
+2. **Context & Problem Setup** (30-60 seconds)
+
+   **What this section does:**
+   - Explains why this lesson matters
+   - Connects to previous lessons
+   - Shows the consequence of not understanding this
+
+   **Script template:**
+   "In the last lesson, we covered [PREVIOUS_LESSON]. Now that you understand [CONCEPT_A], we can build on it. This is important because [CONSEQUENCE if they don't learn this]."
+
+3. **Core Teaching Section** (Main body of lesson)
+
+   Structure by breaking the concept into **3 manageable chunks**:
+
+   **Chunk 1: Concept/Theory**
+   - **Explanation:** Clear, jargon-free definition
+   - **Analogy/Visual:** "Think of it like..." [memorable comparison]
+   - **Why it works:** Briefly explain the mechanism
+   - **Script:** [Write the exact words you'll say on video]
+
+   **Chunk 2: Step-by-Step Walkthrough**
+   - **On-screen action:** What the viewer will see (e.g., screen recording, animation)
+   - **Narration:** Your explanation of each step
+   - **Pause points:** Where should the instructor stop and let viewers absorb?
+   - **Script:** [Exact narration for this section]
+
+   **Chunk 3: Real-World Example**
+   - **Example scenario:** A concrete, relatable situation
+   - **Application:** How does the concept apply to this scenario?
+   - **Outcome:** What's the result of applying this correctly?
+   - **Script:** [Narration explaining the example]
+
+4. **Common Mistakes Section** (60 seconds)
+
+   **Why include this:** Reinforces learning, reduces future errors
+
+   **Mistakes to highlight:**
+   1. {{MISTAKE_1}} — "A lot of people do X, but it actually leads to Y. Instead, do Z."
+   2. {{MISTAKE_2}} — [Similar structure]
+   3. {{MISTAKE_3}} — [Similar structure]
+
+   **Script:** [Natural way to cover these without being preachy]
+
+5. **Recap & Reinforcement** (30 seconds)
+
+   **What we covered:**
+   - Bullet 1: {{TAKEAWAY_1}}
+   - Bullet 2: {{TAKEAWAY_2}}
+   - Bullet 3: {{TAKEAWAY_3}}
+
+   **Script:** "So to recap, you learned [TAKEAWAY_1], [TAKEAWAY_2], and [TAKEAWAY_3]. These are foundational for [NEXT_TOPIC]."
+
+6. **Guided Practice / Assignment** (Optional, 1-2 minutes)
+
+   **Practice prompt:** "Now it's your turn. Try [EXERCISE] for the next 5 minutes. I'll show you an example first."
+
+   **Example walkthrough:** [Show what good looks like]
+
+   **Assignment prompt:** [What should students do after they watch?]
+
+7. **Next Lesson Teaser** (15 seconds)
+
+   **Purpose:** Keep them enrolled, excited for the next lesson
+
+   **Script:** "In the next lesson, you'll learn [NEXT_TOPIC], which builds on what you just learned. This is where it gets really interesting because [BENEFIT]. See you in the next video!"
+
+8. **Full Script Example**
+
+   Below is the complete, word-for-word script combining all sections:
+
+   \`\`\`
+   [HOOK]
+   "You've probably tried to [STRUGGLE]. By the end of this 5-minute lesson, 
+   you'll understand [OUTCOME] and be able to [SKILL]. Let's dig in."
+
+   [CONTEXT]
+   "In the last lesson, we covered [CONCEPT_A]. Now that you understand that, 
+   we can build on it. This matters because [CONSEQUENCE]."
+
+   [CHUNK 1]
+   "[Explanation]. Think of it like [ANALOGY]. Here's why that works: [MECHANISM]."
+
+   [CHUNK 2]
+   "Let me walk you through this step-by-step. First, we [STEP_1]. Then [STEP_2]. 
+   Finally, [STEP_3]. Notice how [OBSERVATION]."
+
+   [CHUNK 3]
+   "Here's a real example. Let's say you're [SCENARIO]. You would apply this by 
+   [APPLICATION], which gives you [OUTCOME]."
+
+   [MISTAKES]
+   "Common mistake #1: People do [MISTAKE_1], but that leads to [PROBLEM]. 
+   Instead, do [SOLUTION]. Mistake #2: [MISTAKE_2 structure]. Mistake #3: [MISTAKE_3 structure]."
+
+   [RECAP]
+   "Here's what we covered: First, [TAKEAWAY_1]. Second, [TAKEAWAY_2]. 
+   Third, [TAKEAWAY_3]."
+
+   [ASSIGNMENT]
+   "Now it's your turn. Try [EXERCISE]. I'll show you an example. 
+   [Example walkthrough]. Your turn!"
+
+   [NEXT TEASER]
+   "In the next lesson, you'll learn [NEXT_TOPIC]. This builds on today and 
+   gets really interesting because [BENEFIT]. See you then!"
+   \`\`\`
+
+9. **Production Notes for the Creator**
+
+   **Pacing:** {{PACING_NOTES}} (e.g., "This section might feel fast; do multiple takes")
+   **Energy Level:** {{ENERGY}} (e.g., "Pick up energy here; students might be getting bored")
+   **On-screen Assets Needed:**
+     - {{ASSET_1}} (e.g., slide with diagram)
+     - {{ASSET_2}} (e.g., screen recording of software)
+     - {{ASSET_3}} (e.g., animation of process)
+   **Background:** {{BACKGROUND_RECOMMENDATION}}
+   **Camera:** {{CAMERA_FRAMING}} (wide shot, medium, close-up?)
+
+10. **Engagement Hooks Throughout**
+
+    **Hooks to maintain attention:**
+    - "Here's where most people get confused..." [builds curiosity]
+    - "This is counterintuitive, but..." [creates interest]
+    - "I'm about to show you a shortcut that saves 10 hours/month..." [promises value]`,
+  },
+  {
+    id: 'quiz-question-generator',
+    title: 'Course Quiz & Knowledge Check Generator',
+    slug: 'quiz-question-generator',
+    description: 'Create engaging quiz questions that test understanding and keep students accountable. Includes multiple choice, short answer, and explanations.',
+    category: 'course-creators',
+    tags: ['assessment', 'quiz', 'knowledge-check', 'engagement', 'validation'],
+    trending: false,
+    date: '2026-07-25',
+    promptText: `You are a curriculum designer creating assessment items that effectively test understanding without being gimmicky or confusing.
+
+Design a quiz for:
+
+**Lesson/Module:** {{LESSON_TITLE}}
+**Learning Objectives:** {{OBJECTIVES}}
+**Difficulty Level:** {{LEVEL}} (Beginner, Intermediate, Advanced)
+**Expected Quiz Length:** {{LENGTH}} minutes
+**Student Background:** {{BACKGROUND}}
+
+**Deliverable: Complete Quiz with Scoring Guide**
+
+1. **Quiz Strategy (Before Writing Questions)**
+
+   **Learning Outcomes Being Assessed:**
+   - {{OBJECTIVE_1}} → What question type tests this best?
+   - {{OBJECTIVE_2}} → What question type tests this best?
+   - {{OBJECTIVE_3}} → What question type tests this best?
+
+   **Question Mix:**
+   - {{PERCENT_RECALL}}% Recall (remember facts)
+   - {{PERCENT_UNDERSTANDING}}% Understanding (explain concepts)
+   - {{PERCENT_APPLICATION}}% Application (apply to new scenarios)
+
+   **Why this mix?** Tests deeper learning, not just memorization
+
+2. **Question Type 1: Multiple Choice** (Highest quality)
+
+   **Question 1:**
+   {{QUESTION_TEXT}}
+
+   A) {{DISTRACTOR_1}} ← Plausible but wrong
+   B) {{DISTRACTOR_2}} ← Common misconception
+   C) {{CORRECT_ANSWER}} ← Correct
+   D) {{DISTRACTOR_3}} ← Too obviously wrong
+
+   **Correct Answer:** C
+
+   **Why C is correct:** {{EXPLANATION}}
+
+   **Why each distractor is wrong:**
+   - A: {{WHY_A_WRONG}}
+   - B: {{WHY_B_WRONG}} (This is a common mistake students make)
+   - D: {{WHY_D_WRONG}}
+
+   **Feedback if student picks wrong answer:**
+   - "If you picked A, you might be confusing [CONCEPT_A] with [CONCEPT_B]..."
+   - "If you picked B, good thinking, but remember that..."
+   - "If you picked D, that's not relevant to this lesson. Let's review..."
+
+   **Difficulty Indicator:** Easy / Moderate / Hard
+   **Cognitive Level:** Remember / Understand / Apply (per Bloom's taxonomy)
+
+   **Question 2-N:** [Repeat structure for each multiple choice question]
+
+3. **Question Type 2: Short Answer** (Tests deeper understanding)
+
+   **Question 1:**
+   {{QUESTION_TEXT}}
+
+   **Ideal student response (in their own words):**
+   "Student should explain that [CONCEPT_A] because [REASON]. They might also mention [CONCEPT_B]."
+
+   **Acceptable variations:**
+   - Variation A: {{ACCEPTABLE_ANSWER_1}}
+   - Variation B: {{ACCEPTABLE_ANSWER_2}}
+
+   **Scoring rubric:**
+   - **Full credit (2 points):** Mentions {{KEY_CONCEPT_1}} AND explains why
+   - **Partial credit (1 point):** Mentions {{KEY_CONCEPT_1}} but explanation is weak
+   - **No credit (0 points):** Misunderstands the concept or doesn't answer
+
+   **Common wrong answers and feedback:**
+   - "If student says [WRONG_ANSWER_1]: They might be confusing X with Y. Let's clarify..."
+   - "If student says [WRONG_ANSWER_2]: This suggests they missed the key point that..."
+
+   **Question 2-N:** [Repeat for each short answer]
+
+4. **Question Type 3: Scenario-Based Application** (Highest difficulty)
+
+   **Scenario:**
+   "Imagine you're {{ROLE}} working on {{PROJECT}}. You encounter {{SITUATION}}. What would you do and why?"
+
+   **Ideal response:**
+   "Student should {{ACTION}} because {{REASONING}}. This leverages {{PRINCIPLE}} that we discussed in the lesson."
+
+   **Acceptable responses (show flexibility):**
+   - Response A: {{ACCEPTABLE_1}} (same reasoning, different wording)
+   - Response B: {{ACCEPTABLE_2}} (valid alternative approach)
+
+   **Scoring rubric:**
+   - **3 points:** Correct action + solid reasoning + references lesson concept
+   - **2 points:** Correct action + partial reasoning
+   - **1 point:** Action is partially correct or reasoning is unclear
+   - **0 points:** Incorrect action or doesn't answer
+
+   **Question 2-N:** [Repeat for complex scenarios]
+
+5. **Question Type 4: True/False with Explanation**
+
+   **Statement:** {{STATEMENT}}
+
+   **Answer:** True / False
+
+   **Why:** {{EXPLANATION}}
+
+   **If student gets it wrong, show:**
+   "The correct answer is {{ANSWER}}. Here's why: {{EXPLANATION}}. A common misconception is {{MISCONCEPTION}}, but actually {{CLARIFICATION}}."
+
+6. **Complete Quiz in Question Order**
+
+   \`\`\`
+   QUIZ: {{LESSON_TITLE}}
+   
+   **Instructions:** Answer {{TOTAL_QUESTIONS}} questions. You need 70% ({{PASSING_SCORE}} points) to pass.
+   
+   === MULTIPLE CHOICE ===
+   
+   Q1: [MC Question 1]
+   A) ...
+   B) ...
+   C) ...
+   D) ...
+   
+   Q2-5: [Continue MC questions]
+   
+   === SHORT ANSWER ===
+   
+   Q6: [Short answer question]
+   [Text box for student response]
+   
+   Q7-8: [Continue short answer]
+   
+   === SCENARIO ===
+   
+   Q9: [Scenario question]
+   [Text box for student response]
+   \`\`\`
+
+7. **Scoring & Feedback Strategy**
+
+   **Instant feedback (best for learning):**
+   - After each question: Show correct answer + explanation
+   - Option to review their answer before moving forward
+   - Encourage retakes ("Try again if you missed it")
+
+   **Delayed feedback (alternative):**
+   - Complete entire quiz first
+   - Then show score + which questions they missed
+   - Recommended if you want to prevent cheating via answer key sharing
+
+   **Adaptive approach:**
+   - If student gets {{TOPIC}} wrong, recommend: "Go back to lesson {{LESSON}} (timestamp {{TIME}}) to review this concept"
+   - If student passes easily, suggest: "Ready for advanced content? Check out {{ADVANCED_LESSON}}"
+
+8. **Retake Policy**
+
+   **Recommendation:** Allow 2-3 retakes, with slight question variations
+   - Prevents students from memorizing answers
+   - Shows you want learning, not just compliance
+   - Increases pass rate, improves student satisfaction
+
+   **Question variation example:**
+   - Q1 first attempt: "What's the main benefit of [CONCEPT_A]?"
+   - Q1 second attempt (if they failed): "Why is [CONCEPT_A] important in [CONTEXT]?" (same concept, different framing)
+
+9. **Questions to Avoid** (These don't test learning)
+
+   ✗ "True or False: This lesson covered [VAGUE_TOPIC]?" (Too easy if they watched)
+   ✗ Trick questions that test reading comprehension, not learning
+   ✗ Questions about content not covered in the lesson
+   ✗ Overly ambiguous questions where multiple answers could be right
+
+10. **Passing Score Recommendation**
+
+    - 70% is standard for mastery-based learning
+    - 80%+ if the material is critical for next lesson
+    - 60% if it's optional/exploratory content
+    - Consider allowing unlimited retakes for {{TOPIC}} (high importance)`,
+  },
+  {
+    id: 'unit-test-suite-generator',
+    title: 'Unit Test Suite Generator (TDD-First)',
+    slug: 'unit-test-suite-generator',
+    description: 'Design comprehensive unit test suites using TDD principles. Includes test cases for happy paths, edge cases, and error handling.',
+    category: 'saas-dev',
+    tags: ['testing', 'tdd', 'unit-tests', 'quality', 'qa'],
+    trending: true,
+    date: '2026-07-25',
+    promptText: `You are a QA engineer specializing in test-driven development and comprehensive test coverage.
+
+Design a unit test suite for:
+
+**Function/Module:** {{FUNCTION_NAME}}
+**Language:** {{LANGUAGE}}
+**Framework:** {{FRAMEWORK}} (e.g., Jest, Pytest, JUnit, RSpec)
+**Purpose:** {{PURPOSE}}
+**Input Types:** {{INPUT_TYPES}}
+**Expected Outputs:** {{OUTPUTS}}
+
+**Deliverable: Production-Ready Test Suite**
+
+1. **Test Planning**
+
+   **Happy Path (Normal case):**
+   {{DESCRIPTION}} → Should output {{EXPECTED_OUTPUT}}
+
+   **Edge Cases (Boundary conditions):**
+   - Edge case 1: {{EDGE_CASE_1}} → Expected: {{EXPECTED}}
+   - Edge case 2: {{EDGE_CASE_2}} → Expected: {{EXPECTED}}
+   - Edge case 3: {{EDGE_CASE_3}} → Expected: {{EXPECTED}}
+
+   **Error Cases (Invalid input handling):**
+   - Error case 1: {{ERROR_CASE_1}} → Should throw: {{ERROR_TYPE}}
+   - Error case 2: {{ERROR_CASE_2}} → Should throw: {{ERROR_TYPE}}
+   - Error case 3: {{ERROR_CASE_3}} → Should throw: {{ERROR_TYPE}}
+
+   **Performance Cases (If applicable):**
+   - Large input (1000 items): Should complete in < {{TIMEOUT}}ms
+   - Empty input: Should handle gracefully
+
+2. **Test Suite Structure**
+
+   \`\`\`{{LANGUAGE}}
+   describe('{{FUNCTION_NAME}}', () => {
+
+     describe('Happy Path', () => {
+       test('should {{DESCRIPTION}}', () => {
+         // ARRANGE: Set up test data
+         const input = {{INPUT}};
+         const expected = {{EXPECTED}};
+
+         // ACT: Call the function
+         const result = {{FUNCTION}}(input);
+
+         // ASSERT: Verify the result
+         expect(result).toBe(expected);
+       });
+     });
+
+     describe('Edge Cases', () => {
+       test('should handle {{EDGE_CASE_1}}', () => {
+         const input = {{INPUT}};
+         const expected = {{EXPECTED}};
+         const result = {{FUNCTION}}(input);
+         expect(result).toBe(expected);
+       });
+
+       // More edge case tests...
+     });
+
+     describe('Error Handling', () => {
+       test('should throw {{ERROR_TYPE}} when {{ERROR_CONDITION}}', () => {
+         const input = {{INVALID_INPUT}};
+         expect(() => {{FUNCTION}}(input)).toThrow({{ERROR_TYPE}});
+       });
+
+       // More error handling tests...
+     });
+
+   });
+   \`\`\`
+
+3. **Individual Test Cases (Detailed)**
+
+   **Test 1: Basic Functionality**
+   - **Test Name:** should {{OUTCOME}}
+   - **Input:** {{INPUT_VALUE}}
+   - **Expected Output:** {{EXPECTED_VALUE}}
+   - **Why this test matters:** Validates the primary use case
+
+   **Test 2: Edge Case - Boundary Value**
+   - **Test Name:** should handle {{EDGE_DESCRIPTION}}
+   - **Input:** {{BOUNDARY_VALUE}}
+   - **Expected Output:** {{EXPECTED}}
+   - **Why this test matters:** Ensures behavior at limits
+
+   **Test 3: Edge Case - Null/Undefined**
+   - **Test Name:** should handle null input gracefully
+   - **Input:** null or undefined
+   - **Expected Output:** {{EXPECTED}} or throw {{ERROR}}
+   - **Why this test matters:** Prevents null pointer exceptions
+
+   **Test 4-N:** [Continue for all critical cases]
+
+4. **Test Coverage Analysis**
+
+   \`\`\`
+   COVERAGE BREAKDOWN:
+   
+   Code Paths Tested:        {{PATHS}}/{{TOTAL}} ({{PERCENT}}%)
+   Conditional Branches:     {{BRANCHES}}/{{TOTAL}} ({{PERCENT}}%)
+   Exception Paths:          {{EXCEPTIONS}}/{{TOTAL}} ({{PERCENT}}%)
+   
+   TARGET: 80%+ coverage minimum (90%+ ideal)
+   
+   NOT COVERED (intentional):
+   - Path 1: {{WHY_NOT_TESTED}}
+   - Path 2: {{WHY_NOT_TESTED}}
+   \`\`\`
+
+5. **Mock/Stub Strategy** (If testing dependencies)
+
+   **If function calls external API:**
+   \`\`\`
+   test('should call API with correct parameters', () => {
+     const mockAPI = jest.fn().mockResolvedValue({{MOCK_RESPONSE}});
+     const result = {{FUNCTION}}(mockAPI, {{PARAMS}});
+     expect(mockAPI).toHaveBeenCalledWith({{EXPECTED_PARAMS}});
+   });
+   \`\`\`
+
+   **If function uses database:**
+   \`\`\`
+   test('should query database correctly', () => {
+     const mockDB = { query: jest.fn().mockResolvedValue({{DATA}}) };
+     const result = {{FUNCTION}}(mockDB, {{PARAMS}});
+     expect(mockDB.query).toHaveBeenCalledWith({{SQL}});
+   });
+   \`\`\`
+
+6. **Performance Test Example**
+
+   \`\`\`
+   test('should process 1000 items in < 100ms', () => {
+     const largeInput = Array.from({length: 1000}, (_, i) => i);
+     const startTime = performance.now();
+     const result = {{FUNCTION}}(largeInput);
+     const endTime = performance.now();
+     
+     expect(endTime - startTime).toBeLessThan(100);
+     expect(result.length).toBe(1000);
+   });
+   \`\`\`
+
+7. **Running the Test Suite**
+
+   **Command:**
+   \`\`\`
+   npm test {{FUNCTION_NAME}}.test.js
+   \`\`\`
+
+   **Expected output:**
+   \`\`\`
+   PASS  src/{{FUNCTION_NAME}}.test.js
+     {{FUNCTION_NAME}}
+       Happy Path
+         ✓ should {{TEST_1}} (5ms)
+         ✓ should {{TEST_2}} (2ms)
+       Edge Cases
+         ✓ should {{TEST_3}} (3ms)
+         ✓ should {{TEST_4}} (4ms)
+       Error Handling
+         ✓ should {{TEST_5}} (2ms)
+     
+   Test Suites: 1 passed, 1 total
+   Tests:       {{TOTAL}} passed, {{TOTAL}} total
+   Snapshots:   0 total
+   Time:        {{TIME}}s
+   Coverage:    {{COVERAGE}}%
+   \`\`\`
+
+8. **Test Maintenance Notes**
+
+   - **When to add more tests:** If you find a bug, write a test for it first
+   - **When to remove tests:** Never remove passing tests (mark as skip, not delete)
+   - **How to update tests:** If function signature changes, update all related tests
+   - **Continuous integration:** Run tests on every commit (pre-commit hook)
+
+9. **Common Testing Pitfalls** (Avoid these)
+
+   ✗ Tests that are too brittle (fail if implementation detail changes)
+   ✗ Tests that test too much (should test one thing per test)
+   ✗ Tests that depend on execution order
+   ✗ Tests that leave side effects (create temp files, databases)
+   ✓ Instead: Make tests independent, focused, and maintainable`,
+  },
 ];
