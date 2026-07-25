@@ -1,0 +1,258 @@
+---
+// AIVideoScroll.astro
+---
+
+<!-- Fixed background container for the "video" scroll effect -->
+<div id="video-scroll-container" class="fixed inset-0 w-full h-full z-[-1] bg-ink overflow-hidden pointer-events-none">
+  <!-- Subtle overlays to ensure foreground content remains highly readable -->
+  <div class="absolute inset-0 bg-ink/70 mix-blend-multiply"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-ink via-transparent to-ink/90"></div>
+  
+  <canvas id="bg-video-canvas" class="absolute inset-0 w-full h-full opacity-60 mix-blend-screen"></canvas>
+</div>
+
+<script>
+  /**
+   * Generative AI "Video" Scroll Animation
+   * This uses Canvas/WebGL concepts to create a cinematic 3D neural tunnel 
+   * that acts identically to a scrubbing background video, but remains crisp at all resolutions.
+   */
+  class GenerativeVideoEngine {
+    private canvas: HTMLCanvasElement;
+    private ctx: CanvasRenderingContext2D;
+    private particles: {x: number, y: number, z: number, speed: number, size: number, color: string, connections: number[]}[] = [];
+    private scrollProgress: number = 0;
+    private width: number = 0;
+    private height: number = 0;
+    
+    constructor(canvas: HTMLCanvasElement) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d')!;
+      
+      this.resize();
+      this.initScene();
+      
+      window.addEventListener('resize', () => {
+        this.resize();
+        this.initScene();
+      });
+    }
+
+    private resize() {
+      this.width = window.innerWidth;
+      this.height = window.innerHeight;
+      this.canvas.width = this.width;
+      this.canvas.height = this.height;
+    }
+
+    private initScene() {
+      this.particles = [];
+      // Adjust particle count based on screen size for performance
+      const numParticles = Math.min(Math.floor((this.width * this.height) / 8000), 150);
+      const colors = ['#8B5CF6', '#3B82F6', '#6366f1']; // Purple, Blue, Indigo
+      
+      for (let i = 0; i < numParticles; i++) {
+        this.particles.push({
+          x: (Math.random() - 0.5) * 3000,
+          y: (Math.random() - 0.5) * 3000,
+          z: Math.random() * 4000, // Depth
+          speed: Math.random() * 2 + 1,
+          size: Math.random() * 2.5 + 0.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          connections: []
+        });
+      }
+
+      // Pre-calculate nearest neighbors for the neural network "web" look
+      for (let i = 0; i < this.particles.length; i++) {
+        for (let j = i + 1; j < this.particles.length; j++) {
+          const dx = this.particles[i].x - this.particles[j].x;
+          const dy = this.particles[i].y - this.particles[j].y;
+          const dz = this.particles[i].z - this.particles[j].z;
+          const dist = Math.sqrt(dx*dx + dy*dy + dz*dz);
+          
+          if (dist < 800) {
+            this.particles[i].connections.push(j);
+          }
+        }
+      }
+    }
+
+    public update(progress: number) {
+      this.scrollProgress = progress;
+      this.draw();
+    }
+
+    private draw() {
+      // Clear with dark tone to match the theme
+      this.ctx.clearRect(0, 0, this.width, this.height);
+      
+      const cx = this.width / 2;
+      const cy = this.height / 2;
+      
+      // Calculate camera travel distance based on scroll progress
+      // As you scroll down, you fly forward into the data tunnel
+      const travelDistance = this.scrollProgress * 4000;
+      
+      // Add a slight rotation based on scroll to simulate camera banking
+      const rotation = this.scrollProgress * Math.PI * 0.5;
+      const cosR = Math.cos(rotation);
+      const sinR = Math.sin(rotation);
+
+      // We need to calculate all projected positions first so we can draw lines between them
+      const projectedNodes: any[] = [];
+
+      for (let i = 0; i < this.particles.length; i++) {
+        const p = this.particles[i];
+        
+        // Base Z position minus camera travel
+        let currentZ = (p.z - travelDistance) % 4000;
+        if (currentZ < 0) currentZ += 4000;
+        
+        // If it's behind the camera, skip projection entirely
+        if (currentZ < 50) {
+          projectedNodes.push(null);
+          continue;
+        }
+        
+        // Rotate X and Y
+        const xRot = p.x * cosR - p.y * sinR;
+        const yRot = p.y * cosR + p.x * sinR;
+        
+        // Perspective projection
+        const fov = 600;
+        const scale = fov / currentZ;
+        
+        const px = cx + xRot * scale;
+        const py = cy + yRot * scale;
+        
+        projectedNodes.push({
+          px, py, scale, currentZ, 
+          original: p
+        });
+      }
+
+      // Draw connections (Neural pathways)
+      this.ctx.lineWidth = 1.5;
+      for (let i = 0; i < projectedNodes.length; i++) {
+        const node = projectedNodes[i];
+        if (!node) continue;
+        
+        // Only draw lines if within screen bounds (rough check)
+        if (node.px < -500 || node.px > this.width + 500 || node.py < -500 || node.py > this.height + 500) continue;
+
+        const p = node.original;
+        
+        for (let j = 0; j < p.connections.length; j++) {
+          const targetIdx = p.connections[j];
+          const targetNode = projectedNodes[targetIdx];
+          
+          if (!targetNode) continue;
+          
+          // Calculate opacity based on depth
+          const avgZ = (node.currentZ + targetNode.currentZ) / 2;
+          const opacity = Math.max(0, (3000 - avgZ) / 3000) * 0.4; // Max 40% opacity for lines
+          
+          if (opacity > 0.02) {
+            this.ctx.beginPath();
+            this.ctx.moveTo(node.px, node.py);
+            this.ctx.lineTo(targetNode.px, targetNode.py);
+            
+            // Create a gradient for the line
+            const grad = this.ctx.createLinearGradient(node.px, node.py, targetNode.px, targetNode.py);
+            
+            // Parse colors
+            const hex1 = node.original.color.replace('#', '');
+            const hex2 = targetNode.original.color.replace('#', '');
+            const r1 = parseInt(hex1.substring(0,2), 16), g1 = parseInt(hex1.substring(2,4), 16), b1 = parseInt(hex1.substring(4,6), 16);
+            const r2 = parseInt(hex2.substring(0,2), 16), g2 = parseInt(hex2.substring(2,4), 16), b2 = parseInt(hex2.substring(4,6), 16);
+            
+            grad.addColorStop(0, `rgba(${r1}, ${g1}, ${b1}, ${opacity})`);
+            grad.addColorStop(1, `rgba(${r2}, ${g2}, ${b2}, ${opacity})`);
+            
+            this.ctx.strokeStyle = grad;
+            this.ctx.stroke();
+          }
+        }
+      }
+
+      // Draw nodes (Data points)
+      for (let i = 0; i < projectedNodes.length; i++) {
+        const node = projectedNodes[i];
+        if (!node) continue;
+        
+        // Fade out as they get further away
+        const opacity = Math.max(0, Math.min(1, (3500 - node.currentZ) / 2500));
+        
+        if (opacity > 0.05) {
+          const size = node.original.size * node.scale;
+          
+          this.ctx.beginPath();
+          this.ctx.arc(node.px, node.py, size, 0, Math.PI * 2);
+          
+          const hex = node.original.color.replace('#', '');
+          const r = parseInt(hex.substring(0,2), 16);
+          const g = parseInt(hex.substring(2,4), 16);
+          const b = parseInt(hex.substring(4,6), 16);
+          
+          this.ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${opacity})`;
+          this.ctx.fill();
+          
+          // Glow effect for closer nodes
+          if (node.currentZ < 1500) {
+            this.ctx.shadowBlur = 15 * node.scale;
+            this.ctx.shadowColor = node.original.color;
+            this.ctx.fill();
+            this.ctx.shadowBlur = 0;
+          }
+        }
+      }
+    }
+  }
+
+  function initBackgroundVideoScroll() {
+    const canvas = document.getElementById('bg-video-canvas') as HTMLCanvasElement;
+    if (!canvas) return;
+    
+    const engine = new GenerativeVideoEngine(canvas);
+    
+    let targetProgress = 0;
+    let currentProgress = 0;
+    
+    // Smooth animation loop that constantly updates the frame
+    function animate() {
+      // Lerp for cinematic, smooth camera movement (like a stabilized video)
+      currentProgress += (targetProgress - currentProgress) * 0.08;
+      engine.update(currentProgress);
+      requestAnimationFrame(animate);
+    }
+    
+    function onScroll() {
+      const scrollY = window.scrollY;
+      const maxScroll = Math.max(
+        document.body.scrollHeight, 
+        document.documentElement.scrollHeight
+      ) - window.innerHeight;
+      
+      if (maxScroll > 0) {
+        targetProgress = scrollY / maxScroll;
+      } else {
+        targetProgress = 0;
+      }
+    }
+    
+    window.addEventListener('scroll', onScroll, { passive: true });
+    
+    // Initial calls
+    onScroll();
+    animate(); 
+  }
+
+  // Handle Astro page transitions and initial load
+  document.addEventListener('astro:page-load', initBackgroundVideoScroll);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBackgroundVideoScroll);
+  } else {
+    initBackgroundVideoScroll();
+  }
+</script>
