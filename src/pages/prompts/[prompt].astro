@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { prompts } from '../../data/prompts';
 import { categories } from '../../data/categories';
+import { blogPosts } from '../../data/blog';
 import { SITE_URL } from '../../consts';
 
 export async function getStaticPaths() {
@@ -19,9 +20,12 @@ if (!prompt) {
 }
 
 const category = categories.find((c) => c.id === prompt.category);
-const related = prompts
-  .filter((p) => p.category === prompt.category && p.id !== prompt.id)
-  .slice(0, 3);
+const guidePost = blogPosts.find((p) => p.content.includes(`/prompts/${prompt.slug}`));
+const related = prompt.relatedPromptIds
+  ? prompt.relatedPromptIds.map((id) => prompts.find((p) => p.id === id)).filter(Boolean) as typeof prompts
+  : prompts
+      .filter((p) => p.category === prompt.category && p.id !== prompt.id)
+      .slice(0, 3);
 
 const metaDescription = prompt.metaDescription || prompt.description;
 
@@ -77,9 +81,40 @@ const schema = JSON.stringify({
             </span>
           ))}
         </div>
+
+        {guidePost && (
+          <div class="mt-6 rounded-lg border border-violet/20 bg-violet/5 p-4 text-xs sm:text-sm text-heading leading-relaxed flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <svg class="h-5 w-5 text-violet-soft shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+              <div>
+                <strong class="text-violet-soft font-medium">Read the Step-by-Step Guide:</strong>{' '}
+                <span class="text-body">{guidePost.title}</span>
+              </div>
+            </div>
+            <a
+              href={`/blog/${guidePost.slug}`}
+              class="shrink-0 rounded-full bg-violet/20 px-3 py-1.5 text-xs font-medium text-violet-soft hover:bg-violet/30 transition-colors"
+            >
+              Read Guide &rarr;
+            </a>
+          </div>
+        )}
       </div>
 
       <div class="relative rounded-lg border border-white/5 bg-white/3 p-6 sm:p-8">
+        {prompt.toolNote && (
+          <div class="mb-6 rounded-lg border border-link/20 bg-link/5 p-4 text-xs sm:text-sm text-heading leading-relaxed flex items-start gap-2.5">
+            <svg class="h-5 w-5 text-link shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <div>
+              <strong class="text-link font-medium">Note:</strong> {prompt.toolNote}
+            </div>
+          </div>
+        )}
         <div class="absolute right-4 top-4">
           <button
             id="copy-full-prompt"

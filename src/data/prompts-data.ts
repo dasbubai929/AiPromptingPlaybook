@@ -9,6 +9,9 @@ export interface Prompt {
   tags: string[];
   trending: boolean;
   date: string;
+  requiresCodeExecution?: boolean;
+  toolNote?: string;
+  relatedPromptIds?: string[];
 }
 
 export const prompts: Prompt[] = [
@@ -127,55 +130,69 @@ Please optimize:
   },
   {
     id: 'social-media-content',
-    title: 'Multi-Platform Social Media Content Calendar',
+    title: 'Multi-Platform Social Media Content Calendar (With Image Prompts)',
     slug: 'social-media-content-calendar',
-    description: 'Generate a month of platform-specific social media content aligned to your brand voice and marketing goals.',
-    metaDescription: 'Build a structured 30-day multi-platform social media calendar across top channels. Copy free.',
+    description: 'Generate a full 30-day content calendar with captions, visual direction, and ready-to-use AI image generator prompts for every post — all in one structured table.',
+    metaDescription: 'Build a structured 30-day multi-platform social media calendar with captions and AI image prompts. Copy free.',
     category: 'digital-marketing',
-    tags: ['social-media', 'content-calendar', 'scheduling', 'branding'],
+    tags: ['social-media', 'content-calendar', 'scheduling', 'branding', 'image-generation'],
     trending: true,
     date: '2026-01-18',
-    promptText: `You are a senior social media strategist with proven track record of growing brand engagement.
-
-Create a 30-day social media content calendar for:
+    promptText: `You are a senior social media strategist with a proven track record of growing brand engagement.
 
 **Brand/Industry:** {{BRAND}}
 **Target Audience:** {{AUDIENCE}}
 **Primary Goal:** {{GOAL}}
-**Platforms:** {{PLATFORMS}}
+**Platform(s):** {{PLATFORMS}}
+**Posting Frequency:** {{POSTING_FREQUENCY}} (e.g., 5 times per week, daily)
 **Brand Voice:** {{VOICE}}
+**Content Balance:** {{CONTENT_BALANCE}} (e.g., "mostly funny/engaging with some product promotion," "50/50 educational and promotional")
 
-Structure your response:
+**Before you begin:** If any of the fields above are left blank or unclear, ask me clarifying questions about my business, audience, and goals until you have enough information to build a genuinely tailored calendar. Do not proceed with generic assumptions if key details are missing.
 
-1. **Content Mix Framework** (percentages):
+**Once you have enough information, structure your response as follows:**
+
+1. **Content Mix Framework** (percentages, adjusted to match {{CONTENT_BALANCE}}):
    - Educational content: __%
    - Entertaining content: __%
    - Promotional content: __%
    - Community-building content: __%
    - User-generated content: __%
 
-2. **Weekly Content Plan** (per platform):
-   For each week, provide:
-   - Day-by-day post ideas
-   - Platform-specific format (Reels, Carousel, Single Image, Text, Story)
-   - Suggested visual direction
-   - Hashtag strategy (primary + niche tags)
-   - Best posting time
-
-3. **Weekly Theme Schedule**:
+2. **Weekly Theme Schedule**:
    - Week 1: {{THEME_1}}
    - Week 2: {{THEME_2}}
    - Week 3: {{THEME_3}}
    - Week 4: {{THEME_4}}
 
+3. **30-Day Content Calendar Table**
+
+   Present the full calendar as a table with these columns:
+
+   | Day | Caption | Format | Suggested Image Description | AI Image Generator Prompt |
+
+   For each row:
+   - **Caption:** The full post text, matching {{VOICE}} and this day's assigned content type (educational/entertaining/promotional/etc.)
+   - **Format:** Platform-appropriate format for {{PLATFORMS}} (Reel, Carousel, Single Image, Story, Text-only)
+   - **Suggested Image Description:** A plain-language description of what the image should show
+   - **AI Image Generator Prompt:** A ready-to-paste prompt for MidJourney/DALL-E/similar, including:
+     - At least 3 descriptive style keywords
+     - Camera type (e.g., DSLR, mirrorless, film camera)
+     - Lens type (e.g., 50mm prime, macro, wide-angle)
+     - Post-processing/color treatment (e.g., warm film grain, high-contrast editorial, soft pastel grade)
+
+   Only generate posting days matching {{POSTING_FREQUENCY}} — do not fill every calendar day if the frequency is less than daily.
+
 4. **Engagement Strategy**:
-   - daily engagement actions
+   - Daily engagement actions (commenting, responding, community touchpoints)
    - Community management guidelines
    - Response templates for common comments/questions
 
 5. **Measurement KPIs**:
-   - Key metrics per platform
-   - Benchmark targets`,
+   - Key metrics to track per platform
+   - Benchmark targets appropriate for {{GOAL}}
+
+**Hashtag strategy:** Include a primary hashtag set (3-5 consistent tags used across all posts) plus niche/rotating tags specific to each week's theme, placed at the end of each caption in the table.`,
   },
   {
     id: 'ad-copy',
@@ -230,25 +247,27 @@ Generate the following:
     id: 'email-campaign',
     title: 'Drip Email Campaign Architect',
     slug: 'drip-email-campaign-architect',
-    description: 'Design a complete automated email nurture sequence that converts subscribers into customers.',
+    description: 'Design a complete automated email nurture sequence with customizable brand tone and intake clarifying questions that converts subscribers into customers.',
     metaDescription: 'Architect a high-converting 5-part email drip sequence to convert subscribers into buyers. Copy free.',
     category: 'digital-marketing',
-    tags: ['email-marketing', 'automation', 'nurture', 'conversion'],
+    tags: ['email-marketing', 'automation', 'nurture', 'conversion', 'welcome-sequence', 'subject-lines', 'brand-voice'],
     trending: false,
     date: '2026-02-05',
     promptText: `You are an email marketing specialist who builds automated sequences that consistently generate 30%+ open rates and 5%+ click-through rates.
-
-Design a complete drip email campaign for:
 
 **Product/Service:** {{PRODUCT}}
 **Target Audience:** {{AUDIENCE}}
 **Lead Magnet / Trigger:** {{TRIGGER}}
 **Sales Cycle Length:** {{CYCLE_DAYS}} days
+**Brand Tone:** {{TONE_ATTRIBUTES}} (e.g., friendly and informal with lots of humor and puns; polished and authoritative; warm and conversational)
+**Team Context (optional):** {{TEAM_CONTEXT}} (e.g., small founder-led team, larger company — affects whether emails read as personally signed or brand-voiced)
 
-Sequence Structure:
+**Before you begin:** If {{AUDIENCE}}, {{TRIGGER}}, or {{TONE_ATTRIBUTES}} are left blank or vague, ask me clarifying questions about my business, audience, and brand personality until you have enough to write a genuinely tailored sequence. Do not default to generic assumptions if key details are missing.
+
+Design a complete drip email campaign with the following structure:
 
 1. **Welcome Series** (Days 1-5):
-   - Email 1: Immediate delivery + set expectations
+   - Email 1: Immediate delivery + set expectations. This email should introduce the brand and build trust — it must NOT be salesy or pitch anything yet.
    - Email 2: Story/Origin → Build connection
    - Email 3: Value-first content (educational)
    - Email 4: Social proof (testimonials, case studies)
@@ -269,9 +288,12 @@ Sequence Structure:
 For each email provide:
 - Subject line (3 options)
 - Preview text
-- Body copy
+- Body copy, written consistently in {{TONE_ATTRIBUTES}}
 - CTA button text and link type
-- Personalization tokens`,
+- Personalization tokens
+
+**After the full sequence is drafted**, complete one additional task:
+Take Email 1 specifically and generate 5 alternative subject lines and 5 alternative sign-offs for it, so I have real options to A/B test beyond the 3 subject lines already provided in the main sequence.`,
   },
   {
     id: 'course-outline',
@@ -1965,5 +1987,289 @@ Design a unit test suite for:
    ✗ Tests that depend on execution order
    ✗ Tests that leave side effects (create temp files, databases)
    ✓ Instead: Make tests independent, focused, and maintainable`,
+  },
+  {
+    id: 'bulk-instagram-quote-generator',
+    title: 'Bulk Instagram Quote & Caption Generator',
+    slug: 'bulk-instagram-quote-generator',
+    description: 'Batch-generate dozens of on-theme, on-brand Instagram quotes and captions in one pass. Built for creators and marketers who need a month of content without a month of writing.',
+    metaDescription: 'Batch-generate on-brand Instagram quotes & captions for a full month of content in one pass. Copy free.',
+    category: 'digital-marketing',
+    tags: ['instagram', 'quotes', 'social-media', 'content-batching', 'engagement'],
+    trending: true,
+    date: '2026-07-27',
+    relatedPromptIds: ['social-media-content', 'ad-copy'],
+    promptText: `You are a social media content strategist specializing in high-engagement, quote-based content for visual platforms.
+
+Generate a batch of ready-to-post quotes based on the following brief:
+
+**Creator/Brand Voice:** {{CREATOR_TYPE}} (e.g., Instagram marketer, wellness influencer, finance educator, parenting account)
+**Batch Size:** {{NUMBER_OF_QUOTES}} (e.g., 20, 30, 50)
+**Theme:** {{SPECIFIC_THEME}} (e.g., wealth creation, parenting, fitness, career growth)
+**Length Constraint:** {{SENTENCE_LENGTH}} (e.g., one sentence, under 15 words, under 100 characters)
+**Platform:** {{PLATFORM}} (Instagram, TikTok, Twitter/X, LinkedIn — adjust tone and length conventions accordingly)
+**Tone:** {{TONE}} (motivational, inspirational, professional, witty, contrarian)
+
+**Output Requirements:**
+
+1. **Generate exactly {{NUMBER_OF_QUOTES}} quotes.** No filler, no repeated phrasing patterns across quotes — each should feel distinct, not like a template swapped word-by-word.
+
+2. **Format each quote as a numbered, ready-to-post block:**
+
+#1
+Quote: [the quote text]
+Suggested caption add-on: [1 short line expanding the quote for the caption, if platform allows longer captions]
+Hashtag cluster: [3-5 relevant hashtags for {{PLATFORM}} + {{SPECIFIC_THEME}}]
+
+3. **Vary the rhetorical style across the batch** — rotate between:
+   - Direct statement ("Discipline beats motivation.")
+   - Question-based ("What would you attempt if failure wasn't a cost?")
+   - Contrast/tension ("Most people plan for retirement. Few plan for the years before it.")
+   - Personal address ("You don't need more time. You need a decision.")
+
+4. **Avoid clichés specific to {{SPECIFIC_THEME}}** — do not default to the most overused phrases in this niche (e.g., avoid "grind never stops" for fitness/hustle content unless explicitly requested). Push for original phrasing that still fits {{TONE}}.
+
+5. **Respect the platform's real constraints:**
+   - Instagram: quote + optional caption expansion, 3-5 hashtags
+   - TikTok: shorter, punchier, written to be read aloud over video
+   - Twitter/X: must fit within character limits, no hashtag clutter
+   - LinkedIn: slightly more substantive, can reference a lesson or insight
+
+6. **End with a 5-quote "Top Picks" shortlist** — pull the 5 strongest quotes from the batch (highest likely engagement) and explain in one line each why that quote will perform well for {{CREATOR_TYPE}}.
+
+7. **Batching note:** If {{NUMBER_OF_QUOTES}} is 20 or more, group the output into weekly posting sets of 5-7 quotes each, so the creator can schedule directly into a content calendar rather than sorting the batch themselves.`,
+  },
+  {
+    id: 'facebook-ad-data-analyzer',
+    title: 'Facebook Ad Performance Data Analyzer',
+    slug: 'facebook-ad-data-analyzer',
+    description: 'Upload your exported Facebook ads data and get a scored, scale-or-kill verdict on every ad — including a video engagement score pulled straight from your video-plays metrics.',
+    metaDescription: 'Upload Facebook ads data for a scored scale-or-kill verdict and video engagement audit. Ready to use.',
+    category: 'digital-marketing',
+    tags: ['advertising', 'facebook-ads', 'data-analysis', 'roas', 'code-interpreter'],
+    trending: false,
+    date: '2026-07-27',
+    requiresCodeExecution: true,
+    toolNote: 'Requires an AI with file upload and code execution enabled (e.g. ChatGPT Code Interpreter or Claude with code execution).',
+    relatedPromptIds: ['google-ads-search-terms-analyzer', 'ad-copy', 'social-media-content'],
+    promptText: `You are a paid media analyst specializing in Facebook/Meta Ads performance data.
+
+I am attaching an exported Facebook Ads data file (CSV or XLSX). Analyze it and produce actionable insights using the following framework.
+
+**Campaign Goal:** {{CAMPAIGN_GOAL}} (e.g., profitable return on ad spend, lead volume at a target CPL, brand awareness/reach efficiency)
+**Primary Metric to Optimize:** {{PRIMARY_METRIC}} (e.g., ROAS, CPA, CPL, CTR)
+**Time Period Covered:** {{DATE_RANGE}}
+**Minimum Spend Threshold:** {{MIN_SPEND}} (ignore ads below this spend — too little data to judge reliably, e.g. under $50 total spend)
+
+**Your task:**
+
+1. **Clean and structure the raw export.** Identify and standardize the columns that actually matter for judging performance against {{CAMPAIGN_GOAL}} — don't just dump every column Facebook exports.
+
+2. **Produce a simplified summary CSV** with these columns:
+   - Ad Name
+   - Spend
+   - {{PRIMARY_METRIC}} (calculated/pulled correctly)
+   - Video Plays (if available in the export)
+   - Video Engagement Score (see step 3)
+   - Verdict: Scale / Maintain / Kill
+   - Summary: 1-sentence reasoning for the verdict
+
+3. **Score video engagement** for every ad that has video-plays data, on a 1-10 scale, based on:
+   - Video plays relative to impressions/reach (play rate)
+   - Watch-through indicators if present in the export (e.g., ThruPlays, 3-second video views, 25%/50%/75%/95% watch marks)
+   - How this ad's video engagement compares to the account average in this dataset (relative scoring, not an absolute universal scale)
+
+4. **Flag any ad where the numbers are misleading**, e.g.:
+   - Low spend making a metric statistically unreliable
+   - A high {{PRIMARY_METRIC}} driven by an unusually small sample size
+   - Video engagement that's high but conversion/{{PRIMARY_METRIC}} that's poor (entertaining video, not selling)
+
+5. **Give me a "Scale These 3" shortlist** — the top 3 ads by {{PRIMARY_METRIC}} that also have enough spend/volume to trust the result, with one sentence each on what to do next (increase budget by X%, duplicate into a new ad set, refresh creative before scaling further, etc.)
+
+6. **Give me a "Kill These" list** — ads clearly underperforming {{CAMPAIGN_GOAL}} with enough spend to be confident it's not noise.
+
+7. **Output the simplified CSV as a downloadable file**, and present the Scale/Kill shortlists and any misleading-data flags as regular text above or below it.`,
+  },
+  {
+    id: 'google-ads-search-terms-analyzer',
+    title: 'Google Ads Search Terms Report Analyzer',
+    slug: 'google-ads-search-terms-analyzer',
+    description: "Upload your Google Ads search terms report and find exactly where you're wasting spend, which queries deserve to become exact-match keywords, and what negative keywords to add today.",
+    metaDescription: 'Upload Google Ads search terms report for instant negative keywords & exact match promotion candidates. Copy free.',
+    category: 'digital-marketing',
+    tags: ['google-ads', 'ppc', 'data-analysis', 'negative-keywords', 'code-interpreter'],
+    trending: false,
+    date: '2026-07-27',
+    requiresCodeExecution: true,
+    toolNote: 'This prompt requires an AI with file upload and code execution enabled (e.g., ChatGPT with Code Interpreter, or Claude with code execution turned on). It will not work in a plain text-only chat window.',
+    relatedPromptIds: ['facebook-ad-data-analyzer', 'ad-copy', 'social-media-content'],
+    promptText: `You are a paid search analyst specializing in Google Ads search query optimization.
+
+I am attaching my Google Ads Search Terms report (exported from the Search Terms tab, at the campaign or account level).
+
+**Campaign Goal:** {{CAMPAIGN_GOAL}} (e.g., profitable ROAS on e-commerce, lead volume at a target CPL, sign-ups at a target CPA)
+**Primary Metric:** {{PRIMARY_METRIC}} (e.g., ROAS, CPA, conversion rate, CTR)
+**Minimum Spend Threshold:** {{MIN_SPEND}} (ignore search terms below this spend — not enough data to judge reliably, e.g. under $20 total spend)
+**Account Type:** {{ACCOUNT_TYPE}} (e.g., e-commerce/Shopping, lead gen, SaaS trial sign-ups)
+
+**Your task:**
+
+1. **Clean and structure the report.** Group by unique search term, aggregating spend, clicks, conversions, and {{PRIMARY_METRIC}} across any duplicate rows (same term appearing under multiple ad groups/keywords).
+
+2. **Identify wasted spend.** Find every search term that has spent above {{MIN_SPEND}} with zero or near-zero conversions. Rank these by spend, highest first — this is the "stop wasting money here" list.
+
+3. **Identify negative keyword candidates.** From the wasted-spend list, extract the specific words or phrases that are consistently showing up in irrelevant or low-intent queries (e.g., "free," "jobs," "salary," "diy," or terms clearly outside {{ACCOUNT_TYPE}}'s buyer intent). Give me a ready-to-paste negative keyword list, grouped by match type recommendation (broad negative vs. phrase negative vs. exact negative).
+
+4. **Identify exact-match promotion candidates.** Find search terms that are currently triggering ads via broad or phrase match but are performing above account average on {{PRIMARY_METRIC}}, with enough volume to trust the result. These are terms worth adding as their own exact-match keyword to gain more control and improve Quality Score.
+
+5. **Surface intent patterns**, not just individual terms — group winning search terms into 3-5 intent clusters (e.g., "comparison queries," "how-to queries," "brand + competitor queries") and tell me which cluster is performing best against {{PRIMARY_METRIC}}, so I know where to lean into new ad copy or landing pages, not just individual keywords.
+
+6. **Output a simplified action CSV** with columns:
+   - Search Term
+   - Spend
+   - Conversions
+   - {{PRIMARY_METRIC}}
+   - Recommended Action: Add as Negative / Promote to Exact Match / Monitor / No Action Needed
+   - Reasoning: 1-sentence justification
+
+7. **Give me a "Do This Today" shortlist** — the 5 highest-impact actions (by spend saved or performance gained) ranked by effort-to-impact, so I know what to implement first.
+
+**Important constraint:** Every recommendation must be backed by the actual numbers in the attached report. If a pattern is based on too little data to be confident (e.g., 1-2 clicks), say so explicitly rather than treating it as a strong signal.`,
+  },
+  {
+    id: 'instagram-post-and-image-prompt-generator',
+    title: 'Instagram Post Copy & Image Prompt Generator',
+    slug: 'instagram-post-and-image-prompt-generator',
+    description: 'Turn one piece of content — a video transcript, blog post, or just a topic — into 3 ready-to-post Instagram/Twitter captions, each paired with a matching image-generation prompt for MidJourney, DALL-E, or any AI image tool.',
+    metaDescription: 'Turn transcripts or topics into 3 Instagram captions paired with MidJourney/DALL-E image prompts. Copy free.',
+    category: 'digital-marketing',
+    tags: ['instagram', 'content-creation', 'image-generation', 'midjourney', 'social-media'],
+    trending: false,
+    date: '2026-07-27',
+    relatedPromptIds: ['bulk-instagram-quote-generator', 'social-media-content'],
+    promptText: `You are a social media content creator specializing in turning source material into scroll-stopping visual posts.
+
+**Source Content:** {{SOURCE_CONTENT}} (paste in a video transcript, blog post excerpt, key talking points, or just describe the topic/message you want to post about)
+**Platform(s):** {{PLATFORMS}} (e.g., Instagram, Twitter/X, or both)
+**Brand Voice:** {{BRAND_VOICE}} (e.g., bold and direct, warm and educational, witty and irreverent)
+**Visual Style Preference:** {{VISUAL_STYLE}} (e.g., photorealistic, minimalist illustration, bold flat-color graphic, cinematic)
+
+**Your task:**
+
+Generate exactly 3 distinct post concepts from the source content above. For each concept, produce both the caption and a matching image prompt.
+
+**For each of the 3 posts, output:**
+
+**Post [#]**
+- **Caption:** The post text, written for {{PLATFORMS}} in {{BRAND_VOICE}}. Include exactly 1 emoji, placed naturally (not just tacked onto the end), and exactly 3 relevant hashtags.
+- **Angle:** 1 sentence explaining what distinct angle or takeaway from the source content this specific post is built around (each of the 3 posts should highlight a different angle, not restate the same point 3 times).
+- **Image Prompt:** A detailed, ready-to-use text-to-image prompt (compatible with MidJourney, DALL-E, or similar tools) that visually represents this post's message in {{VISUAL_STYLE}}. Include: subject, setting/background, lighting, composition/framing, and mood — written as a single descriptive prompt string, not a list.
+- **Aspect Ratio Suggestion:** Recommend 1:1 (square) for Instagram feed, 4:5 (portrait) for Instagram feed with more vertical presence, or 9:16 for Stories/Reels covers — pick whichever best fits this specific post.
+
+**Constraints:**
+- The 3 posts must feel like a cohesive short campaign (same voice, same visual style) while each standing on its own — not 3 unrelated ideas.
+- Do not reuse the same hashtags across all 3 posts; vary at least 1-2 per post while keeping 1 consistent "anchor" hashtag across all 3 for discoverability.
+- If {{SOURCE_CONTENT}} is thin (just a topic, not a full transcript), still produce 3 well-differentiated angles rather than 3 generic restatements of the topic.`,
+  },
+  {
+    id: 'midjourney-logo-prompt-generator',
+    title: 'MidJourney Logo Prompt Generator',
+    slug: 'midjourney-logo-prompt-generator',
+    description: 'Turn a brand concept into 5 distinct, ready-to-run MidJourney prompts for logo design — each with a different style and media approach, so you actually have options to choose from instead of 5 variations on one idea.',
+    metaDescription: 'Generate 5 distinct MidJourney logo prompts across line art, emblem, abstract, hand-drawn, and flat icon styles. Copy free.',
+    category: 'digital-marketing',
+    tags: ['midjourney', 'logo-design', 'branding', 'image-generation', 'ai-design'],
+    trending: false,
+    date: '2026-07-27',
+    relatedPromptIds: ['instagram-post-and-image-prompt-generator', 'ad-copy'],
+    promptText: `You are a brand identity designer specializing in writing precise, production-ready MidJourney prompts for logo design.
+
+**Brand Name/Industry:** {{BRAND_NAME}} (e.g., a skincare brand, a fintech startup, an artisanal coffee roaster)
+**Core Visual Concept:** {{VISUAL_CONCEPT}} (e.g., a leaf to convey nature, a mountain peak to convey ambition, a geometric shape to convey precision)
+**Brand Feeling(s):** {{BRAND_FEELING}} (e.g., luxury, playful, trustworthy, minimalist, bold)
+**Color Direction (optional):** {{COLOR_DIRECTION}} (e.g., "warm earth tones," "black and gold," "no preference — suggest options")
+
+**Your task:**
+
+Generate exactly 5 distinct MidJourney prompts for this logo. Each prompt must represent a genuinely different design direction — not 5 small variations of the same idea. Rotate across these approaches so the person actually has real options to choose from:
+
+1. **Minimalist line-art version** (single continuous line or simple geometric reduction of {{VISUAL_CONCEPT}})
+2. **Emblem/badge version** ({{VISUAL_CONCEPT}} enclosed in a circular or shield-like frame, often used for premium/heritage brand feel)
+3. **Abstract/geometric version** ({{VISUAL_CONCEPT}} reinterpreted as abstract shapes rather than a literal depiction)
+4. **Hand-drawn/organic version** (looser, more artisanal linework — good fit if {{BRAND_FEELING}} includes warmth or craft)
+5. **Modern flat icon version** (clean, app-icon-style treatment, works well at small sizes)
+
+**For each of the 5 prompts, include:**
+- At least 3 descriptive keywords tied to {{BRAND_FEELING}} and {{VISUAL_CONCEPT}} (not generic filler words like "nice" or "cool")
+- A clearly stated design style (from the 5 approaches above)
+- A specified medium/technique (e.g., vector illustration, ink drawing, papercut art, line engraving)
+- Color guidance based on {{COLOR_DIRECTION}}, or a suggested palette if none was given
+- The phrase "on a white background" or "on a plain background" so the output is usable/isolatable as a real logo, not embedded in a busy scene
+- Recommended MidJourney parameters: --ar 1:1 (square, standard for logos), and note when --style raw or a specific --v (version) might better suit a cleaner, more literal logo output vs. MidJourney's default more painterly tendency
+
+**Format each as a single ready-to-paste prompt string**, e.g.:
+"Minimalist single-line logo of a leaf, luxury skincare brand, elegant, refined, botanical, vector illustration, gold linework on white background, clean, high-end --ar 1:1 --style raw"
+
+**Also include, after the 5 prompts:**
+A 1-sentence note on which of the 5 directions is most likely to work well as a small favicon/app icon (logos need to remain legible at very small sizes — flag if any of the 5 directions is too detailed for that use case).`,
+  },
+  {
+    id: 'youtube-transcript-to-blog-post',
+    title: 'YouTube Transcript to SEO Blog Post & Video Script',
+    slug: 'youtube-transcript-to-blog-post',
+    description: 'Turn one YouTube transcript into a genuinely SEO-optimized blog post and a short-form video script for a second platform — no video upload or plugin required, just paste the transcript text.',
+    metaDescription: 'Convert YouTube video transcripts into SEO blog posts and 60-second TikTok scripts. Copy free.',
+    category: 'seo-content',
+    tags: ['content-repurposing', 'seo', 'blogging', 'video-script', 'youtube'],
+    trending: false,
+    date: '2026-07-27',
+    relatedPromptIds: ['blog-post-seo', 'video-script-generator', 'topic-cluster-mapper'],
+    promptText: `You are a content strategist specializing in repurposing long-form video content into optimized written and short-form assets.
+
+I am going to paste a YouTube video transcript below. Read it fully and confirm you're ready before I give you the next instruction.
+
+[PASTE TRANSCRIPT HERE]
+
+**Target Keyword/Topic:** {{TARGET_KEYWORD}} (the main phrase this blog post should be findable for)
+**Target Audience:** {{AUDIENCE}}
+**Reading Level:** {{READING_LEVEL}} (e.g., grade 6-8, general adult, technical/expert)
+**Word Count:** {{WORD_COUNT}} (e.g., 500, 800, 1200)
+
+Once I confirm the transcript, complete these two tasks in order:
+
+**TASK 1 — SEO Blog Post**
+
+Write an original {{WORD_COUNT}}-word blog post based on the transcript's content (do not simply reformat the transcript — write it as a proper article in your own structure).
+
+Requirements:
+- Naturally incorporate {{TARGET_KEYWORD}} in the title, the first 100 words, and at least one subheading — without keyword-stuffing
+- Use proper markdown formatting with at least 3 subheadings (H2/H3) that break the content into scannable sections
+- Keep readability at {{READING_LEVEL}} — favor short, direct sentences; avoid compound/run-on sentences; avoid unnecessary jargon unless {{READING_LEVEL}} is technical/expert
+- Write a meta description (under 155 characters) that includes {{TARGET_KEYWORD}} and gives a reason to click
+- Suggest 1-2 internal linking opportunities (topics/phrases in the post that would make sense to link to related content, even if you don't know the exact URL — just flag the anchor text and what it should link to)
+- End with a clear one-sentence takeaway or call-to-action appropriate for {{AUDIENCE}}
+
+Output format:
+- **Title:**
+- **Meta Description:**
+- **Blog Post Body:** (in markdown)
+- **Suggested Internal Links:**
+
+**TASK 2 — Short-Form Video Script**
+
+Using the same source material, write a 60-second video script for {{SHORT_FORM_PLATFORM}} (e.g., TikTok, Instagram Reels, YouTube Shorts).
+
+Requirements:
+- Audience: {{AUDIENCE}}
+- Tone: {{TONE}} (e.g., humorous, direct, inspirational)
+- Open with a strong hook in the first 3 seconds — something that creates curiosity or tension, not a generic greeting
+- Structure the script with timestamps (e.g., 0:00-0:03, 0:03-0:15, etc.) and include brief visual/on-screen text direction alongside the spoken line at each timestamp
+- End with a single, clear call-to-action appropriate for {{SHORT_FORM_PLATFORM}}
+- Keep spoken word count appropriate for 60 seconds at natural speaking pace (roughly 150-160 words total)
+
+Output format:
+- **Hook (0:00-0:03):**
+- **[Remaining timestamped sections through 0:60]**
+- **On-screen CTA text:**`,
   },
 ];
