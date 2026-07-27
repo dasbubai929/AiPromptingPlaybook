@@ -1,10 +1,12 @@
 ---
+import { SITE_TITLE } from '../consts';
+
 const footerLinks = [
   { href: '/about', label: 'About' },
   { href: '/blog', label: 'Blog' },
   { href: '/contact', label: 'Contact' },
-  { href: '/privacy', label: 'Privacy Policy' },
-  { href: '/terms', label: 'Terms of Use' },
+  { href: '/privacy-policy', label: 'Privacy Policy' },
+  { href: '/terms-conditions', label: 'Terms & Conditions' },
 ];
 
 const categories = [
@@ -22,7 +24,7 @@ const categories = [
       <div class="sm:col-span-2 lg:col-span-1">
         <a href="/" class="flex items-center gap-2 text-lg font-semibold">
           <span class="mesh-gradient inline-block h-6 w-6 rounded-md"></span>
-          <span>AI Prompting Playbook</span>
+          <span>{SITE_TITLE}</span>
         </a>
         <p class="mt-3 text-sm text-mute leading-relaxed max-w-xs">
           Enterprise-grade AI prompts across every niche. Search, copy, and deploy with confidence.
@@ -67,7 +69,7 @@ const categories = [
     </div>
 
     <div class="mt-12 border-t border-white/5 pt-6 text-center text-xs text-mute">
-      &copy; {new Date().getFullYear()} AI Prompting Playbook. All rights reserved.
+      &copy; {new Date().getFullYear()} {SITE_TITLE}. All rights reserved.
     </div>
   </div>
 </footer>

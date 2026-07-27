@@ -1,8 +1,8 @@
 {
   "tsx": "^4.17.0",
-  "name": "ai-prompting-playbook",
+  "name": "ai-prompts-suite",
   "version": "1.0.0",
-  "description": "Enterprise-Grade AI Prompting Playbook",
+  "description": "Enterprise-Grade AI Prompts Suite",
   "scripts": {
     "dev": "astro dev --host 0.0.0.0 --port 3000",
     "build": "astro build",

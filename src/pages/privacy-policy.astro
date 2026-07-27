@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_URL, SITE_TITLE } from '../consts';
+
+const canonical = `${SITE_URL}/privacy-policy`;
+---
+
+<Layout
+  title="Privacy Policy"
+  description={`Privacy Policy for ${SITE_TITLE} (aipromptssuite.com) - Learn how we collect information, handle cookies, and protect CCPA and GDPR rights.`}
+  canonical={canonical}
+>
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <header class="mb-10 text-center sm:text-left">
+      <span class="inline-block rounded-full bg-link/20 px-3 py-1 text-xs font-medium text-link font-mono font-semibold">Legal</span>
+      <h1 class="mt-3 text-3xl font-bold tracking-tight text-canvas sm:text-4xl">Privacy Policy</h1>
+      <p class="mt-2 text-sm text-body">Last updated: July 27, 2026</p>
+    </header>
+
+    <div class="space-y-10 text-body leading-relaxed">
+      <section class="rounded-xl border border-white/5 bg-surface/50 p-6 sm:p-8">
+        <h2 class="text-xl font-semibold text-canvas mb-4">Information Collection</h2>
+        <p class="mb-3">
+          At <strong>aipromptssuite.com</strong>, we prioritize the privacy of our visitors. Like most standard website servers, we log non-identifiable web browser data and traffic statistics. These log files may include internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date/time stamps, referring/exit pages, and number of clicks to analyze trends, administer the site, and track user movement around the site.
+        </p>
+        <p>
+          <strong>Client-Side Prompt Execution:</strong> All AI prompt templates, prompt codes, and guides hosted on aipromptssuite.com run entirely on your client-side browser or local machine. We do not store, record, transmit, or harvest any prompt inputs or outputs that you generate, customize, or copy from our platform.
+        </p>
+      </section>
+
+      <section class="rounded-xl border border-white/5 bg-surface/50 p-6 sm:p-8">
+        <h2 class="text-xl font-semibold text-canvas mb-4">Google AdSense & Cookies</h2>
+        <p class="mb-3">
+          aipromptssuite.com uses cookies to store information about visitors' preferences, record user-specific information on which pages the user accesses or visits, and customize web page content based on visitors' browser type or other information sent via their browser.
+        </p>
+        <p class="mb-3">
+          Third-party vendors, including Google AdSense, use cookies (such as the DoubleClick DART cookie) to serve ads to users based on prior visits to our website or other websites on the Internet.
+        </p>
+        <p>
+          <strong>Opt-Out Options:</strong> Visitors may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" class="text-link underline hover:text-link-deep transition-colors">Google AdSettings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" class="text-link underline hover:text-link-deep transition-colors">aboutads.info</a>.
+        </p>
+      </section>
+
+      <section class="rounded-xl border border-white/5 bg-surface/50 p-6 sm:p-8">
+        <h2 class="text-xl font-semibold text-canvas mb-4">CCPA Rights (California Consumer Privacy Act)</h2>
+        <p class="mb-3">
+          Under the California Consumer Privacy Act (CCPA), California consumers have specific privacy rights regarding their personal data:
+        </p>
+        <ul class="list-disc pl-6 space-y-2 mb-4">
+          <li><strong>Right to Disclosure:</strong> Request that a business disclose the categories and specific pieces of personal data collected about consumers.</li>
+          <li><strong>Right to Deletion:</strong> Request that a business delete any personal data about the consumer that a business has collected.</li>
+          <li><strong>Right to Opt-Out of Sale:</strong> Request that a business that sells a consumer's personal data, not sell the consumer's personal data.</li>
+        </ul>
+        <p>
+          <strong>We Do Not Sell Personal Data:</strong> aipromptssuite.com does not sell, trade, or rent personal information to third parties. If you submit a CCPA request, we have one month to respond to you. Please contact us if you wish to exercise any of these rights.
+        </p>
+      </section>
+
+      <section class="rounded-xl border border-white/5 bg-surface/50 p-6 sm:p-8">
+        <h2 class="text-xl font-semibold text-canvas mb-4">GDPR Rights (General Data Protection Regulation)</h2>
+        <p class="mb-3">
+          We want to ensure you are fully aware of all of your data protection rights under the General Data Protection Regulation (GDPR). Every user is entitled to the following rights:
+        </p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Right to Access:</strong> You have the right to request copies of your personal data.</li>
+          <li><strong>Right to Rectification:</strong> You have the right to request that we correct any information you believe is inaccurate or complete information you believe is incomplete.</li>
+          <li><strong>Right to Erasure:</strong> You have the right to request that we erase your personal data, under certain conditions.</li>
+          <li><strong>Right to Restrict Processing:</strong> You have the right to request that we restrict the processing of your personal data, under certain conditions.</li>
+          <li><strong>Right to Object to Processing:</strong> You have the right to object to our processing of your personal data, under certain conditions.</li>
+        </ul>
+      </section>
+
+      <section class="rounded-xl border border-white/5 bg-surface/50 p-6 sm:p-8">
+        <h2 class="text-xl font-semibold text-canvas mb-4">Contact Information</h2>
+        <p>
+          If you have any questions or suggestions regarding our Privacy Policy or wish to exercise your CCPA or GDPR data protection rights, please visit our <a href="/contact" class="text-link underline hover:text-link-deep transition-colors font-medium">Contact Page</a> to get in touch with our team.
+        </p>
+      </section>
+    </div>
+  </div>
+</Layout>

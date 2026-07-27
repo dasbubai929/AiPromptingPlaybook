@@ -1,19 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { SITE_URL } from '../consts';
+import { SITE_URL, SITE_TITLE } from '../consts';
 
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
-  name: 'Contact AI Prompting Playbook',
-  description: 'Get in touch with the AI Prompting Playbook team.',
+  name: `Contact ${SITE_TITLE}`,
+  description: `Get in touch with the ${SITE_TITLE} team.`,
   url: `${SITE_URL}/contact`,
 });
 ---
 
 <Layout
   title="Contact"
-  description="Get in touch with the AI Prompting Playbook team. Share suggestions, report issues, or request new prompts."
+  description={`Get in touch with the ${SITE_TITLE} team. Share suggestions, report issues, or request new prompts.`}
   canonical={`${SITE_URL}/contact`}
   schema={schema}
 >

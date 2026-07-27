@@ -1,14 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { SITE_URL } from '../consts';
+import { SITE_URL, SITE_TITLE } from '../consts';
 
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'AboutPage',
-      name: 'About AI Prompting Playbook',
-      description: 'Learn about the AI Prompting Playbook — our mission, founder Mrittunjoy Das, and approach to enterprise-grade AI prompting.',
+      name: `About ${SITE_TITLE}`,
+      description: `Learn about ${SITE_TITLE} — our mission, founder Mrittunjoy Das, and approach to enterprise-grade AI prompting.`,
       url: `${SITE_URL}/about`,
       mainEntity: {
         '@type': 'Person',
@@ -24,7 +24,7 @@ const schema = JSON.stringify({
 
 <Layout
   title="About"
-  description="Learn about the AI Prompting Playbook — our mission, founder Mrittunjoy Das, and approach to enterprise-grade AI prompting."
+  description={`Learn about ${SITE_TITLE} — our mission, founder Mrittunjoy Das, and approach to enterprise-grade AI prompting.`}
   canonical={`${SITE_URL}/about`}
   schema={schema}
 >
@@ -38,7 +38,7 @@ const schema = JSON.stringify({
 
     <div class="mt-12 space-y-8 text-base text-body leading-relaxed">
       <p>
-        The <strong class="text-canvas">AI Prompting Playbook</strong> is a curated library of enterprise-grade AI prompts 
+        <strong class="text-canvas">{SITE_TITLE}</strong> is a curated library of enterprise-grade AI prompts 
         designed for professionals across every industry. We believe that the quality of AI output is determined by the 
         quality of the input — and great prompts should be shared, not reinvented.
       </p>
@@ -62,14 +62,14 @@ const schema = JSON.stringify({
           </div>
         </div>
         <p class="text-sm text-body leading-relaxed">
-          The AI Prompting Playbook was created and is actively curated by <strong>Mrittunjoy Das</strong>. Mrittunjoy also built and runs <a href="https://taxdebtwealthsuite.com" target="_blank" rel="noopener noreferrer" class="text-link underline hover:text-link-deep transition-colors">TaxDebtWealthSuite.com</a>, a specialized financial calculator platform. He engineered this prompt library using the same SEO-first, niche-focused approach—ensuring every prompt delivers high-value, production-ready outputs for real-world professional workflows.
+          {SITE_TITLE} was created and is actively curated by <strong>Mrittunjoy Das</strong>. Mrittunjoy also built and runs <a href="https://taxdebtwealthsuite.com" target="_blank" rel="noopener noreferrer" class="text-link underline hover:text-link-deep transition-colors">TaxDebtWealthSuite.com</a>, a specialized financial calculator platform. He engineered this prompt library using the same SEO-first, niche-focused approach—ensuring every prompt delivers high-value, production-ready outputs for real-world professional workflows.
         </p>
       </div>
 
       <h2 class="text-xl font-semibold text-canvas">Why We Built This</h2>
       <p>
         Prompt engineering is the most accessible high-leverage skill in the AI era. Yet most professionals spend 
-        countless hours crafting prompts from scratch — often producing mediocre results. We built the Playbook to 
+        countless hours crafting prompts from scratch — often producing mediocre results. We built {SITE_TITLE} to 
         solve this: a searchable, categorized collection of prompts that have been refined through hundreds of iterations.
       </p>
 
@@ -96,7 +96,7 @@ const schema = JSON.stringify({
       <h2 class="text-xl font-semibold text-canvas">Our Vision</h2>
       <p>
         We envision a world where every professional has access to expertly crafted AI prompts — eliminating the 
-        friction between intent and output. The Playbook is our contribution to making AI more accessible, more 
+        friction between intent and output. {SITE_TITLE} is our contribution to making AI more accessible, more 
         effective, and more professional for everyone.
       </p>
 

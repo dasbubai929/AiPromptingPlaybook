@@ -18,7 +18,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Learn the fundamental principles of prompt engineering and how to communicate effectively with AI models.',
     tags: ['prompt-engineering', 'basics', 'tutorial'],
     date: '2026-01-10',
-    author: 'AI Prompting Playbook',
+    author: 'AI Prompts Suite',
     readingTime: '8 min',
     content: `## What is Prompt Engineering?
 
@@ -133,7 +133,7 @@ Start with specific, role-assigned prompts. Break complex tasks into chains. Spe
     excerpt: 'Master the technique of role priming to unlock expert-level responses from AI models for any domain.',
     tags: ['prompt-engineering', 'role-priming', 'advanced'],
     date: '2026-01-17',
-    author: 'AI Prompting Playbook',
+    author: 'AI Prompts Suite',
     readingTime: '10 min',
     content: `## What is Role Priming?
 
@@ -248,7 +248,7 @@ The key is specificity — the more precisely you define the role, expertise, an
     excerpt: 'Learn how to use constraint guards to ensure AI outputs stay within safe, relevant, and actionable boundaries.',
     tags: ['prompt-engineering', 'constraints', 'reliability'],
     date: '2026-01-24',
-    author: 'AI Prompting Playbook',
+    author: 'AI Prompts Suite',
     readingTime: '9 min',
     content: `## What Are Constraint Guards?
 
@@ -382,7 +382,7 @@ Invest time in designing guards as carefully as you design instructions. The bes
     excerpt: 'A curated collection of SEO-focused prompts that help content creators rank higher, write faster, and scale smarter.',
     tags: ['seo', 'content-creation', 'prompt-collection', 'marketing'],
     date: '2026-02-01',
-    author: 'AI Prompting Playbook',
+    author: 'AI Prompts Suite',
     readingTime: '11 min',
     content: `## Why SEO-Focused Prompts Matter
 
@@ -472,7 +472,7 @@ The most successful content creators are building libraries of proven prompts th
     excerpt: 'Discover how to batch-generate a full month of high-engagement Instagram quotes and captions in a single AI pass using role priming and platform constraints.',
     tags: ['social-media', 'instagram', 'content-batching', 'prompt-engineering'],
     date: '2026-07-27',
-    author: 'AI Prompting Playbook',
+    author: 'AI Prompts Suite',
     readingTime: '7 min',
     content: `## Why Manual Quote-Writing Doesn't Scale for Daily Creators
 
@@ -553,7 +553,7 @@ Once you have generated your quote bank with the [Bulk Instagram Quote & Caption
     excerpt: 'Learn how to process exported Facebook ad campaign CSVs with AI code execution to get instant, mathematically sound scale-or-kill recommendations.',
     tags: ['advertising', 'facebook-ads', 'data-analysis', 'prompt-engineering'],
     date: '2026-07-27',
-    author: 'AI Prompting Playbook',
+    author: 'AI Prompts Suite',
     readingTime: '6 min',
     content: `## Why Manually Eyeballing Facebook Ads Exports Fails
 
@@ -623,7 +623,7 @@ Use the [Facebook Ad Performance Data Analyzer](/prompts/facebook-ad-data-analyz
     excerpt: 'Discover how to turn a raw Google Ads search terms report export into instant negative keyword lists and high-converting exact-match promotion candidates using AI code execution.',
     tags: ['google-ads', 'ppc', 'data-analysis', 'prompt-engineering'],
     date: '2026-07-27',
-    author: 'AI Prompting Playbook',
+    author: 'AI Prompts Suite',
     readingTime: '6 min',
     content: `## Why Search Terms Reports Are the Most Under-Used Data in Google Ads
 
@@ -698,7 +698,7 @@ Stop letting irrelevant search queries eat into your profit margins. Upload your
     excerpt: 'Learn how to transform a single video transcript or article into three distinct, scroll-stopping Instagram posts complete with custom MidJourney and DALL-E image prompts.',
     tags: ['instagram', 'content-creation', 'image-generation', 'prompt-engineering'],
     date: '2026-07-27',
-    author: 'AI Prompting Playbook',
+    author: 'AI Prompts Suite',
     readingTime: '6 min',
     content: `## The Highest-Leverage Content Habit Most Creators Skip
 
@@ -778,7 +778,7 @@ Once you have identified your top-performing post concept, expand that winning t
     excerpt: 'Learn how to generate 5 distinct, high-quality logo design concepts in MidJourney across minimalist, emblem, abstract, hand-drawn, and flat icon styles.',
     tags: ['midjourney', 'logo-design', 'branding', 'prompt-engineering'],
     date: '2026-07-27',
-    author: 'AI Prompting Playbook',
+    author: 'AI Prompts Suite',
     readingTime: '6 min',
     content: `## Why Most MidJourney Logo Prompts Fail
 
@@ -857,7 +857,7 @@ Use our companion [Instagram Post Copy & Image Prompt Generator](/prompts/instag
     excerpt: 'Learn how to generate a complete 30-day multi-platform content calendar that pairs persuasive captions with production-ready AI image prompts for every post.',
     tags: ['social-media', 'content-calendar', 'image-generation', 'prompt-engineering'],
     date: '2026-07-27',
-    author: 'AI Prompting Playbook',
+    author: 'AI Prompts Suite',
     readingTime: '7 min',
     content: `## The Hidden Bottleneck in Social Media Planning
 
@@ -933,7 +933,7 @@ Once your monthly content calendar is locked in, expand your publishing toolkit 
     excerpt: 'Discover how to turn a raw YouTube video transcript into a fully SEO-optimized blog post and a high-converting 60-second TikTok script without extra plugins.',
     tags: ['content-repurposing', 'seo', 'youtube', 'prompt-engineering'],
     date: '2026-07-27',
-    author: 'AI Prompting Playbook',
+    author: 'AI Prompts Suite',
     readingTime: '6 min',
     content: `## No Plugins Required: The Power of Raw Video Transcripts
 
@@ -1002,7 +1002,7 @@ To explore longer-form educational video planning beyond short 60-second scripts
     excerpt: 'Learn how to architect a 30-day automated email drip sequence that builds trust, delivers value, and converts subscribers into loyal customers.',
     tags: ['email-marketing', 'automation', 'nurture', 'prompt-engineering'],
     date: '2026-07-27',
-    author: 'AI Prompting Playbook',
+    author: 'AI Prompts Suite',
     readingTime: '7 min',
     content: `## The Fatal Flaw in Most Automated Welcome Emails
 

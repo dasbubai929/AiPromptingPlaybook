@@ -3,14 +3,14 @@ import Layout from '../../layouts/Layout.astro';
 import { blogPosts } from '../../data/blog';
 import BlogCard from '../../components/BlogCard.astro';
 import Sidebar from '../../components/Sidebar.astro';
-import { SITE_URL } from '../../consts';
+import { SITE_URL, SITE_TITLE } from '../../consts';
 
 const sortedBlogPosts = [...blogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Blog',
-  name: 'AI Prompting Playbook Blog',
+  name: `${SITE_TITLE} Blog`,
   description: 'Prompt engineering insights, tutorials, and best practices.',
   url: `${SITE_URL}/blog`,
 });

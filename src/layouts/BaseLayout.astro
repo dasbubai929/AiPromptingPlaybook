@@ -1,12 +1,13 @@
 ---
-const { title } = Astro.props
+import { SITE_TITLE } from '../consts';
+const { title } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ? title + " | AI Prompts Playbook" : "AI Prompts Playbook"}</title>
+    <title>{title ? `${title} | ${SITE_TITLE}` : SITE_TITLE}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/global.css" />
   </head>

@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_URL, SITE_TITLE } from '../consts';
+
+const canonical = `${SITE_URL}/terms-conditions`;
+---
+
+<Layout
+  title="Terms & Conditions"
+  description={`Terms & Conditions for ${SITE_TITLE} (aipromptssuite.com) - Review the agreement to terms, permitted personal use, disclaimer of warranties, limitation of liability, and intellectual property.`}
+  canonical={canonical}
+>
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <header class="mb-10 text-center sm:text-left">
+      <span class="inline-block rounded-full bg-link/20 px-3 py-1 text-xs font-medium text-link font-mono font-semibold">Legal</span>
+      <h1 class="mt-3 text-3xl font-bold tracking-tight text-canvas sm:text-4xl">Terms & Conditions</h1>
+      <p class="mt-2 text-sm text-body">Last updated: July 27, 2026</p>
+    </header>
+
+    <div class="space-y-10 text-body leading-relaxed">
+      <section class="rounded-xl border border-white/5 bg-surface/50 p-6 sm:p-8">
+        <h2 class="text-xl font-semibold text-canvas mb-4">Agreement to Terms</h2>
+        <p>
+          By accessing and using <strong>aipromptssuite.com</strong> ("Site"), you agree to be bound by these Terms & Conditions, all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws. If you do not agree with any of these terms, you are prohibited from using or accessing this site.
+        </p>
+      </section>
+
+      <section class="rounded-xl border border-white/5 bg-surface/50 p-6 sm:p-8">
+        <h2 class="text-xl font-semibold text-canvas mb-4">Permitted Personal Use</h2>
+        <p class="mb-3">
+          Permission is granted to temporarily view, copy, and use the prompt templates, prompt codes, and guides available on aipromptssuite.com for personal, educational, and internal professional workflows.
+        </p>
+        <p class="mb-3">
+          Under this permitted personal use license, you may not:
+        </p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>Bulk scrape, systematically extract, or re-publish our prompt database into a competing commercial prompt directory without prior written permission.</li>
+          <li>Remove any copyright or proprietary notations from the materials.</li>
+          <li>Attempt to decompile or reverse engineer any software or scripts contained on aipromptssuite.com.</li>
+        </ul>
+      </section>
+
+      <section class="rounded-xl border border-white/5 bg-surface/50 p-6 sm:p-8">
+        <h2 class="text-xl font-semibold text-canvas mb-4">Disclaimer of Warranties</h2>
+        <p class="mb-3">
+          The materials and prompt templates on aipromptssuite.com are provided on an <strong>"as-is"</strong> and <strong>"as-available"</strong> basis. aipromptssuite.com makes no warranties, expressed or implied, and hereby disclaims and negates all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.
+        </p>
+        <p>
+          AI model outputs generated using our prompts depend on third-party artificial intelligence engines (such as OpenAI ChatGPT, Google Gemini, Anthropic Claude, etc.). We do not warrant or make any representations concerning the accuracy, likely results, or reliability of outputs produced by external AI models using our prompts.
+        </p>
+      </section>
+
+      <section class="rounded-xl border border-white/5 bg-surface/50 p-6 sm:p-8">
+        <h2 class="text-xl font-semibold text-canvas mb-4">Limitation of Liability</h2>
+        <p>
+          In no event shall aipromptssuite.com or its owners, operators, partners, or suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on aipromptssuite.com, even if aipromptssuite.com or an authorized representative has been notified orally or in writing of the possibility of such damage.
+        </p>
+      </section>
+
+      <section class="rounded-xl border border-white/5 bg-surface/50 p-6 sm:p-8">
+        <h2 class="text-xl font-semibold text-canvas mb-4">Intellectual Property</h2>
+        <p class="mb-3">
+          All templates, prompt engineering architectures, guides, design elements, and original content published on aipromptssuite.com are the property of <strong>aipromptssuite.com</strong> and its founder Mrittunjoy Das, protected by applicable copyright, trademark, and intellectual property laws.
+        </p>
+        <p>
+          For any questions regarding licensing, permissions, or terms of use, please reach out via our <a href="/contact" class="text-link underline hover:text-link-deep transition-colors font-medium">Contact Page</a>.
+        </p>
+      </section>
+    </div>
+  </div>
+</Layout>
