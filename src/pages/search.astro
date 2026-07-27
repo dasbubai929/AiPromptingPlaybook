@@ -7,6 +7,7 @@ import { prompts } from '../data/prompts';
 import { allPromptCodes } from '../data/prompt-codes';
 import { blogPosts } from '../data/blog';
 import { categories } from '../data/categories';
+import { SITE_URL } from '../consts';
 
 const initialQuery = Astro.url.searchParams.get('q') || '';
 const trimmedQuery = initialQuery.trim().toLowerCase();
@@ -45,6 +46,7 @@ const totalResults = matchedPrompts.length + matchedCodes.length + matchedBlog.l
 <Layout
   title={initialQuery ? `Search results for "${initialQuery}"` : 'Search Prompts & Articles'}
   description="Search enterprise-grade AI prompts, prompt codes, and tutorials across niches."
+  canonical={`${SITE_URL}/search`}
 >
   <section class="relative overflow-hidden py-16 sm:py-24">
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 mesh-gradient opacity-[0.08] blur-3xl"></div>

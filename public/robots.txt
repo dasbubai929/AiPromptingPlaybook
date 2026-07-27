@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.aipromptssuite.com/sitemap.xml
-Sitemap: https://www.aipromptssuite.com/sitemap-0.xml
+Sitemap: https://aipromptssuite.com/sitemap.xml
+Sitemap: https://aipromptssuite.com/sitemap-0.xml

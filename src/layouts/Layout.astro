@@ -51,6 +51,7 @@ const { title, description, canonical, ogImage, ogType, schema } = Astro.props;
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={`${title} | ${SITE_TITLE}`} />
   <meta name="twitter:description" content={description} />
+  <meta name="twitter:url" content={canonical || SITE_URL} />
   {ogImage && <meta name="twitter:image" content={`${SITE_URL}${ogImage}`} />}
 
   {schema && <script type="application/ld+json" set:html={schema} />}
