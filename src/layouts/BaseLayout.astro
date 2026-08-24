@@ -8,14 +8,41 @@ const { title } = Astro.props;
     <!-- Ad Tag -->
     <script is:inline src="https://quge5.com/88/tag.min.js" data-zone="272786" async data-cfasync="false"></script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P1EBLHLC2B" is:inline></script>
+    <!-- Google Analytics / GTM (Deferred to avoid competing with critical render) -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-P1EBLHLC2B');
+
+      (function() {
+        var loaded = false;
+        function loadGtag() {
+          if (loaded) return;
+          loaded = true;
+          var events = ['scroll', 'mousemove', 'touchstart', 'keydown', 'click'];
+          for (var i = 0; i < events.length; i++) {
+            window.removeEventListener(events[i], loadGtag, { passive: true });
+          }
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-P1EBLHLC2B';
+          document.head.appendChild(s);
+        }
+
+        var events = ['scroll', 'mousemove', 'touchstart', 'keydown', 'click'];
+        for (var i = 0; i < events.length; i++) {
+          window.addEventListener(events[i], loadGtag, { once: true, passive: true });
+        }
+
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(function() {
+            setTimeout(loadGtag, 2000);
+          }, { timeout: 3500 });
+        } else {
+          setTimeout(loadGtag, 3000);
+        }
+      })();
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
