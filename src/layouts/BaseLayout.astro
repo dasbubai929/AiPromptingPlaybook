@@ -5,8 +5,35 @@ const { title } = Astro.props;
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Ad Tag -->
-    <script is:inline src="https://quge5.com/88/tag.min.js" data-zone="272786" async data-cfasync="false"></script>
+    <!-- Ad Tag (deferred to avoid competing with critical render) -->
+    <script is:inline>
+      (function() {
+        var adLoaded = false;
+        function loadAd() {
+          if (adLoaded) return;
+          adLoaded = true;
+          var events = ['scroll', 'mousemove', 'touchstart', 'keydown', 'click'];
+          for (var i = 0; i < events.length; i++) {
+            window.removeEventListener(events[i], loadAd, { passive: true });
+          }
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://quge5.com/88/tag.min.js';
+          s.setAttribute('data-zone', '272786');
+          s.setAttribute('data-cfasync', 'false');
+          document.head.appendChild(s);
+        }
+        var events = ['scroll', 'mousemove', 'touchstart', 'keydown', 'click'];
+        for (var i = 0; i < events.length; i++) {
+          window.addEventListener(events[i], loadAd, { once: true, passive: true });
+        }
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(function() { setTimeout(loadAd, 1500); }, { timeout: 3000 });
+        } else {
+          setTimeout(loadAd, 2500);
+        }
+      })();
+    </script>
 
     <!-- Google Analytics / GTM (Deferred to avoid competing with critical render) -->
     <script is:inline>

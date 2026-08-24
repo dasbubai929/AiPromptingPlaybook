@@ -36,7 +36,7 @@ const { post } = Astro.props;
     class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-link transition-colors hover:text-link-deep"
     aria-label={`Read more: ${post.title}`}
   >
-    Read more
-    <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    <span class="line-clamp-1">Read: {post.title}</span>
+    <svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
   </a>
 </article>

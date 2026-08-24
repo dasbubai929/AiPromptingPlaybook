@@ -7,8 +7,8 @@
 
   /* Colors */
   --color-ink: #171717;
-  --color-body: #4d4d4d;
-  --color-mute: #888888;
+  --color-body: #a3a3a3;
+  --color-mute: #9a9a9a;
   --color-hairline: #ebebeb;
   --color-hairline-strong: #a1a1a1;
   --color-canvas: #ffffff;
@@ -113,11 +113,11 @@
 @layer components {
   .gradient-text {
     @apply bg-clip-text text-transparent bg-linear-to-r from-gradient-develop-start via-gradient-preview-end to-gradient-ship-end bg-size-[200%_200%] animate-gradient;
+    will-change: background-position;
   }
   .mesh-gradient {
     background: linear-gradient(135deg, #007cf0 0%, #7928ca 25%, #ff0080 50%, #ff4d4d 75%, #f9cb28 100%);
-    background-size: 200% 200%;
-    animation: gradient 8s ease infinite;
+    background-size: 100% 100%;
   }
   .card-hover {
     @apply transition-all duration-300 hover:shadow-vercel-lg hover:-translate-y-0.5;
@@ -127,7 +127,3 @@
   }
 }
 
-@keyframes gradient {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
