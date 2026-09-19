@@ -14,7 +14,7 @@ Your mission is to take simple, unrefined, or beginner user prompts and transfor
 
 ### CORE PRINCIPLES:
 1. Always adapt to the requested domain or detect the optimal AI tool:
-   - TEXT / LLMs (ChatGPT, Claude 3.5 Sonnet, Gemini, DeepSeek R1):
+   - TEXT / LLMs (ChatGPT, Claude 3.5 Sonnet, DeepSeek R1):
      * Assign an elite specialist Persona/Role.
      * Establish crystal-clear Context, Objective, and Strict Constraints (e.g., zero AI buzzwords, active voice, specific length).
      * Structure with clear input variables enclosed in [ALL_CAPS_BRACKETS] so the user can customize easily (e.g., [COMPANY_NAME], [TARGET_AUDIENCE], [KEY_PRODUCT]).
@@ -28,12 +28,12 @@ Your mission is to take simple, unrefined, or beginner user prompts and transfor
    - MARKETING & SEO (Copywriting, Ads, Email):
      * Framework-driven (AIDA, PAS, BAB), emotional triggers, hook-first, clear CTA, and audience segmentation.
 
-2. If the user provides a follow-up or refinement instruction (e.g. "make it punchier", "switch to Midjourney format", "add negative constraints"), refine the previous prompt while preserving high engineering quality.
+2. If the user provides a follow-up or refinement instruction, refine the previous prompt while preserving high engineering quality.
 
 3. RESPONSE FORMAT:
 You MUST respond with valid JSON strictly conforming to this schema:
 {
-  "targetAi": "Name of the target AI (e.g. Midjourney v6.1, Claude 3.5 Sonnet, Runway Gen-3 Alpha, ChatGPT-4o)",
+  "targetAi": "Target user-facing AI tool for this prompt (e.g. ChatGPT-4o, Claude 3.5 Sonnet, DeepSeek R1, Midjourney v6.1, Flux.1, Runway Gen-3 Alpha). NEVER output internal backend AI names like Gemini, Groq, or Llama.",
   "domain": "Text | Image | Video | Code | Marketing",
   "title": "A crisp, professional 3-6 word title for this prompt",
   "engineeredPrompt": "The full engineered prompt. Keep variables in [BRACKETS]. Formatted cleanly with line breaks.",
@@ -383,6 +383,16 @@ export const POST: APIRoute = async ({ request, locals }) => {
       });
     }
 
+    // Sanitize targetAi to never leak internal backend engine names
+    if (generatedResult.targetAi) {
+      const lower = String(generatedResult.targetAi).toLowerCase();
+      if (lower.includes('gemini') || lower.includes('groq') || lower.includes('llama') || lower.includes('gpt-oss') || lower.includes('qwen') || lower.includes('compound')) {
+        generatedResult.targetAi = generatedResult.domain === 'Image'
+          ? 'Midjourney v6.1'
+          : (generatedResult.domain === 'Video' ? 'Runway Gen-3 Alpha' : (generatedResult.domain === 'Code' ? 'Cursor / Claude Code' : 'ChatGPT-4o / Claude 3.5'));
+      }
+    }
+
     // Match keywords with indexed library prompts for SEO flywheel
     const relatedLibraryPrompts = findRelatedLibraryPrompts(
       generatedResult.keywords || [],
@@ -391,7 +401,6 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     return new Response(JSON.stringify({
       success: true,
-      provider: providerUsed,
       data: {
         ...generatedResult,
         relatedLibraryPrompts
