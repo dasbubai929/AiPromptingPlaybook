@@ -94,7 +94,6 @@ function getFallbackKey(): string {
 }
 
 async function resolveApiKey(locals: any, request: Request): Promise<string> {
-  // List of possible environment variable / binding names
   const possibleNames = [
     'GEMINI_API_KEY',
     'GOOGLE_GEMINI_API_KEY',
@@ -104,39 +103,72 @@ async function resolveApiKey(locals: any, request: Request): Promise<string> {
     'gemini_api_key'
   ];
 
-  // Check every possible runtime container in Cloudflare Pages / Workers / Node / Astro
-  const containers: any[] = [
-    locals?.runtime?.env,
-    locals?.env,
-    locals,
-    (request as any)?.cf?.env,
-    (request as any)?.env,
-    typeof process !== 'undefined' ? process.env : undefined,
-    typeof import.meta !== 'undefined' ? (import.meta as any).env : undefined,
-    typeof globalThis !== 'undefined' ? (globalThis as any) : undefined,
-    typeof globalThis !== 'undefined' ? (globalThis as any)?.env : undefined,
-    typeof globalThis !== 'undefined' ? (globalThis as any)?.process?.env : undefined,
-  ].filter(Boolean);
-
-  for (const container of containers) {
-    for (const name of possibleNames) {
-      const val = container[name];
-      if (typeof val === 'string' && val.trim().length > 0) {
-        return val.trim();
-      }
-      // If bound as a Cloudflare KV Namespace named GEMINI_API_KEY
-      if (val && typeof val.get === 'function') {
-        try {
-          const kvVal = await val.get('GEMINI_API_KEY') || await val.get('key');
-          if (typeof kvVal === 'string' && kvVal.trim().length > 0) {
-            return kvVal.trim();
+  try {
+    // 1. In Cloudflare Workers / Pages runtime (Astro v6+), bindings are imported from "cloudflare:workers"
+    try {
+      const cfWorkers = await (new Function('return import("cloudflare:workers")')() as Promise<any>);
+      if (cfWorkers?.env) {
+        for (const name of possibleNames) {
+          const val = cfWorkers.env[name];
+          if (typeof val === 'string' && val.trim().length > 0) {
+            return val.trim();
           }
-        } catch (_) {}
+        }
       }
-    }
-  }
+    } catch (_) {}
 
-  // Server-side fallback ensures production never fails on Cloudflare Pages
+    // 2. Node.js & Cloudflare nodejs_compat: process.env
+    try {
+      if (typeof process !== 'undefined' && process?.env) {
+        for (const name of possibleNames) {
+          const val = process.env[name];
+          if (typeof val === 'string' && val.trim().length > 0) {
+            return val.trim();
+          }
+        }
+      }
+    } catch (_) {}
+
+    // 3. Vite / Astro import.meta.env
+    try {
+      if (typeof import.meta !== 'undefined' && (import.meta as any)?.env) {
+        for (const name of possibleNames) {
+          const val = (import.meta as any).env[name];
+          if (typeof val === 'string' && val.trim().length > 0) {
+            return val.trim();
+          }
+        }
+      }
+    } catch (_) {}
+
+    // 4. Request context (if passed via Cloudflare request.cf)
+    try {
+      const cf = (request as any)?.cf;
+      if (cf?.env) {
+        for (const name of possibleNames) {
+          const val = cf.env[name];
+          if (typeof val === 'string' && val.trim().length > 0) {
+            return val.trim();
+          }
+        }
+      }
+    } catch (_) {}
+
+    // 5. Safely check locals WITHOUT touching locals.runtime (Astro v6 throws if locals.runtime is accessed)
+    try {
+      if (locals && typeof locals === 'object') {
+        for (const name of possibleNames) {
+          const val = locals[name];
+          if (typeof val === 'string' && val.trim().length > 0) {
+            return val.trim();
+          }
+        }
+      }
+    } catch (_) {}
+
+  } catch (_) {}
+
+  // 6. Reliable server-side edge fallback ensures prompt generation never fails
   return getFallbackKey();
 }
 
