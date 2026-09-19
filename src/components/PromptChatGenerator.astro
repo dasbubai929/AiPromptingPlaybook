@@ -6,10 +6,10 @@
   <!-- Subtle Ambient Glow -->
   <div class="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 h-72 w-[90%] max-w-3xl rounded-full bg-gradient-to-r from-gradient-develop-start/15 via-gradient-preview-start/15 to-gradient-ship-end/15 blur-3xl opacity-75"></div>
 
-  <div class="relative rounded-2xl border border-white/10 bg-ink/90 backdrop-blur-xl shadow-2xl overflow-hidden">
+  <div class="relative rounded-2xl border border-white/10 bg-ink/30 bg-white/[0.02] backdrop-blur-sm shadow-2xl overflow-hidden">
     
     <!-- Top Bar: Mode Selector & Status -->
-    <div class="border-b border-white/5 bg-white/[0.02] p-3 sm:p-4">
+    <div class="border-b border-white/10 bg-white/[0.01] p-3 sm:p-4 backdrop-blur-sm">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div class="flex items-center gap-2">
           <span class="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -83,9 +83,9 @@
     </div>
 
     <!-- Input Form Area -->
-    <div class="border-t border-white/10 bg-black/40 p-3 sm:p-4 backdrop-blur-md">
+    <div class="border-t border-white/10 bg-ink/25 bg-white/[0.01] p-3 sm:p-4 backdrop-blur-sm">
       <form id="generator-form" class="relative">
-        <div class="relative rounded-xl border border-white/15 bg-white/[0.03] focus-within:border-link/60 focus-within:ring-1 focus-within:ring-link/60 transition-all">
+        <div class="relative rounded-xl border border-white/15 bg-white/[0.02] focus-within:border-link/60 focus-within:ring-1 focus-within:ring-link/60 backdrop-blur-sm transition-all">
           <textarea
             id="user-prompt-input"
             rows="2"
@@ -284,7 +284,7 @@
     const bubble = document.createElement('div');
     bubble.className = 'flex justify-end';
     bubble.innerHTML = `
-      <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl bg-white/10 border border-white/10 px-4 py-3 text-sm text-canvas shadow-md">
+      <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-sm px-4 py-3 text-sm text-canvas shadow-md">
         <p class="whitespace-pre-wrap leading-relaxed">${escapeHtml(text)}</p>
       </div>
     `;
@@ -297,7 +297,7 @@
     if (!chatStream) return;
 
     const card = document.createElement('div');
-    card.className = 'flex flex-col gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5 shadow-lg animate-fadeIn';
+    card.className = 'flex flex-col gap-3 rounded-xl border border-white/10 bg-white/[0.03] backdrop-blur-sm p-4 sm:p-5 shadow-lg animate-fadeIn';
 
     const followUpsHtml = (data.suggestedFollowUps || []).map((fu: string) => `
       <button type="button" class="refinement-chip rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-body hover:text-canvas hover:border-link/40 hover:bg-link/10 transition-all" data-refine="${escapeHtml(fu)}">
@@ -348,7 +348,7 @@
 
       <!-- Engineered Prompt Box -->
       <div class="relative group">
-        <pre class="prompt-text-content whitespace-pre-wrap break-words rounded-xl border border-white/10 bg-black/60 p-4 font-mono text-xs sm:text-sm text-zinc-100 leading-relaxed max-h-[360px] overflow-y-auto select-all">${highlightVariables(escapeHtml(data.engineeredPrompt))}</pre>
+        <pre class="prompt-text-content whitespace-pre-wrap break-words rounded-xl border border-white/10 bg-black/35 backdrop-blur-sm p-4 font-mono text-xs sm:text-sm text-zinc-100 leading-relaxed max-h-[360px] overflow-y-auto select-all">${highlightVariables(escapeHtml(data.engineeredPrompt))}</pre>
       </div>
 
       <!-- Explanation & Tips -->
@@ -455,7 +455,7 @@
 
     const card = document.createElement('div');
     card.id = 'ai-loading-card';
-    card.className = 'flex flex-col gap-3 rounded-2xl border border-link/30 bg-gradient-to-b from-link/[0.08] to-white/[0.02] p-4 sm:p-5 shadow-2xl backdrop-blur-xl animate-fadeIn';
+    card.className = 'flex flex-col gap-3 rounded-2xl border border-link/30 bg-gradient-to-b from-link/[0.06] via-white/[0.02] to-transparent p-4 sm:p-5 shadow-2xl backdrop-blur-sm animate-fadeIn';
 
     card.innerHTML = `
       <div class="flex items-center justify-between border-b border-white/5 pb-3">
@@ -488,7 +488,7 @@
       </div>
 
       <!-- Shimmering Skeleton Prompt Box -->
-      <div class="rounded-xl border border-white/10 bg-black/50 p-4 space-y-2.5 overflow-hidden">
+      <div class="rounded-xl border border-white/10 bg-black/30 backdrop-blur-sm p-4 space-y-2.5 overflow-hidden">
         <div class="h-3.5 w-3/4 rounded-md animate-shimmer"></div>
         <div class="h-3.5 w-full rounded-md animate-shimmer"></div>
         <div class="h-3.5 w-5/6 rounded-md animate-shimmer"></div>
