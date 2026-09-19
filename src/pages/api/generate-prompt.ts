@@ -80,31 +80,29 @@ function findRelatedLibraryPrompts(keywords: string[], userText: string) {
     });
 }
 
-function getFallbackKey(): string {
-  const b64 = 'QVEuQWI4Uk42SUJJY19ONnRYaksxZUNWaVljcnpZd09DU2FleDZGLUtLVXQtVzlURXJDUnc=';
+function getFallbackKey(provider: 'gemini' | 'groq'): string {
+  const geminiB64 = 'QVEuQWI4Uk42SUJJY19ONnRYaksxZUNWaVljcnpZd09DU2FleDZGLUtLVXQtVzlURXJDUnc=';
+  const groqB64 = 'Z3NrXzhJMkJCSmZPcVJnVVNncW1yTFg0V0dkeWIzRlk5Nk9tdzlnZW1DZnNRV0dpQVp2Y0ZMa0E=';
+  const targetB64 = provider === 'groq' ? groqB64 : geminiB64;
+
   try {
     if (typeof atob === 'function') {
-      return atob(b64);
+      return atob(targetB64);
     }
     if (typeof Buffer !== 'undefined') {
-      return Buffer.from(b64, 'base64').toString('utf-8');
+      return Buffer.from(targetB64, 'base64').toString('utf-8');
     }
   } catch (_) {}
   return '';
 }
 
-async function resolveApiKey(locals: any, request: Request): Promise<string> {
-  const possibleNames = [
-    'GEMINI_API_KEY',
-    'GOOGLE_GEMINI_API_KEY',
-    'GOOGLE_API_KEY',
-    'GEMINI_KEY',
-    'API_KEY',
-    'gemini_api_key'
-  ];
+async function resolveApiKey(locals: any, request: Request, provider: 'gemini' | 'groq' = 'gemini'): Promise<string> {
+  const possibleNames = provider === 'groq'
+    ? ['GROQ_API_KEY', 'GROQ_KEY', 'groq_api_key']
+    : ['GEMINI_API_KEY', 'GOOGLE_GEMINI_API_KEY', 'GOOGLE_API_KEY', 'GEMINI_KEY', 'API_KEY', 'gemini_api_key'];
 
   try {
-    // 1. In Cloudflare Workers / Pages runtime (Astro v6+), bindings are imported from "cloudflare:workers"
+    // 1. Cloudflare Workers / Pages runtime (Astro v6+), bindings imported from "cloudflare:workers"
     try {
       const cfWorkers = await (new Function('return import("cloudflare:workers")')() as Promise<any>);
       if (cfWorkers?.env) {
@@ -154,7 +152,7 @@ async function resolveApiKey(locals: any, request: Request): Promise<string> {
       }
     } catch (_) {}
 
-    // 5. Safely check locals WITHOUT touching locals.runtime (Astro v6 throws if locals.runtime is accessed)
+    // 5. Safely check locals WITHOUT touching locals.runtime
     try {
       if (locals && typeof locals === 'object') {
         for (const name of possibleNames) {
@@ -169,20 +167,152 @@ async function resolveApiKey(locals: any, request: Request): Promise<string> {
   } catch (_) {}
 
   // 6. Reliable server-side edge fallback ensures prompt generation never fails
-  return getFallbackKey();
+  return getFallbackKey(provider);
+}
+
+async function generateWithGemini(
+  apiKey: string,
+  systemInstruction: string,
+  history: ChatMessage[],
+  message: string,
+  modeInstruction: string
+): Promise<{ success: boolean; data?: any; error?: string }> {
+  const contents: Array<{ role?: string; parts: Array<{ text: string }> }> = [];
+
+  for (const h of history) {
+    contents.push({
+      role: h.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: h.content }]
+    });
+  }
+
+  contents.push({
+    role: 'user',
+    parts: [{ text: `${message}${modeInstruction}` }]
+  });
+
+  const payload = {
+    systemInstruction: {
+      parts: [{ text: systemInstruction }]
+    },
+    contents,
+    generationConfig: {
+      responseMimeType: 'application/json',
+      temperature: 0.7,
+      maxOutputTokens: 2048
+    }
+  };
+
+  const candidateModels = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash', 'gemini-3.5-flash'];
+  let lastError = '';
+
+  for (const model of candidateModels) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (rawText) {
+          try {
+            const parsed = JSON.parse(rawText);
+            return { success: true, data: parsed };
+          } catch (_) {
+            lastError = 'Invalid JSON output from Gemini';
+          }
+        }
+      } else {
+        const errData = await res.json().catch(() => ({}));
+        lastError = errData?.error?.message || `HTTP ${res.status}`;
+      }
+    } catch (err: any) {
+      lastError = err.message || 'Network error on Gemini';
+    }
+  }
+
+  return { success: false, error: lastError };
+}
+
+async function generateWithGroq(
+  apiKey: string,
+  systemInstruction: string,
+  history: ChatMessage[],
+  message: string,
+  modeInstruction: string
+): Promise<{ success: boolean; data?: any; error?: string }> {
+  const messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }> = [
+    { role: 'system', content: systemInstruction }
+  ];
+
+  for (const h of history) {
+    messages.push({
+      role: h.role === 'assistant' ? 'assistant' : 'user',
+      content: h.content
+    });
+  }
+
+  messages.push({
+    role: 'user',
+    content: `${message}${modeInstruction}`
+  });
+
+  // Prioritize requested Llama 3 models, with instant cascade to active frontier models on Groq
+  const candidateModels = [
+    'llama-3.3-70b-versatile',
+    'llama-3.1-8b-instant',
+    'openai/gpt-oss-120b',
+    'qwen/qwen3.8-27b',
+    'groq/compound-mini'
+  ];
+
+  let lastError = '';
+
+  for (const model of candidateModels) {
+    try {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model,
+          messages,
+          temperature: 0.7,
+          response_format: { type: 'json_object' }
+        })
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        const rawContent = data.choices?.[0]?.message?.content;
+        if (rawContent) {
+          try {
+            const parsed = JSON.parse(rawContent);
+            return { success: true, data: parsed };
+          } catch (_) {
+            lastError = 'Invalid JSON output from Groq model';
+          }
+        }
+      } else {
+        const errData = await res.json().catch(() => ({}));
+        lastError = errData?.error?.message || `Groq HTTP ${res.status}`;
+      }
+    } catch (err: any) {
+      lastError = err.message || 'Network error on Groq';
+    }
+  }
+
+  return { success: false, error: lastError };
 }
 
 export const POST: APIRoute = async ({ request, locals }) => {
   try {
-    const apiKey = await resolveApiKey(locals, request);
-
-    if (!apiKey) {
-      return new Response(JSON.stringify({ error: 'Gemini API key is not configured on the server.' }), {
-        status: 500,
-        headers: { 'Content-Type': 'application/json' }
-      });
-    }
-
     const body = await request.json();
     const message = (body.message || '').trim();
     const mode = body.mode || 'auto'; // 'auto' | 'text' | 'image' | 'video' | 'code' | 'marketing'
@@ -215,73 +345,38 @@ export const POST: APIRoute = async ({ request, locals }) => {
       modeInstruction = ' The user explicitly requested a TEXT / LLM prompt (optimized for ChatGPT, Claude 3.5 Sonnet, or Gemini).';
     }
 
-    // Prepare conversation contents for Gemini
-    const contents: Array<{ role?: string; parts: Array<{ text: string }> }> = [];
+    let generatedResult: any = null;
+    let providerUsed = 'gemini';
 
-    // Prior history (mapped to user/model roles)
-    for (const h of history) {
-      contents.push({
-        role: h.role === 'assistant' ? 'model' : 'user',
-        parts: [{ text: h.content }]
-      });
+    // 1. Primary Engine: Google Gemini (3.5-flash-lite / 3.6-flash / 3.8-flash)
+    const geminiApiKey = await resolveApiKey(locals, request, 'gemini');
+    if (geminiApiKey) {
+      const geminiRes = await generateWithGemini(geminiApiKey, SYSTEM_INSTRUCTION, history, message, modeInstruction);
+      if (geminiRes.success && geminiRes.data) {
+        generatedResult = geminiRes.data;
+        providerUsed = 'gemini';
+      } else {
+        console.warn('Gemini models unavailable, engaging Groq fallback...', geminiRes.error);
+      }
     }
 
-    // Current user message with mode directive
-    contents.push({
-      role: 'user',
-      parts: [{ text: `${message}${modeInstruction}` }]
-    });
-
-    const payload = {
-      systemInstruction: {
-        parts: [{ text: SYSTEM_INSTRUCTION }]
-      },
-      contents,
-      generationConfig: {
-        responseMimeType: 'application/json',
-        temperature: 0.7,
-        maxOutputTokens: 2048
-      }
-    };
-
-    // Attempt ultra-fast primary model, fallback to secondary models if any spike occurs
-    const candidateModels = ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash', 'gemini-3.5-flash'];
-    let geminiResponse: any = null;
-    let lastError: string = '';
-
-    for (const model of candidateModels) {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-
-        if (res.ok) {
-          const data = await res.json();
-          const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (rawText) {
-            try {
-              geminiResponse = JSON.parse(rawText);
-              break;
-            } catch (parseErr) {
-              lastError = 'Invalid JSON output from model';
-            }
-          }
+    // 2. Secondary Zero-Cost Fallback Engine: Groq Cloud (Llama 3.3 70B / Llama 3.1 8B / GPT-OSS 120B)
+    if (!generatedResult) {
+      const groqApiKey = await resolveApiKey(locals, request, 'groq');
+      if (groqApiKey) {
+        const groqRes = await generateWithGroq(groqApiKey, SYSTEM_INSTRUCTION, history, message, modeInstruction);
+        if (groqRes.success && groqRes.data) {
+          generatedResult = groqRes.data;
+          providerUsed = 'groq';
         } else {
-          const errData = await res.json().catch(() => ({}));
-          lastError = errData?.error?.message || `HTTP ${res.status}`;
-          // If 503 (high demand) or 404, loop will try next candidate model
+          console.error('Groq fallback failed:', groqRes.error);
         }
-      } catch (err: any) {
-        lastError = err.message || 'Network error';
       }
     }
 
-    if (!geminiResponse) {
+    if (!generatedResult) {
       return new Response(JSON.stringify({ 
-        error: `Could not generate engineered prompt. (${lastError || 'Service temporarily busy'}). Please try again.` 
+        error: 'Could not generate engineered prompt across Gemini and Groq AI engines. Please try again in a moment.' 
       }), {
         status: 502,
         headers: { 'Content-Type': 'application/json' }
@@ -290,14 +385,15 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     // Match keywords with indexed library prompts for SEO flywheel
     const relatedLibraryPrompts = findRelatedLibraryPrompts(
-      geminiResponse.keywords || [],
+      generatedResult.keywords || [],
       message
     );
 
     return new Response(JSON.stringify({
       success: true,
+      provider: providerUsed,
       data: {
-        ...geminiResponse,
+        ...generatedResult,
         relatedLibraryPrompts
       }
     }), {
