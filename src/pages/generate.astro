@@ -1,0 +1,129 @@
+---
+// src/pages/generate.astro
+import Layout from '../layouts/Layout.astro';
+import PromptChatGenerator from '../components/PromptChatGenerator.astro';
+import { SITE_URL, SITE_TITLE } from '../consts';
+
+const metaTitle = 'Free AI Prompt Generator — Auto-Engineer Prompts for ChatGPT, Midjourney & Runway';
+const metaDescription = 'Turn simple plain English into domain-specific, production-ready engineered AI prompts for ChatGPT, Claude, Midjourney, Flux, and Runway Gen-3. 100% free.';
+
+const schema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: `AI Prompt Engineer Studio - ${SITE_TITLE}`,
+  description: metaDescription,
+  url: `${SITE_URL}/generate`,
+  applicationCategory: 'UtilityApplication',
+  operatingSystem: 'All',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  featureList: [
+    'Auto prompt engineering for ChatGPT and Claude',
+    'Midjourney v6 and Flux camera, lighting, and style parameters',
+    'Runway and Kling cinematic video camera motion prompts',
+    'One-click prompt copy with instant variable placeholders',
+  ],
+});
+---
+
+<Layout
+  title={metaTitle}
+  description={metaDescription}
+  canonical={`${SITE_URL}/generate`}
+  schema={schema}
+>
+  <!-- Hero Heading -->
+  <section class="relative overflow-hidden pt-12 pb-8 sm:pt-16 sm:pb-12 text-center">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 mesh-gradient opacity-[0.07] blur-3xl"></div>
+    
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="inline-flex items-center gap-2 rounded-full border border-violet/30 bg-violet/10 px-3 py-1 text-xs font-medium text-violet-soft font-mono mb-4">
+        <span class="flex h-2 w-2 rounded-full bg-violet animate-ping"></span>
+        <span>Instant Auto-Prompt Architecture</span>
+      </div>
+
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-5xl lg:text-6xl text-balance">
+        Turn Simple Words Into <br class="hidden sm:inline" />
+        <span class="gradient-text">Expertly Engineered AI Prompts</span>
+      </h1>
+
+      <p class="mt-4 text-base text-body sm:text-lg max-w-2xl mx-auto text-balance">
+        No prompt engineering experience needed. Chat your ideas in natural language and get high-converting, copy-paste ready prompts for LLMs, Midjourney, Flux, and AI Video generators.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive AI Chat Generator -->
+  <section class="pb-16 sm:pb-24">
+    <PromptChatGenerator />
+  </section>
+
+  <!-- Prompt Engineering Frameworks & Guide (SEO Booster) -->
+  <section class="border-t border-white/5 bg-white/[0.01] py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-semibold text-link font-mono uppercase tracking-wider">Under The Hood</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-semibold text-canvas tracking-tight">How Our AI Prompt Engine Works</h2>
+        <p class="mt-2 text-sm text-body">
+          Our intelligent studio takes amateur prompts and rewrites them using state-of-the-art AI prompting frameworks.
+        </p>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        
+        <!-- Framework 1 -->
+        <div class="rounded-xl border border-white/5 bg-white/[0.02] p-6">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-link/20 text-link mb-4 text-xl">
+            🤖
+          </div>
+          <h3 class="text-base font-semibold text-canvas">Role & Constraint Structuring</h3>
+          <p class="mt-2 text-xs text-body leading-relaxed">
+            Eliminates robotic AI tone by specifying world-class specialist personas, clear negative constraints, and dynamic <code class="text-link">[PLACEHOLDERS]</code> for ChatGPT, Claude, and Gemini.
+          </p>
+        </div>
+
+        <!-- Framework 2 -->
+        <div class="rounded-xl border border-white/5 bg-white/[0.02] p-6">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-violet/20 text-violet-soft mb-4 text-xl">
+            🎨
+          </div>
+          <h3 class="text-base font-semibold text-canvas">Cinematic Image Prompting</h3>
+          <p class="mt-2 text-xs text-body leading-relaxed">
+            Injects professional photography lenses (e.g. 85mm f/1.4), volumetric chiaroscuro lighting, textures, and Midjourney aspect ratios (<code class="text-violet-soft">--ar 16:9 --v 6.1 --style raw</code>).
+          </p>
+        </div>
+
+        <!-- Framework 3 -->
+        <div class="rounded-xl border border-white/5 bg-white/[0.02] p-6">
+          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan/20 text-cyan-deep mb-4 text-xl">
+            🎥
+          </div>
+          <h3 class="text-base font-semibold text-canvas">Motion & Video Physics</h3>
+          <p class="mt-2 text-xs text-body leading-relaxed">
+            Translates static text into cinematic camera choreography (drone descending, low-angle tracking, slow push-in) tailored for Runway Gen-3, Kling, and Luma Dream Machine.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Call to Action: Explore Catalog -->
+      <div class="mt-12 text-center rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-transparent p-8">
+        <h3 class="text-xl font-semibold text-canvas">Prefer curated, verified prompt templates?</h3>
+        <p class="mt-2 text-sm text-body max-w-xl mx-auto">
+          Explore our complete library of hundreds of hand-tested prompts for HR, SaaS, SEO, Marketing, and Course Creation.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+          <a href="/#all-prompts" class="rounded-full bg-white/10 px-5 py-2.5 text-xs font-semibold text-canvas hover:bg-white/20 transition-all">
+            Browse Prompt Catalog →
+          </a>
+          <a href="/blog" class="rounded-full border border-white/10 px-5 py-2.5 text-xs font-semibold text-body hover:text-canvas hover:border-white/20 transition-all">
+            Read Prompt Guides
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

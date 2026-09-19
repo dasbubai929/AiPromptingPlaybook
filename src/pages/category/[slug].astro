@@ -7,6 +7,8 @@ import { prompts } from '../../data/prompts';
 import { categoryContentMap } from '../../data/category-content';
 import { SITE_URL } from '../../consts';
 
+export const prerender = true;
+
 export async function getStaticPaths() {
   return categories.map((cat) => ({
     params: { slug: cat.slug },

@@ -5,6 +5,8 @@ import { categories } from '../../data/categories';
 import { blogPosts } from '../../data/blog';
 import { SITE_URL } from '../../consts';
 
+export const prerender = true;
+
 export async function getStaticPaths() {
   return prompts.map((p) => ({
     params: { prompt: p.slug },

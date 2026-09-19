@@ -6,6 +6,7 @@ import { blogPosts } from '../data/blog';
 export function generateSitemapXml(): string {
   const staticPages = [
     { url: `${SITE_URL}/`, priority: '1.0', changefreq: 'daily' },
+    { url: `${SITE_URL}/generate`, priority: '0.9', changefreq: 'daily' },
     { url: `${SITE_URL}/prompt-codes`, priority: '0.8', changefreq: 'weekly' },
     { url: `${SITE_URL}/blog`, priority: '0.8', changefreq: 'daily' },
     { url: `${SITE_URL}/about`, priority: '0.7', changefreq: 'monthly' },

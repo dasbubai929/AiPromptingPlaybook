@@ -5,6 +5,8 @@ import Sidebar from '../../components/Sidebar.astro';
 import { marked } from 'marked';
 import { SITE_URL } from '../../consts';
 
+export const prerender = true;
+
 export async function getStaticPaths() {
   return blogPosts.map((post) => ({
     params: { slug: post.slug },

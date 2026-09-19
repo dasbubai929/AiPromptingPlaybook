@@ -1,0 +1,659 @@
+---
+// src/components/PromptChatGenerator.astro
+---
+
+<div class="relative mx-auto w-full max-w-5xl px-2 sm:px-4" id="ai-generator">
+  <!-- Subtle Ambient Glow -->
+  <div class="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 h-72 w-[90%] max-w-3xl rounded-full bg-gradient-to-r from-gradient-develop-start/15 via-gradient-preview-start/15 to-gradient-ship-end/15 blur-3xl opacity-75"></div>
+
+  <div class="relative rounded-2xl border border-white/10 bg-ink/90 backdrop-blur-xl shadow-2xl overflow-hidden">
+    
+    <!-- Top Bar: Mode Selector & Status -->
+    <div class="border-b border-white/5 bg-white/[0.02] p-3 sm:p-4">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-2">
+          <span class="flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-xs font-semibold uppercase tracking-wider text-canvas font-mono">AI Prompt Engineer Studio</span>
+          <span class="rounded-full bg-violet/20 border border-violet-soft/30 px-2 py-0.5 text-[10px] font-medium text-violet-soft font-mono">Gemini 3.6</span>
+        </div>
+
+        <!-- Mode Selection Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" id="mode-selector">
+          <button type="button" data-mode="auto" class="mode-btn active rounded-full px-3 py-1 text-xs font-medium transition-all bg-white/10 text-canvas border border-white/20">
+            ✨ Auto-Detect
+          </button>
+          <button type="button" data-mode="text" class="mode-btn rounded-full px-3 py-1 text-xs font-medium transition-all text-body hover:text-canvas hover:bg-white/5 border border-transparent">
+            🤖 Chat & Writing
+          </button>
+          <button type="button" data-mode="image" class="mode-btn rounded-full px-3 py-1 text-xs font-medium transition-all text-body hover:text-canvas hover:bg-white/5 border border-transparent">
+            🎨 Image AI
+          </button>
+          <button type="button" data-mode="video" class="mode-btn rounded-full px-3 py-1 text-xs font-medium transition-all text-body hover:text-canvas hover:bg-white/5 border border-transparent">
+            🎥 Video AI
+          </button>
+          <button type="button" data-mode="code" class="mode-btn rounded-full px-3 py-1 text-xs font-medium transition-all text-body hover:text-canvas hover:bg-white/5 border border-transparent">
+            💻 Code & Agents
+          </button>
+          <button type="button" data-mode="marketing" class="mode-btn rounded-full px-3 py-1 text-xs font-medium transition-all text-body hover:text-canvas hover:bg-white/5 border border-transparent">
+            📈 Marketing & SEO
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Messages Container -->
+    <div id="chat-stream" class="flex flex-col gap-4 p-4 sm:p-6 min-h-[320px] max-h-[640px] overflow-y-auto scroll-smooth">
+      
+      <!-- Default Welcome Card -->
+      <div id="welcome-card" class="rounded-xl border border-white/5 bg-white/[0.02] p-5 sm:p-6">
+        <div class="flex items-start gap-4">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-link to-violet text-white shadow-lg">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-canvas">Type anything in simple plain English — we engineer the rest</h3>
+            <p class="mt-1 text-sm text-body leading-relaxed">
+              Don't know prompting frameworks, Midjourney camera codes, or video motion parameters? No problem. Simply describe your idea below. Our engine structures it into a high-converting, production-ready master prompt for ChatGPT, Claude, Midjourney, Runway, Kling, or Coding agents.
+            </p>
+
+            <!-- Quick Starters -->
+            <div class="mt-4">
+              <span class="text-xs font-medium text-mute uppercase tracking-wider font-mono">Try one of these examples:</span>
+              <div class="mt-2 flex flex-wrap gap-2" id="starter-chips">
+                <button type="button" class="starter-chip text-left rounded-lg border border-white/5 bg-white/[0.03] hover:border-link/40 hover:bg-link/10 px-3 py-1.5 text-xs text-canvas transition-all" data-prompt="A cinematic video of a futuristic cyberpunk city in rain with neon reflections">
+                  🎥 Futuristic city in neon rain (Video AI)
+                </button>
+                <button type="button" class="starter-chip text-left rounded-lg border border-white/5 bg-white/[0.03] hover:border-link/40 hover:bg-link/10 px-3 py-1.5 text-xs text-canvas transition-all" data-prompt="Photorealistic close-up portrait of an elderly watchmaker working in a dusty vintage workshop">
+                  🎨 Elderly watchmaker portrait (Image AI)
+                </button>
+                <button type="button" class="starter-chip text-left rounded-lg border border-white/5 bg-white/[0.03] hover:border-link/40 hover:bg-link/10 px-3 py-1.5 text-xs text-canvas transition-all" data-prompt="Write a 3-part cold email sequence for selling high-ticket B2B SaaS without being spammy">
+                  📈 3-part B2B SaaS cold email (Marketing)
+                </button>
+                <button type="button" class="starter-chip text-left rounded-lg border border-white/5 bg-white/[0.03] hover:border-link/40 hover:bg-link/10 px-3 py-1.5 text-xs text-canvas transition-all" data-prompt="Architect a production-ready Next.js user authentication flow with role-based permissions">
+                  💻 Full auth flow with roles (Coding Agent)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Input Bar -->
+    <div class="border-t border-white/10 bg-white/[0.02] p-3 sm:p-4">
+      <form id="generator-form" class="relative">
+        <div class="relative flex flex-col rounded-2xl border border-white/10 bg-black/50 shadow-inner focus-within:border-link/60 focus-within:ring-2 focus-within:ring-link/25 transition-all duration-300">
+          
+          <!-- Textarea area -->
+          <textarea
+            id="user-prompt-input"
+            rows="2"
+            placeholder="Type your requirement in plain words (e.g. 'I want an ad for organic coffee' or 'Cinematic drone shot over neon Tokyo')..."
+            class="w-full resize-none bg-transparent px-4 pt-3.5 pb-2 text-sm text-canvas placeholder:text-mute focus:outline-none leading-relaxed min-h-[58px] max-h-40 overflow-y-auto"
+            required
+          ></textarea>
+
+          <!-- Action Toolbar Row -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.04] px-3 py-2 sm:px-4 sm:py-2.5">
+            <!-- Left helper / mode indicator / clear button -->
+            <div class="flex items-center gap-2">
+              <span id="active-mode-badge" class="inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] font-medium text-body font-mono">
+                <span class="h-1.5 w-1.5 rounded-full bg-cyan animate-pulse"></span>
+                <span id="active-mode-text">✨ Auto-Detect</span>
+              </span>
+
+              <button
+                type="button"
+                id="clear-chat-btn"
+                title="Clear conversation"
+                class="hidden inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-mute hover:text-canvas hover:bg-white/5 transition-colors"
+              >
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                <span class="text-[11px]">Clear</span>
+              </button>
+            </div>
+
+            <!-- Right counter & Redesigned Engineer Prompt button -->
+            <div class="flex items-center gap-3">
+              <span id="char-count" class="font-mono text-[11px] text-mute hidden sm:inline">0 / 2000</span>
+
+              <button
+                type="submit"
+                id="submit-prompt-btn"
+                class="engineer-btn group relative flex items-center justify-center min-w-[155px] sm:min-w-[165px] h-10 rounded-xl bg-gradient-to-r from-gradient-develop-start via-gradient-preview-start to-gradient-preview-end px-4 text-xs sm:text-sm font-semibold text-white shadow-md shadow-link/20 hover:shadow-lg hover:shadow-violet/25 cursor-pointer disabled:opacity-50 disabled:pointer-events-none select-none transition-all duration-100 ease-out active:scale-[0.98] active:translate-y-[1px]"
+              >
+                <!-- Shimmer highlight on hover -->
+                <span class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full"></span>
+
+                <!-- Normal Content -->
+                <span class="btn-content flex items-center gap-2">
+                  <svg class="btn-sparkle h-4 w-4 text-cyan-soft transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                  </svg>
+                  <span class="font-medium tracking-wide">Engineer Prompt</span>
+                  <svg class="h-3.5 w-3.5 opacity-80 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </span>
+
+                <!-- Loading Content -->
+                <span class="btn-loading hidden items-center gap-2">
+                  <svg class="h-4 w-4 animate-spin text-white" viewBox="0 0 24 24" fill="none">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                  </svg>
+                  <span class="font-medium tracking-wide">Engineering...</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-2 flex items-center justify-between px-1 text-[11px] text-mute">
+          <span class="hidden sm:inline">Press <kbd class="rounded bg-white/10 px-1 py-0.5 font-mono text-[10px] text-canvas">Enter</kbd> to engineer, <kbd class="rounded bg-white/10 px-1 py-0.5 font-mono text-[10px] text-canvas">Shift + Enter</kbd> for newline</span>
+          <span class="sm:hidden">Tap Engineer Prompt to generate</span>
+          <span class="font-mono text-zinc-500">Domain-Specific Optimization</span>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="copy-toast" class="pointer-events-none fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-xl border border-white/10 bg-black/90 px-4 py-3 text-xs font-medium text-white shadow-2xl opacity-0 transition-all duration-300 translate-y-2 backdrop-blur-xl">
+    <svg class="h-4 w-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-message">Copied engineered prompt to clipboard!</span>
+  </div>
+</div>
+
+<script>
+  let selectedMode = 'auto';
+  const conversationHistory: Array<{ role: 'user' | 'assistant'; content: string }> = [];
+
+  const form = document.getElementById('generator-form') as HTMLFormElement | null;
+  const input = document.getElementById('user-prompt-input') as HTMLTextAreaElement | null;
+  const submitBtn = document.getElementById('submit-prompt-btn') as HTMLButtonElement | null;
+  const loadingIndicator = document.getElementById('generator-loading');
+  const chatStream = document.getElementById('chat-stream');
+  const welcomeCard = document.getElementById('welcome-card');
+  const clearBtn = document.getElementById('clear-chat-btn');
+  const charCount = document.getElementById('char-count');
+  const modeButtons = document.querySelectorAll('#mode-selector .mode-btn');
+  const starterChips = document.querySelectorAll('.starter-chip');
+  const copyToast = document.getElementById('copy-toast');
+  const toastMessage = document.getElementById('toast-message');
+
+  function showToast(text: string) {
+    if (!copyToast || !toastMessage) return;
+    toastMessage.textContent = text;
+    copyToast.classList.remove('opacity-0', 'translate-y-2');
+    copyToast.classList.add('opacity-100', 'translate-y-0');
+    setTimeout(() => {
+      copyToast.classList.remove('opacity-100', 'translate-y-0');
+      copyToast.classList.add('opacity-0', 'translate-y-2');
+    }, 2500);
+  }
+
+  // Mode Selection
+  const activeModeText = document.getElementById('active-mode-text');
+  const modeLabels: Record<string, string> = {
+    auto: '✨ Auto-Detect',
+    text: '🤖 Chat & Writing',
+    image: '🎨 Image AI (Midjourney/Flux)',
+    video: '🎥 Video AI (Runway/Kling)',
+    code: '💻 Code & Agents',
+    marketing: '📈 Marketing & SEO'
+  };
+
+  modeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      modeButtons.forEach((b) => {
+        b.classList.remove('active', 'bg-white/10', 'text-canvas', 'border-white/20');
+        b.classList.add('text-body', 'border-transparent');
+      });
+      btn.classList.add('active', 'bg-white/10', 'text-canvas', 'border-white/20');
+      btn.classList.remove('text-body', 'border-transparent');
+      selectedMode = (btn as HTMLElement).dataset.mode || 'auto';
+      if (activeModeText) {
+        activeModeText.textContent = modeLabels[selectedMode] || '✨ Auto-Detect';
+      }
+    });
+  });
+
+  // Starter Chips click
+  starterChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const text = (chip as HTMLElement).dataset.prompt;
+      if (text && input) {
+        input.value = text;
+        input.dispatchEvent(new Event('input'));
+        form?.dispatchEvent(new Event('submit', { cancelable: true }));
+      }
+    });
+  });
+
+  // Character Count & Auto-resize
+  if (input) {
+    input.addEventListener('input', () => {
+      if (charCount) {
+        charCount.textContent = `${input.value.length} / 2000`;
+      }
+      input.style.height = 'auto';
+      input.style.height = `${Math.min(input.scrollHeight, 150)}px`;
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        form?.dispatchEvent(new Event('submit', { cancelable: true }));
+      }
+    });
+  }
+
+  // Clear Chat
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      conversationHistory.length = 0;
+      if (chatStream) {
+        chatStream.innerHTML = '';
+        if (welcomeCard) chatStream.appendChild(welcomeCard);
+      }
+      clearBtn.classList.add('hidden');
+    });
+  }
+
+  // Helper: Append User Bubble
+  function appendUserBubble(text: string) {
+    if (!chatStream) return;
+    if (welcomeCard && chatStream.contains(welcomeCard)) {
+      welcomeCard.remove();
+    }
+    clearBtn?.classList.remove('hidden');
+
+    const bubble = document.createElement('div');
+    bubble.className = 'flex justify-end';
+    bubble.innerHTML = `
+      <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl bg-white/10 border border-white/10 px-4 py-3 text-sm text-canvas shadow-md">
+        <p class="whitespace-pre-wrap leading-relaxed">${escapeHtml(text)}</p>
+      </div>
+    `;
+    chatStream.appendChild(bubble);
+    chatStream.scrollTop = chatStream.scrollHeight;
+  }
+
+  // Helper: Append AI Response Card
+  function appendAIResponse(data: any) {
+    if (!chatStream) return;
+
+    const card = document.createElement('div');
+    card.className = 'flex flex-col gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5 shadow-lg animate-fadeIn';
+
+    const followUpsHtml = (data.suggestedFollowUps || []).map((fu: string) => `
+      <button type="button" class="refinement-chip rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-body hover:text-canvas hover:border-link/40 hover:bg-link/10 transition-all" data-refine="${escapeHtml(fu)}">
+        + ${escapeHtml(fu)}
+      </button>
+    `).join('');
+
+    const relatedHtml = (data.relatedLibraryPrompts && data.relatedLibraryPrompts.length > 0) ? `
+      <div class="mt-2 rounded-lg border border-white/5 bg-black/30 p-3">
+        <span class="text-[11px] font-semibold text-violet-soft uppercase tracking-wider font-mono">Related Pre-Made Prompts in Library:</span>
+        <div class="mt-1.5 flex flex-col gap-1.5 sm:flex-row sm:items-center">
+          ${data.relatedLibraryPrompts.map((p: any) => `
+            <a href="/prompts/${p.slug}" class="group inline-flex items-center gap-1.5 text-xs text-canvas hover:text-link transition-colors bg-white/5 px-2.5 py-1 rounded-md border border-white/5">
+              <span>${p.icon || '⚡'}</span>
+              <span class="font-medium underline-offset-2 group-hover:underline">${escapeHtml(p.title)}</span>
+              <span class="text-[10px] text-mute font-mono">(${p.categoryName})</span>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    ` : '';
+
+    const tipsHtml = (data.proTips || []).map((tip: string) => `
+      <li class="flex items-start gap-1.5 text-xs text-body">
+        <span class="text-link mt-0.5">•</span>
+        <span>${escapeHtml(tip)}</span>
+      </li>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="rounded-md bg-link/20 border border-link/30 px-2 py-0.5 text-xs font-semibold text-link font-mono">
+            ${escapeHtml(data.targetAi || 'Master Prompt')}
+          </span>
+          <span class="text-xs text-mute font-mono">|</span>
+          <span class="text-xs font-medium text-canvas">${escapeHtml(data.title || 'Engineered Prompt')}</span>
+        </div>
+
+        <button type="button" class="copy-prompt-btn flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 px-3 py-1.5 text-xs font-medium text-canvas transition-all active:scale-95">
+          <svg class="copy-icon h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span class="copy-label">Copy Prompt</span>
+        </button>
+      </div>
+
+      <!-- Engineered Prompt Box -->
+      <div class="relative group">
+        <pre class="prompt-text-content whitespace-pre-wrap break-words rounded-xl border border-white/10 bg-black/60 p-4 font-mono text-xs sm:text-sm text-zinc-100 leading-relaxed max-h-[360px] overflow-y-auto select-all">${highlightVariables(escapeHtml(data.engineeredPrompt))}</pre>
+      </div>
+
+      <!-- Explanation & Tips -->
+      <div class="grid gap-3 pt-1 sm:grid-cols-2">
+        <div class="rounded-lg bg-white/[0.02] border border-white/5 p-3">
+          <span class="text-[11px] font-semibold text-mute uppercase tracking-wider font-mono">Why this works:</span>
+          <p class="mt-1 text-xs text-body leading-relaxed">${escapeHtml(data.explanation || 'Constructed with optimal role prompting, strict constraints, and formatted parameters.')}</p>
+        </div>
+
+        <div class="rounded-lg bg-white/[0.02] border border-white/5 p-3">
+          <span class="text-[11px] font-semibold text-mute uppercase tracking-wider font-mono">Pro Tips:</span>
+          <ul class="mt-1 flex flex-col gap-1">
+            ${tipsHtml}
+          </ul>
+        </div>
+      </div>
+
+      ${relatedHtml}
+
+      <!-- Refinement Quick Chips -->
+      ${followUpsHtml ? `
+        <div class="border-t border-white/5 pt-3">
+          <span class="text-[11px] text-mute font-mono">Refine this prompt:</span>
+          <div class="mt-1.5 flex flex-wrap gap-1.5">
+            ${followUpsHtml}
+          </div>
+        </div>
+      ` : ''}
+    `;
+
+    chatStream.appendChild(card);
+    chatStream.scrollTop = chatStream.scrollHeight;
+
+    // Attach Copy Handler
+    const copyBtn = card.querySelector('.copy-prompt-btn') as HTMLButtonElement | null;
+    const copyLabel = card.querySelector('.copy-label') as HTMLSpanElement | null;
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(data.engineeredPrompt);
+          if (copyLabel) copyLabel.textContent = 'Copied!';
+          copyBtn.classList.add('bg-emerald-500/20', 'text-emerald-400', 'border-emerald-500/40');
+          showToast('Copied engineered prompt to clipboard!');
+          setTimeout(() => {
+            if (copyLabel) copyLabel.textContent = 'Copy Prompt';
+            copyBtn.classList.remove('bg-emerald-500/20', 'text-emerald-400', 'border-emerald-500/40');
+          }, 2000);
+        } catch (err) {
+          showToast('Failed to copy. Please select and copy manually.');
+        }
+      });
+    }
+
+    // Attach Refinement Click Handler
+    const refChips = card.querySelectorAll('.refinement-chip');
+    refChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const refineText = (chip as HTMLElement).dataset.refine;
+        if (refineText && input) {
+          input.value = refineText;
+          form?.dispatchEvent(new Event('submit', { cancelable: true }));
+        }
+      });
+    });
+  }
+
+  function highlightVariables(html: string): string {
+    // Highlight [VARIABLE_NAME] in cyan/gold for visual clarity
+    return html.replace(/\[([A-Z0-9_\s-]+)\]/g, '<span class="text-cyan font-bold bg-cyan/10 px-1 py-0.5 rounded">[$1]</span>');
+  }
+
+  function escapeHtml(str: string): string {
+    return (str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  let loadingCardEl: HTMLElement | null = null;
+  let stepTimer: any = null;
+
+  function setButtonLoading(isLoading: boolean) {
+    if (!submitBtn) return;
+    const content = submitBtn.querySelector('.btn-content');
+    const loading = submitBtn.querySelector('.btn-loading');
+    if (isLoading) {
+      submitBtn.disabled = true;
+      content?.classList.add('hidden');
+      loading?.classList.remove('hidden');
+      loading?.classList.add('flex');
+    } else {
+      submitBtn.disabled = false;
+      content?.classList.remove('hidden');
+      loading?.classList.add('hidden');
+      loading?.classList.remove('flex');
+    }
+  }
+
+  function showLoadingCard() {
+    if (!chatStream) return;
+    removeLoadingCard();
+
+    const card = document.createElement('div');
+    card.id = 'ai-loading-card';
+    card.className = 'flex flex-col gap-3 rounded-2xl border border-link/30 bg-gradient-to-b from-link/[0.08] to-white/[0.02] p-4 sm:p-5 shadow-2xl backdrop-blur-xl animate-fadeIn';
+
+    card.innerHTML = `
+      <div class="flex items-center justify-between border-b border-white/5 pb-3">
+        <div class="flex items-center gap-3">
+          <div class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-link via-violet to-highlight-pink text-white shadow-lg">
+            <span class="absolute inset-0 rounded-xl bg-link/50 animate-ping"></span>
+            <svg class="h-4 w-4 relative z-10 animate-spin" viewBox="0 0 24 24" fill="none">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+              <path class="opacity-85" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold text-canvas font-mono">Prompt Architect</span>
+              <span class="rounded bg-violet/20 border border-violet/30 px-1.5 py-0.5 text-[10px] font-semibold text-violet-soft font-mono">ENGINEERING</span>
+            </div>
+            <p id="loading-step-text" class="text-xs text-link-bg-soft font-mono mt-0.5 transition-opacity duration-300">
+              Analyzing prompt intent &amp; target platform...
+            </p>
+          </div>
+        </div>
+
+        <!-- Animated sound/energy wave bars -->
+        <div class="flex items-end gap-1 h-5">
+          <span class="w-1 rounded-full bg-link animate-wave [animation-delay:0.1s]"></span>
+          <span class="w-1 rounded-full bg-violet animate-wave [animation-delay:0.25s]"></span>
+          <span class="w-1 rounded-full bg-highlight-pink animate-wave [animation-delay:0.4s]"></span>
+          <span class="w-1 rounded-full bg-cyan animate-wave [animation-delay:0.15s]"></span>
+        </div>
+      </div>
+
+      <!-- Shimmering Skeleton Prompt Box -->
+      <div class="rounded-xl border border-white/10 bg-black/50 p-4 space-y-2.5 overflow-hidden">
+        <div class="h-3.5 w-3/4 rounded-md animate-shimmer"></div>
+        <div class="h-3.5 w-full rounded-md animate-shimmer"></div>
+        <div class="h-3.5 w-5/6 rounded-md animate-shimmer"></div>
+        <div class="h-3.5 w-2/3 rounded-md animate-shimmer"></div>
+      </div>
+
+      <!-- Bottom dynamic shimmer pills -->
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <div class="h-10 rounded-lg border border-white/5 animate-shimmer"></div>
+        <div class="h-10 rounded-lg border border-white/5 animate-shimmer"></div>
+      </div>
+
+      <!-- Moving gradient progress line -->
+      <div class="relative h-1 w-full overflow-hidden rounded-full bg-white/5 mt-1">
+        <div class="loading-progress-bar h-full w-1/3 rounded-full bg-gradient-to-r from-gradient-develop-start via-gradient-preview-start to-gradient-ship-end"></div>
+      </div>
+    `;
+
+    chatStream.appendChild(card);
+    chatStream.scrollTop = chatStream.scrollHeight;
+    loadingCardEl = card;
+
+    const steps = [
+      'Analyzing prompt intent & target platform...',
+      'Structuring specialist persona & constraints...',
+      'Injecting domain-specific camera, lighting & parameters...',
+      'Formatting dynamic variables [LIKE_THIS]...',
+      'Finalizing production-grade prompt architecture...'
+    ];
+    let stepIdx = 0;
+    stepTimer = setInterval(() => {
+      stepIdx = (stepIdx + 1) % steps.length;
+      const stepEl = document.getElementById('loading-step-text');
+      if (stepEl) {
+        stepEl.style.opacity = '0';
+        setTimeout(() => {
+          stepEl.textContent = steps[stepIdx];
+          stepEl.style.opacity = '1';
+        }, 150);
+      }
+    }, 1500);
+  }
+
+  function removeLoadingCard() {
+    if (stepTimer) {
+      clearInterval(stepTimer);
+      stepTimer = null;
+    }
+    if (loadingCardEl) {
+      loadingCardEl.remove();
+      loadingCardEl = null;
+    }
+  }
+
+  // Handle Form Submission
+  if (form && input && submitBtn) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const message = input.value.trim();
+      if (!message) return;
+
+      // Disable inputs and show loading
+      setButtonLoading(true);
+      input.value = '';
+      if (charCount) charCount.textContent = '0 / 2000';
+      input.style.height = 'auto';
+
+      appendUserBubble(message);
+      conversationHistory.push({ role: 'user', content: message });
+
+      showLoadingCard();
+
+      try {
+        const res = await fetch('/api/generate-prompt', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message,
+            mode: selectedMode,
+            history: conversationHistory.slice(-4)
+          })
+        });
+
+        const json = await res.json();
+        removeLoadingCard();
+        setButtonLoading(false);
+
+        if (res.ok && json.success && json.data) {
+          appendAIResponse(json.data);
+          conversationHistory.push({
+            role: 'assistant',
+            content: `Engineered Prompt: ${json.data.engineeredPrompt}`
+          });
+        } else {
+          const errMsg = json.error || 'Unable to engineer prompt at this moment. Please try again.';
+          if (chatStream) {
+            const errCard = document.createElement('div');
+            errCard.className = 'rounded-xl border border-rose-500/20 bg-rose-500/10 p-4 text-xs text-rose-300';
+            errCard.innerHTML = `<strong>Error:</strong> ${escapeHtml(errMsg)}`;
+            chatStream.appendChild(errCard);
+            chatStream.scrollTop = chatStream.scrollHeight;
+          }
+        }
+      } catch (err: any) {
+        removeLoadingCard();
+        setButtonLoading(false);
+        if (chatStream) {
+          const errCard = document.createElement('div');
+          errCard.className = 'rounded-xl border border-rose-500/20 bg-rose-500/10 p-4 text-xs text-rose-300';
+          errCard.innerHTML = `<strong>Connection Error:</strong> Could not connect to the prompt generator server.`;
+          chatStream.appendChild(errCard);
+          chatStream.scrollTop = chatStream.scrollHeight;
+        }
+      }
+    });
+  }
+</script>
+
+<style>
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  /* Shimmer skeleton effect */
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .animate-shimmer {
+    background: linear-gradient(90deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.10) 50%, rgba(255,255,255,0.02) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite linear;
+  }
+
+  /* Energy / Audio wave animation */
+  @keyframes wave {
+    0%, 100% { height: 6px; }
+    50% { height: 18px; }
+  }
+  .animate-wave {
+    animation: wave 1.2s ease-in-out infinite;
+  }
+
+  /* Indeterminate progress sweep */
+  @keyframes progressSweep {
+    0% { transform: translateX(-100%); }
+    50% { transform: translateX(100%); }
+    100% { transform: translateX(300%); }
+  }
+  .loading-progress-bar {
+    animation: progressSweep 1.8s infinite ease-in-out;
+  }
+
+  /* Crisp & Stable Button Interaction */
+  .engineer-btn {
+    box-sizing: border-box;
+    will-change: transform;
+    transition: transform 0.1s ease-out, box-shadow 0.15s ease, opacity 0.15s ease;
+  }
+  .engineer-btn:hover {
+    transform: translateY(-1px);
+  }
+  .engineer-btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+</style>

@@ -13,31 +13,48 @@ import { SITE_URL, SITE_TITLE } from '../consts';
 const sortedPrompts = [...prompts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 const sortedBlogPosts = [...blogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-const metaDescription = `${prompts.length}+ enterprise-grade AI prompts for HR, marketing, SEO, course creation, and SaaS dev. Search, copy, and deploy — free.`;
+const metaDescription = `${prompts.length}+ enterprise-grade AI prompts and free AI prompt generator for ChatGPT, Claude, Midjourney, and Runway. Auto-engineer, copy, and deploy — free.`;
 
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: SITE_TITLE,
-  description: metaDescription,
-  url: SITE_URL,
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${SITE_URL}/search?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: SITE_TITLE,
+      description: metaDescription,
+      url: SITE_URL,
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${SITE_URL}/search?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@type': 'WebApplication',
+      name: `${SITE_TITLE} - AI Prompt Generator Studio`,
+      description: 'Auto-engineer production-ready AI prompts for ChatGPT, Midjourney, and Runway from plain English.',
+      url: SITE_URL,
+      applicationCategory: 'UtilityApplication',
+      operatingSystem: 'All',
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    }
+  ]
 });
 ---
 
 <Layout
-  title="Enterprise-Grade AI Prompts"
+  title="AI Prompts Suite & Auto-Prompt Generator"
   description={metaDescription}
   canonical={SITE_URL}
   schema={schema}
 >
   <Hero
-    title="Enterprise-Grade AI Prompts Suite"
-    subtitle="Search, copy, and deploy prompts across niches"
+    title="AI Prompts Suite & Auto-Generator"
+    subtitle="Type your requirement in plain words — get expertly engineered prompts for ChatGPT, Midjourney, Flux, and Runway. Or search 100+ curated prompts."
     showSearch={true}
   />
 
