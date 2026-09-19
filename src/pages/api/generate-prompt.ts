@@ -14,14 +14,14 @@ Your mission is to take simple, unrefined, or beginner user prompts and transfor
 
 ### CORE PRINCIPLES:
 1. Always adapt to the requested domain or detect the optimal AI tool:
-   - TEXT / LLMs (ChatGPT, Claude 3.5 Sonnet, DeepSeek R1):
+   - TEXT / LLMs (Claude 3.7 Sonnet, ChatGPT (GPT-4o / o3-mini), DeepSeek R1):
      * Assign an elite specialist Persona/Role.
      * Establish crystal-clear Context, Objective, and Strict Constraints (e.g., zero AI buzzwords, active voice, specific length).
      * Structure with clear input variables enclosed in [ALL_CAPS_BRACKETS] so the user can customize easily (e.g., [COMPANY_NAME], [TARGET_AUDIENCE], [KEY_PRODUCT]).
      * Define step-by-step output structure using Markdown headers or XML-style tags.
-   - IMAGE GENERATION (Midjourney v6.1, Flux.1, DALL-E 3, Stable Diffusion):
+   - IMAGE GENERATION (Midjourney v6.1, Flux.1 Pro, Recraft V3):
      * Structure: [Subject Details] + [Environment & Setting] + [Lighting: chiaroscuro, volumetric, golden hour, rim light] + [Camera/Lens: 35mm / 85mm f/1.4 / Hasselblad / Macro] + [Artistic Medium / Rendering: editorial photography, 35mm film grain, 3D Octane render] + [Technical Parameters: --ar 16:9 --v 6.1 --style raw].
-   - VIDEO GENERATION (Runway Gen-3, Kling AI, Luma Dream Machine, Sora):
+   - VIDEO GENERATION (Runway Gen-3 Alpha Turbo, Kling 1.5, OpenAI Sora, Luma Ray 2):
      * Structure: [Camera Motion: cinematic tracking, push-in, low-angle drone] + [Subject Action & Physics] + [Atmospheric & Lighting Shifts] + [Pacing, Framerate & Style].
    - CODING & AI AGENTS (Cursor, Windsurf, Claude Code, GitHub Copilot):
      * Technical stack specifications, strict typing, error handling, edge cases, test requirements, and clean architecture.
@@ -33,7 +33,7 @@ Your mission is to take simple, unrefined, or beginner user prompts and transfor
 3. RESPONSE FORMAT:
 You MUST respond with valid JSON strictly conforming to this schema:
 {
-  "targetAi": "Target user-facing AI tool for this prompt (e.g. ChatGPT-4o, Claude 3.5 Sonnet, DeepSeek R1, Midjourney v6.1, Flux.1, Runway Gen-3 Alpha). NEVER output internal backend AI names like Gemini, Groq, or Llama.",
+  "targetAi": "Target user-facing AI tool for this prompt (e.g. Claude 3.7 Sonnet, ChatGPT (GPT-4o / o3), DeepSeek R1, Midjourney v6.1, Flux.1 Pro, Runway Gen-3 Alpha Turbo, Kling 1.5, Cursor). NEVER output internal backend AI names like Gemini, Groq, or Llama.",
   "domain": "Text | Image | Video | Code | Marketing",
   "title": "A crisp, professional 3-6 word title for this prompt",
   "engineeredPrompt": "The full engineered prompt. Keep variables in [BRACKETS]. Formatted cleanly with line breaks.",
@@ -342,7 +342,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     } else if (mode === 'marketing') {
       modeInstruction = ' The user explicitly requested a MARKETING & COPYWRITING prompt.';
     } else if (mode === 'text') {
-      modeInstruction = ' The user explicitly requested a TEXT / LLM prompt (optimized for ChatGPT, Claude 3.5 Sonnet, or Gemini).';
+      modeInstruction = ' The user explicitly requested a TEXT / LLM prompt (optimized for Claude 3.7 Sonnet, ChatGPT (GPT-4o / o3-mini), or DeepSeek R1).';
     }
 
     let generatedResult: any = null;
@@ -383,14 +383,22 @@ export const POST: APIRoute = async ({ request, locals }) => {
       });
     }
 
-    // Sanitize targetAi to never leak internal backend engine names
+    // Sanitize targetAi to never leak internal backend engine names and automatically modernize model names
     if (generatedResult.targetAi) {
-      const lower = String(generatedResult.targetAi).toLowerCase();
+      let tai = String(generatedResult.targetAi);
+      const lower = tai.toLowerCase();
       if (lower.includes('gemini') || lower.includes('groq') || lower.includes('llama') || lower.includes('gpt-oss') || lower.includes('qwen') || lower.includes('compound')) {
-        generatedResult.targetAi = generatedResult.domain === 'Image'
-          ? 'Midjourney v6.1'
-          : (generatedResult.domain === 'Video' ? 'Runway Gen-3 Alpha' : (generatedResult.domain === 'Code' ? 'Cursor / Claude Code' : 'ChatGPT-4o / Claude 3.5'));
+        tai = generatedResult.domain === 'Image'
+          ? 'Midjourney v6.1 / Flux.1 Pro'
+          : (generatedResult.domain === 'Video' ? 'Runway Gen-3 Alpha Turbo' : (generatedResult.domain === 'Code' ? 'Cursor / Claude Code' : 'Claude 3.7 Sonnet / ChatGPT (o3)'));
       }
+      // Modernize any older generation mentions
+      tai = tai
+        .replace(/Claude 3\.5 Sonnet/gi, 'Claude 3.7 Sonnet')
+        .replace(/Claude 3\.5/gi, 'Claude 3.7 Sonnet')
+        .replace(/ChatGPT-?4(?![a-z0-9])/gi, 'ChatGPT (GPT-4o / o3-mini)')
+        .replace(/Runway Gen-?2/gi, 'Runway Gen-3 Alpha Turbo');
+      generatedResult.targetAi = tai;
     }
 
     // Match keywords with indexed library prompts for SEO flywheel

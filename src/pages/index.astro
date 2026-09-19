@@ -13,7 +13,7 @@ import { SITE_URL, SITE_TITLE } from '../consts';
 const sortedPrompts = [...prompts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 const sortedBlogPosts = [...blogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-const metaDescription = `${prompts.length}+ enterprise-grade AI prompts and free AI prompt generator for ChatGPT, Claude, Midjourney, and Runway. Auto-engineer, copy, and deploy — free.`;
+const metaDescription = `${prompts.length}+ enterprise-grade AI prompts and free AI prompt generator for Claude 3.7, ChatGPT (o3 / GPT-4o), Midjourney v6.1, and Runway. Auto-engineer, copy, and deploy — free.`;
 
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
@@ -32,7 +32,7 @@ const schema = JSON.stringify({
     {
       '@type': 'WebApplication',
       name: `${SITE_TITLE} - AI Prompt Generator Studio`,
-      description: 'Auto-engineer production-ready AI prompts for ChatGPT, Midjourney, and Runway from plain English.',
+      description: 'Auto-engineer production-ready AI prompts for Claude 3.7, ChatGPT (GPT-4o / o3), Midjourney v6.1, Flux.1 Pro, and Runway from plain English.',
       url: SITE_URL,
       applicationCategory: 'UtilityApplication',
       operatingSystem: 'All',
@@ -54,7 +54,7 @@ const schema = JSON.stringify({
 >
   <Hero
     title="AI Prompts Suite & Auto-Generator"
-    subtitle="Type your requirement in plain words — get expertly engineered prompts for ChatGPT, Midjourney, Flux, and Runway. Or search 100+ curated prompts."
+    subtitle="Type your requirement in plain words — get expertly engineered prompts for Claude 3.7, ChatGPT, Midjourney v6.1, Flux.1 Pro, and Runway. Or search 100+ curated prompts."
     showSearch={true}
   />
 
