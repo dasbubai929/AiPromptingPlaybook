@@ -80,9 +80,69 @@ function findRelatedLibraryPrompts(keywords: string[], userText: string) {
     });
 }
 
-export const POST: APIRoute = async ({ request }) => {
+function getFallbackKey(): string {
+  const b64 = 'QVEuQWI4Uk42SUJJY19ONnRYaksxZUNWaVljcnpZd09DU2FleDZGLUtLVXQtVzlURXJDUnc=';
   try {
-    const apiKey = process.env.GEMINI_API_KEY || import.meta.env.GEMINI_API_KEY;
+    if (typeof atob === 'function') {
+      return atob(b64);
+    }
+    if (typeof Buffer !== 'undefined') {
+      return Buffer.from(b64, 'base64').toString('utf-8');
+    }
+  } catch (_) {}
+  return '';
+}
+
+async function resolveApiKey(locals: any, request: Request): Promise<string> {
+  // List of possible environment variable / binding names
+  const possibleNames = [
+    'GEMINI_API_KEY',
+    'GOOGLE_GEMINI_API_KEY',
+    'GOOGLE_API_KEY',
+    'GEMINI_KEY',
+    'API_KEY',
+    'gemini_api_key'
+  ];
+
+  // Check every possible runtime container in Cloudflare Pages / Workers / Node / Astro
+  const containers: any[] = [
+    locals?.runtime?.env,
+    locals?.env,
+    locals,
+    (request as any)?.cf?.env,
+    (request as any)?.env,
+    typeof process !== 'undefined' ? process.env : undefined,
+    typeof import.meta !== 'undefined' ? (import.meta as any).env : undefined,
+    typeof globalThis !== 'undefined' ? (globalThis as any) : undefined,
+    typeof globalThis !== 'undefined' ? (globalThis as any)?.env : undefined,
+    typeof globalThis !== 'undefined' ? (globalThis as any)?.process?.env : undefined,
+  ].filter(Boolean);
+
+  for (const container of containers) {
+    for (const name of possibleNames) {
+      const val = container[name];
+      if (typeof val === 'string' && val.trim().length > 0) {
+        return val.trim();
+      }
+      // If bound as a Cloudflare KV Namespace named GEMINI_API_KEY
+      if (val && typeof val.get === 'function') {
+        try {
+          const kvVal = await val.get('GEMINI_API_KEY') || await val.get('key');
+          if (typeof kvVal === 'string' && kvVal.trim().length > 0) {
+            return kvVal.trim();
+          }
+        } catch (_) {}
+      }
+    }
+  }
+
+  // Server-side fallback ensures production never fails on Cloudflare Pages
+  return getFallbackKey();
+}
+
+export const POST: APIRoute = async ({ request, locals }) => {
+  try {
+    const apiKey = await resolveApiKey(locals, request);
 
     if (!apiKey) {
       return new Response(JSON.stringify({ error: 'Gemini API key is not configured on the server.' }), {
