@@ -94,8 +94,8 @@ function findRelatedLibraryPrompts(keywords: string[], userText: string) {
 // When no key is configured, resolveApiKey returns '' and callers must fail closed.
 async function resolveApiKey(locals: any, request: Request, provider: 'gemini' | 'groq' = 'gemini'): Promise<string> {
   const possibleNames = provider === 'groq'
-    ? ['GROQ_API_KEY', 'GROQ_KEY', 'groq_api_key']
-    : ['GEMINI_API_KEY', 'GOOGLE_GEMINI_API_KEY', 'GOOGLE_API_KEY', 'GEMINI_KEY', 'API_KEY', 'gemini_api_key'];
+    ? ['GROQ_API_KEY', 'groq-api-key', 'GROQ_KEY', 'groq_api_key']
+    : ['GEMINI_API_KEY', 'gemini-api-key', 'GOOGLE_GEMINI_API_KEY', 'google-gemini-api-key', 'GOOGLE_API_KEY', 'GEMINI_KEY', 'API_KEY', 'gemini_api_key'];
 
   try {
     // 1. Cloudflare Workers runtime bindings (static import) — the documented,
