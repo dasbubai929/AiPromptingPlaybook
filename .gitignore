@@ -6,8 +6,9 @@ dist/
 .DS_Store
 *.log
 
-# Contact form submissions (contain personal data — never commit)
-data/
+# Contact form submissions (ROOT data dir only — personal data, never commit).
+# Leading slash so this does NOT match src/data/.
+/data/
 
 # wrangler files
 .wrangler
