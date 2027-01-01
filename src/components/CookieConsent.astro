@@ -1,0 +1,112 @@
+---
+/**
+ * Cookie consent banner (no third-party CMP — deliberately dependency-free).
+ *
+ * - Shows on first visit; stores the choice in localStorage (`aps-cookie-consent`).
+ * - Google Analytics (gtag) loads ONLY after the visitor accepts; declining keeps
+ *   analytics off. This satisfies GDPR/EEA consent expectations and keeps the
+ *   site ready for a future AdSense consent flow.
+ * - Essential functionality (no cookies are required to browse) is unaffected.
+ *
+ * The GA measurement ID in the script below is public by design (it is embedded
+ * in every page of any GA-enabled site) and is not a secret.
+ */
+---
+
+<div
+  id="cookie-consent"
+  class="fixed inset-x-0 bottom-0 z-50 hidden p-3 sm:p-4"
+  role="region"
+  aria-label="Cookie consent"
+>
+  <div class="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-ink/95 p-4 shadow-vercel-xl backdrop-blur-xl sm:p-5">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-xs leading-relaxed text-body sm:text-sm">
+        We use essential cookies to make the site work and, with your consent, analytics
+        cookies (Google Analytics) to understand how it is used. You can change your mind
+        anytime. See our
+        <a href="/privacy-policy" class="text-link underline transition-colors hover:text-link-deep">Privacy&nbsp;Policy</a>.
+      </p>
+      <div class="flex shrink-0 gap-2.5">
+        <button
+          type="button"
+          id="cookie-decline"
+          class="rounded-pill-sm border border-white/15 px-4 py-2 text-xs font-medium text-canvas transition-colors hover:bg-white/5 sm:text-sm"
+        >
+          Decline non-essential
+        </button>
+        <button
+          type="button"
+          id="cookie-accept"
+          class="rounded-pill-sm bg-canvas px-4 py-2 text-xs font-semibold text-ink transition-opacity hover:opacity-90 sm:text-sm"
+        >
+          Accept all
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var KEY = 'aps-cookie-consent';
+    // Public GA measurement ID (not a secret; embedded in every GA-enabled page).
+    var ANALYTICS_ID = 'G-P1EBLHLC2B';
+    var banner = document.getElementById('cookie-consent');
+    var gaLoaded = false;
+
+    function loadAnalytics() {
+      if (gaLoaded || !ANALYTICS_ID) return;
+      gaLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', ANALYTICS_ID);
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ANALYTICS_ID);
+      document.head.appendChild(s);
+    }
+
+    function getConsent() {
+      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+    function setConsent(value) {
+      try { localStorage.setItem(KEY, value); } catch (e) { /* storage blocked */ }
+    }
+    function hideBanner() { if (banner) banner.classList.add('hidden'); }
+    function showBanner() {
+      if (banner) {
+        banner.classList.remove('hidden');
+        banner.classList.add('animate-slide-up');
+      }
+    }
+
+    var consent = getConsent();
+    if (consent === 'granted') {
+      loadAnalytics();
+      hideBanner();
+    } else if (consent === 'denied') {
+      hideBanner();
+    } else {
+      showBanner();
+    }
+
+    var acceptBtn = document.getElementById('cookie-accept');
+    var declineBtn = document.getElementById('cookie-decline');
+    if (acceptBtn) {
+      acceptBtn.addEventListener('click', function () {
+        setConsent('granted');
+        loadAnalytics();
+        hideBanner();
+      });
+    }
+    if (declineBtn) {
+      declineBtn.addEventListener('click', function () {
+        setConsent('denied');
+        hideBanner();
+      });
+    }
+  })();
+</script>

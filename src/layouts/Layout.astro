@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import AIVideoScroll from '../components/AIVideoScroll.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import { SITE_URL, SITE_TITLE } from '../consts';
 
 export interface Props {
@@ -49,43 +50,6 @@ const resolvedCanonical = canonical || new URL(Astro.url.pathname, SITE_URL).hre
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" /></noscript>
 
-  <!-- Google Analytics / GTM (Deferred to avoid competing with critical render) -->
-  <script is:inline>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-P1EBLHLC2B');
-
-    (function() {
-      var loaded = false;
-      function loadGtag() {
-        if (loaded) return;
-        loaded = true;
-        var events = ['scroll', 'mousemove', 'touchstart', 'keydown', 'click'];
-        for (var i = 0; i < events.length; i++) {
-          window.removeEventListener(events[i], loadGtag, { passive: true });
-        }
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-P1EBLHLC2B';
-        document.head.appendChild(s);
-      }
-
-      var events = ['scroll', 'mousemove', 'touchstart', 'keydown', 'click'];
-      for (var i = 0; i < events.length; i++) {
-        window.addEventListener(events[i], loadGtag, { once: true, passive: true });
-      }
-
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(function() {
-          setTimeout(loadGtag, 2000);
-        }, { timeout: 3500 });
-      } else {
-        setTimeout(loadGtag, 3000);
-      }
-    })();
-  </script>
-
   <title>{title} | {SITE_TITLE}</title>
   {noindex && <meta name="robots" content="noindex, nofollow" />}
   <link rel="canonical" href={resolvedCanonical} />
@@ -112,5 +76,6 @@ const resolvedCanonical = canonical || new URL(Astro.url.pathname, SITE_URL).hre
     <slot />
   </main>
   <Footer />
+  <CookieConsent />
 </body>
 </html>
