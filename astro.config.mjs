@@ -1,12 +1,12 @@
 import { defineConfig } from 'astro/config';
-import node from '@astrojs/node';
+import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 import { SITE_URL } from './src/consts';
 
 export default defineConfig({
   site: SITE_URL,
   output: 'server',
-  adapter: node({ mode: 'standalone' }),
+  adapter: cloudflare(),
   vite: {
     plugins: [tailwindcss()],
   },
