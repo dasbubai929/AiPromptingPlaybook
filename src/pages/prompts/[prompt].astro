@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { prompts } from '../../data/prompts';
 import { categories } from '../../data/categories';
 import { blogPosts } from '../../data/blog';
+import { promptGuides } from '../../data/prompt-guides';
 import { SITE_URL } from '../../consts';
 
 export const prerender = true;
@@ -30,6 +31,22 @@ const related = prompt.relatedPromptIds
       .slice(0, 3);
 
 const metaDescription = prompt.metaDescription || prompt.description;
+
+// Original editorial guidance for this prompt (when to use, how to use, tips,
+// example, variations, pitfalls). Kept in a separate data file for maintainability.
+const guide = promptGuides[prompt.slug];
+
+// Extract the {{PLACEHOLDER}} variables the prompt expects the user to fill in,
+// so the page can show a genuinely useful "customize these fields" checklist.
+const promptVariables = Array.from(
+  new Set(
+    (prompt.promptText.match(/\{\{[^}]+\}\}/g) || [])
+      .map((v) => v.replace(/[{}]/g, '').trim())
+      .filter((v) => v.length > 0 && v.length < 40)
+  )
+).slice(0, 24);
+// Display-ready labels like "{{ROLE_TITLE}}" (precomputed to keep the template simple).
+const promptVariableLabels = promptVariables.map((v) => `{{${v}}}`);
 
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
@@ -84,6 +101,13 @@ const schema = JSON.stringify({
           ))}
         </div>
 
+        {guide?.whenToUse && (
+          <div class="mt-6 rounded-lg border border-link/20 bg-link/5 p-4 sm:p-5">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-link font-mono">When to use this prompt</h2>
+            <p class="mt-2 text-sm text-body leading-relaxed">{guide.whenToUse}</p>
+          </div>
+        )}
+
         {guidePost && (
           <div class="mt-6 rounded-lg border border-violet/20 bg-violet/5 p-4 text-xs sm:text-sm text-heading leading-relaxed flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
@@ -131,6 +155,86 @@ const schema = JSON.stringify({
         <pre class="overflow-x-auto whitespace-pre-wrap text-sm text-body leading-relaxed font-mono">
 {prompt.promptText}</pre>
       </div>
+
+      {promptVariables.length > 0 && (
+        <div class="mt-8 rounded-lg border border-white/5 bg-white/3 p-6 sm:p-8">
+          <h2 class="text-lg font-semibold tracking-tight text-canvas">Customize these fields</h2>
+          <p class="mt-1.5 text-sm text-body leading-relaxed">
+            Replace the placeholders below with your own details before running this prompt:
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {promptVariableLabels.map((label) => (
+              <span class="inline-flex rounded-md border border-white/10 bg-ink px-2.5 py-1 text-xs font-mono text-link">
+                {label}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {guide && (
+        <section class="mt-10 space-y-10" aria-label="How to use this prompt">
+          {guide.howToUse && guide.howToUse.length > 0 && (
+            <div>
+              <h2 class="text-lg font-semibold tracking-tight text-canvas">How to use it effectively</h2>
+              <ol class="mt-4 space-y-3.5">
+                {guide.howToUse.map((step, i) => (
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-violet/20 text-xs font-semibold text-violet-soft font-mono">
+                      {i + 1}
+                    </span>
+                    <span class="text-sm text-body leading-relaxed">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          {guide.proTips && guide.proTips.length > 0 && (
+            <div class="rounded-lg border border-white/5 bg-white/3 p-6 sm:p-8">
+              <h2 class="text-lg font-semibold tracking-tight text-canvas">Pro tips</h2>
+              <ul class="mt-4 space-y-3">
+                {guide.proTips.map((tip) => (
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 shrink-0 text-link" aria-hidden="true">&rarr;</span>
+                    <span class="text-sm text-body leading-relaxed">{tip}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {guide.exampleUsage && (
+            <div>
+              <h2 class="text-lg font-semibold tracking-tight text-canvas">Example in action</h2>
+              <p class="mt-3 rounded-lg border border-white/5 bg-white/3 p-5 text-sm text-body leading-relaxed">
+                {guide.exampleUsage}
+              </p>
+            </div>
+          )}
+
+          {guide.variations && guide.variations.length > 0 && (
+            <div>
+              <h2 class="text-lg font-semibold tracking-tight text-canvas">Useful variations</h2>
+              <ul class="mt-4 space-y-3">
+                {guide.variations.map((variation) => (
+                  <li class="flex items-start gap-3">
+                    <span class="mt-1 shrink-0 text-xs text-violet-soft" aria-hidden="true">&#9670;</span>
+                    <span class="text-sm text-body leading-relaxed">{variation}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {guide.pitfalls && (
+            <div class="rounded-lg border border-warning/20 bg-warning/5 p-6 sm:p-8">
+              <h2 class="text-lg font-semibold tracking-tight text-canvas">Pitfalls to avoid</h2>
+              <p class="mt-3 text-sm text-body leading-relaxed">{guide.pitfalls}</p>
+            </div>
+          )}
+        </section>
+      )}
     </article>
 
     {related.length > 0 && (
