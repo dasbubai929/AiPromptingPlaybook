@@ -53,20 +53,25 @@ const copyText = `${code.title}\n\n${code.description}\n\nExample: ${code.exampl
 </article>
 
 <script>
+  import { copyText } from '../lib/clipboard';
+
   document.querySelectorAll('.code-copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const text = btn.getAttribute('data-prompt');
       if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        const orig = btn.innerHTML;
+      const orig = btn.innerHTML;
+      const ok = await copyText(text);
+      if (ok) {
         btn.innerHTML = '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
         btn.classList.add('text-success', 'border-success/30', 'hover:text-success');
-        setTimeout(() => {
-          btn.innerHTML = orig;
-          btn.classList.remove('text-success', 'border-success/30', 'hover:text-success');
-        }, 2000);
-      } catch { /* clipboard not available */ }
+      } else {
+        btn.innerHTML = 'Failed';
+        btn.classList.add('text-rose-400', 'border-rose-500/40');
+      }
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.classList.remove('text-success', 'border-success/30', 'hover:text-success', 'text-rose-400', 'border-rose-500/40');
+      }, 2000);
     });
   });
 </script>

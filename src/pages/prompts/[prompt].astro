@@ -130,7 +130,7 @@ const schema = JSON.stringify({
         )}
       </div>
 
-      <div class="relative rounded-lg border border-white/5 bg-white/3 p-6 sm:p-8">
+      <div class="rounded-lg border border-white/5 bg-white/3 p-6 sm:p-8">
         {prompt.toolNote && (
           <div class="mb-6 rounded-lg border border-link/20 bg-link/5 p-4 text-xs sm:text-sm text-heading leading-relaxed flex items-start gap-2.5">
             <svg class="h-5 w-5 text-link shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -141,10 +141,11 @@ const schema = JSON.stringify({
             </div>
           </div>
         )}
-        <div class="absolute right-4 top-4">
+        <div class="mb-3 flex items-center justify-between gap-3 border-b border-white/5 pb-3">
+          <span class="text-[11px] font-semibold text-mute uppercase tracking-wider font-mono">Full Prompt</span>
           <button
             id="copy-full-prompt"
-            class="inline-flex items-center gap-1.5 rounded-pill-sm border border-white/10 px-3 py-1.5 text-xs font-medium text-body transition-all duration-200 hover:border-link/50 hover:text-link hover:bg-link/5"
+            class="inline-flex shrink-0 items-center gap-1.5 rounded-pill-sm border border-white/10 px-3 py-1.5 text-xs font-medium text-body transition-all duration-200 hover:border-link/50 hover:text-link hover:bg-link/5"
             data-prompt={prompt.promptText}
             aria-label="Copy full prompt"
           >
@@ -262,21 +263,26 @@ const schema = JSON.stringify({
 </Layout>
 
 <script>
+  import { copyText } from '../../lib/clipboard';
+
   const btn = document.getElementById('copy-full-prompt');
   if (btn) {
     btn.addEventListener('click', async () => {
       const text = btn.getAttribute('data-prompt');
       if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        const orig = btn.innerHTML;
+      const orig = btn.innerHTML;
+      const ok = await copyText(text);
+      if (ok) {
         btn.innerHTML = '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
         btn.classList.add('text-success', 'border-success/30');
-        setTimeout(() => {
-          btn.innerHTML = orig;
-          btn.classList.remove('text-success', 'border-success/30');
-        }, 2000);
-      } catch { /* clipboard fallback */ }
+      } else {
+        btn.innerHTML = 'Failed';
+        btn.classList.add('text-rose-400', 'border-rose-500/40');
+      }
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.classList.remove('text-success', 'border-success/30', 'text-rose-400', 'border-rose-500/40');
+      }, 2000);
     });
   }
 </script>
