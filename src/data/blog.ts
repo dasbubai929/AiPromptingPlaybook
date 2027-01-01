@@ -683,7 +683,6 @@ If you run paid acquisition across multiple advertising channels, search terms a
 
 - **Google Search:** Eliminate wasted intent spend and capture bottom-of-funnel conversion demand using the [Google Ads Search Terms Report Analyzer](/prompts/google-ads-search-terms-analyzer).
 - **Meta (Facebook & Instagram):** Evaluate creative fatigue, ROAS, and video completion rates using the [Facebook Ad Performance Data Analyzer](/prompts/facebook-ad-data-analyzer).
-- **TikTok Ads:** Audit short-form video hooks and cost-per-acquisition performance with the companion [TikTok Account Performance Data Analyzer](/prompts/tiktok-account-data-analyzer).
 
 ---
 
