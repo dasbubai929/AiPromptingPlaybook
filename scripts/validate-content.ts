@@ -27,22 +27,24 @@ function checkDuplicates<T extends { id: string; slug: string }>(
   return errors;
 }
 
-function checkRequiredFields<T extends Record<string, unknown>>(
+function checkRequiredFields<T extends { id: string }>(
   items: T[],
   type: string,
   requiredFields: string[]
 ): string[] {
   const errors: string[] = [];
-  
+
   for (const item of items) {
+    // Cast for dynamic field access; the constraint only guarantees `id`.
+    const record = item as Record<string, unknown>;
     for (const field of requiredFields) {
-      const value = item[field];
+      const value = record[field];
       if (value === undefined || value === null || value === '') {
         errors.push(`${type} '${item.id}' is missing required field '${field}' or has empty string`);
       }
     }
   }
-  
+
   return errors;
 }
 

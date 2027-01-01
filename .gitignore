@@ -6,6 +6,9 @@ dist/
 .DS_Store
 *.log
 
+# Contact form submissions (contain personal data — never commit)
+data/
+
 # wrangler files
 .wrangler
 .dev.vars*

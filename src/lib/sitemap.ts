@@ -13,8 +13,6 @@ export function generateSitemapXml(): string {
     { url: `${SITE_URL}/contact`, priority: '0.7', changefreq: 'monthly' },
     { url: `${SITE_URL}/privacy-policy`, priority: '0.3', changefreq: 'yearly' },
     { url: `${SITE_URL}/terms-conditions`, priority: '0.3', changefreq: 'yearly' },
-    { url: `${SITE_URL}/privacy`, priority: '0.3', changefreq: 'yearly' },
-    { url: `${SITE_URL}/terms`, priority: '0.3', changefreq: 'yearly' },
   ];
 
   const categoryUrls = categories.map((cat) => ({

@@ -1,4 +1,6 @@
 ---
-import TermsConditionsPage from './terms-conditions.astro';
+// Permanent redirect to the canonical terms & conditions URL.
+// /terms and /terms-conditions previously served identical content (duplicate
+// URLs). This 301 consolidates SEO value onto the canonical page.
+return Astro.redirect('/terms-conditions', 301);
 ---
-<TermsConditionsPage />

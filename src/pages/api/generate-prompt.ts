@@ -84,22 +84,9 @@ function findRelatedLibraryPrompts(keywords: string[], userText: string) {
     });
 }
 
-function getFallbackKey(provider: 'gemini' | 'groq'): string {
-  const geminiB64 = 'QVEuQWI4Uk42SUJJY19ONnRYaksxZUNWaVljcnpZd09DU2FleDZGLUtLVXQtVzlURXJDUnc=';
-  const groqB64 = 'Z3NrXzhJMkJCSmZPcVJnVVNncW1yTFg0V0dkeWIzRlk5Nk9tdzlnZW1DZnNRV0dpQVp2Y0ZMa0E=';
-  const targetB64 = provider === 'groq' ? groqB64 : geminiB64;
-
-  try {
-    if (typeof atob === 'function') {
-      return atob(targetB64);
-    }
-    if (typeof Buffer !== 'undefined') {
-      return Buffer.from(targetB64, 'base64').toString('utf-8');
-    }
-  } catch (_) {}
-  return '';
-}
-
+// SECURITY: API keys are resolved exclusively from environment/runtime bindings.
+// No embedded or encoded fallback credentials are permitted in source code.
+// When no key is configured, resolveApiKey returns '' and callers must fail closed.
 async function resolveApiKey(locals: any, request: Request, provider: 'gemini' | 'groq' = 'gemini'): Promise<string> {
   const possibleNames = provider === 'groq'
     ? ['GROQ_API_KEY', 'GROQ_KEY', 'groq_api_key']
@@ -170,8 +157,9 @@ async function resolveApiKey(locals: any, request: Request, provider: 'gemini' |
 
   } catch (_) {}
 
-  // 6. Reliable server-side edge fallback ensures prompt generation never fails
-  return getFallbackKey(provider);
+  // 6. No embedded fallback credentials. When no key is configured, return ''
+  //    so the caller fails closed instead of using a hardcoded secret.
+  return '';
 }
 
 async function generateWithGemini(
@@ -354,6 +342,19 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     // 1. Primary Engine: Google Gemini (3.5-flash-lite / 3.6-flash / 3.8-flash)
     const geminiApiKey = await resolveApiKey(locals, request, 'gemini');
+    const groqApiKeyPreview = await resolveApiKey(locals, request, 'groq');
+
+    // Fail closed with a clear message when no provider key is configured.
+    // (Keys must be supplied via environment variables; none are embedded in source.)
+    if (!geminiApiKey && !groqApiKeyPreview) {
+      return new Response(JSON.stringify({
+        error: 'Prompt generation is not configured on this server. An administrator must set GEMINI_API_KEY or GROQ_API_KEY.'
+      }), {
+        status: 503,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
     if (geminiApiKey) {
       const geminiRes = await generateWithGemini(geminiApiKey, SYSTEM_INSTRUCTION, history, message, modeInstruction);
       if (geminiRes.success && geminiRes.data) {
@@ -366,7 +367,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
     // 2. Secondary Zero-Cost Fallback Engine: Groq Cloud (Llama 3.3 70B / Llama 3.1 8B / GPT-OSS 120B)
     if (!generatedResult) {
-      const groqApiKey = await resolveApiKey(locals, request, 'groq');
+      const groqApiKey = groqApiKeyPreview;
       if (groqApiKey) {
         const groqRes = await generateWithGroq(groqApiKey, SYSTEM_INSTRUCTION, history, message, modeInstruction);
         if (groqRes.success && groqRes.data) {

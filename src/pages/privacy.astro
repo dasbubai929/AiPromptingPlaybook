@@ -1,4 +1,6 @@
 ---
-import PrivacyPolicyPage from './privacy-policy.astro';
+// Permanent redirect to the canonical privacy policy URL.
+// /privacy and /privacy-policy previously served identical content (duplicate
+// URLs). This 301 consolidates SEO value onto the canonical page.
+return Astro.redirect('/privacy-policy', 301);
 ---
-<PrivacyPolicyPage />

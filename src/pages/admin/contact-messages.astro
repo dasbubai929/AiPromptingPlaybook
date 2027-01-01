@@ -1,75 +1,101 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import { randomUUID, timingSafeEqual } from 'crypto';
 
 export const prerender = false;
 
-import { CONTACT_FORM } from '../../lib/store';
+import { listSubmissions, deleteSubmission, clearAllSubmissions } from '../../lib/contact-store';
+import { checkRateLimit } from '../../lib/rate-limit';
 
-// We use process.env or import.meta.env for environment variables
-const adminPass = import.meta.env.ADMIN_PASS || process.env.ADMIN_PASS || 'default-secret-change-me';
+// SECURITY: the admin password must come from the environment. There is no
+// default fallback — when ADMIN_PASS is unset the dashboard fails closed and
+// refuses every login attempt.
+const ADMIN_PASS = (process.env.ADMIN_PASS || (import.meta.env as any).ADMIN_PASS || '').trim();
+const adminConfigured = ADMIN_PASS.length > 0;
+
+// A random per-process session token. The password itself is NEVER stored in a
+// cookie or compared as one.
+const SESSION_TOKEN = randomUUID();
+
+function safeEqual(a: string, b: string): boolean {
+  const ab = Buffer.from(a);
+  const bb = Buffer.from(b);
+  if (ab.length !== bb.length) return false;
+  return timingSafeEqual(ab, bb);
+}
+
+const isHttps =
+  Astro.url.protocol === 'https:' || Astro.request.headers.get('x-forwarded-proto') === 'https';
 
 let isAuthenticated = false;
-
-// Check cookie
-const authCookie = Astro.cookies.get('admin_auth');
-if (authCookie && authCookie.value === adminPass) {
+const authCookie = Astro.cookies.get('admin_session');
+if (adminConfigured && authCookie && safeEqual(authCookie.value, SESSION_TOKEN)) {
   isAuthenticated = true;
 }
 
+let loginError = '';
+
 // Handle POST actions
 if (Astro.request.method === 'POST') {
+  const ip =
+    (Astro.request.headers.get('x-forwarded-for')?.split(',')[0] || '').trim() || 'unknown';
   const data = await Astro.request.formData();
-  const action = data.get('action');
-  
+  const action = data.get('action')?.toString();
+
   if (action === 'logout') {
-    Astro.cookies.delete('admin_auth', { path: '/' });
+    Astro.cookies.delete('admin_session', { path: '/' });
     isAuthenticated = false;
   } else if (action === 'login') {
-    if (data.get('password') === adminPass) {
-      Astro.cookies.set('admin_auth', adminPass, { path: '/', httpOnly: true, maxAge: 60 * 60 * 24 });
-      isAuthenticated = true;
+    // Rate limit login attempts: 5 per 5 minutes per IP.
+    if (checkRateLimit(`admin-login:${ip}`, 5, 5 * 60_000)) {
+      loginError = 'Too many login attempts. Please try again later.';
+    } else if (!adminConfigured) {
+      loginError = 'Admin access is not configured on this server.';
+    } else {
+      const password = data.get('password')?.toString() || '';
+      if (safeEqual(password, ADMIN_PASS)) {
+        Astro.cookies.set('admin_session', SESSION_TOKEN, {
+          path: '/',
+          httpOnly: true,
+          secure: isHttps,
+          sameSite: 'lax',
+          maxAge: 60 * 60 * 12,
+        });
+        isAuthenticated = true;
+      } else {
+        loginError = 'Incorrect password.';
+      }
     }
   } else if (isAuthenticated) {
     if (action === 'delete') {
-      const key = data.get('key');
-      if (key) {
-        CONTACT_FORM.delete(key.toString());
-      }
+      const key = data.get('key')?.toString();
+      if (key) await deleteSubmission(key);
     } else if (action === 'clear_all') {
-      for (const key of CONTACT_FORM.keys()) {
-        if (key.startsWith('submission:')) {
-          CONTACT_FORM.delete(key);
-        }
-      }
+      await clearAllSubmissions();
     } else if (action === 'bulk_delete') {
-      const keys = data.getAll('keys[]');
-      if (keys.length > 0) {
-        keys.forEach(k => CONTACT_FORM.delete(k.toString()));
-      }
+      const keys = data.getAll('keys[]').map((k) => k.toString());
+      for (const k of keys) await deleteSubmission(k);
     }
   }
 }
 
-// Fetch submissions if authenticated
+// Fetch submissions if authenticated (persistent store, survives restarts)
 let submissions: any[] = [];
 if (isAuthenticated) {
   try {
-    for (const [key, value] of CONTACT_FORM.entries()) {
-      if (key.startsWith('submission:')) {
-        const parsed = JSON.parse(value);
-        parsed.key = key;
-        submissions.push(parsed);
-      }
-    }
-    // Sort by newest first
+    submissions = await listSubmissions();
     submissions.sort((a, b) => new Date(b.submittedAt).getTime() - new Date(a.submittedAt).getTime());
   } catch (err) {
-    console.error("Error fetching submissions:", err);
+    console.error('Error fetching submissions:', err);
   }
 }
 ---
 
-<Layout title="Admin Dashboard | Contact Messages" description="Secure admin dashboard for contact submissions">
+<Layout
+  title="Admin Dashboard | Contact Messages"
+  description="Secure admin dashboard for contact submissions"
+  noindex
+>
   <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
     <div class="mb-8 flex items-center justify-between">
       <h1 class="text-2xl font-semibold text-canvas sm:text-3xl">Contact Messages</h1>
@@ -84,8 +110,14 @@ if (isAuthenticated) {
     </div>
 
     {!isAuthenticated ? (
+      adminConfigured ? (
       <div class="mx-auto mt-16 max-w-sm rounded-xl border border-white/10 bg-white/5 p-8 shadow-xl">
         <h2 class="mb-6 text-center text-xl font-medium text-canvas">Admin Login</h2>
+        {loginError && (
+          <div class="mb-5 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-center text-sm text-red-400">
+            {loginError}
+          </div>
+        )}
         <form method="POST" class="space-y-5">
           <input type="hidden" name="action" value="login" />
           <div>
@@ -104,6 +136,14 @@ if (isAuthenticated) {
           </button>
         </form>
       </div>
+      ) : (
+        <div class="mx-auto mt-16 max-w-sm rounded-xl border border-white/10 bg-white/5 p-8 shadow-xl text-center">
+          <h2 class="mb-3 text-xl font-medium text-canvas">Admin access not configured</h2>
+          <p class="text-sm text-body leading-relaxed">
+            Set the <code class="font-mono text-link">ADMIN_PASS</code> environment variable on the server to enable the admin dashboard. There is no default password.
+          </p>
+        </div>
+      )
     ) : (
       <div class="space-y-6">
         <div class="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
@@ -154,9 +194,9 @@ if (isAuthenticated) {
             </thead>
             <tbody class="divide-y divide-white/5 text-body">
               {submissions.map((sub) => (
-                <tr class="transition-colors hover:bg-white/5 group row-item" data-key={sub.key}>
+                <tr class="transition-colors hover:bg-white/5 group row-item" data-key={sub.id}>
                   <td class="p-4 text-center">
-                    <input type="checkbox" class="row-checkbox rounded border-white/20 bg-transparent text-link focus:ring-link/20 cursor-pointer" value={sub.key} />
+                    <input type="checkbox" class="row-checkbox rounded border-white/20 bg-transparent text-link focus:ring-link/20 cursor-pointer" value={sub.id} />
                   </td>
                   <td class="whitespace-nowrap p-4 text-mute date-cell">{new Date(sub.submittedAt).toLocaleDateString()}</td>
                   <td class="p-4 font-medium text-canvas name-cell">{sub.name}</td>
@@ -166,7 +206,7 @@ if (isAuthenticated) {
                   <td class="p-4 text-right">
                     <form method="POST" class="inline" onsubmit="return confirm('Delete this message?');">
                       <input type="hidden" name="action" value="delete" />
-                      <input type="hidden" name="key" value={sub.key} />
+                      <input type="hidden" name="key" value={sub.id} />
                       <button type="submit" class="text-mute hover:text-red-500 transition-colors p-1" title="Delete">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                       </button>

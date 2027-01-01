@@ -12,10 +12,14 @@ export interface Props {
   ogImage?: string;
   ogType?: string;
   schema?: string;
+  noindex?: boolean;
 }
 
-const { title, description, canonical, ogImage, ogType, schema } = Astro.props;
+const { title, description, canonical, ogImage, ogType, schema, noindex } = Astro.props;
 const resolvedOgImage = ogImage ? `${SITE_URL}${ogImage}` : `${SITE_URL}/og-image.png`;
+// Canonical defaults to the current page URL (path only, no query string) instead of
+// the homepage, so pages without an explicit canonical are no longer mis-canonicalized.
+const resolvedCanonical = canonical || new URL(Astro.url.pathname, SITE_URL).href;
 ---
 
 <!DOCTYPE html>
@@ -44,36 +48,6 @@ const resolvedOgImage = ogImage ? `${SITE_URL}${ogImage}` : `${SITE_URL}/og-imag
   <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" /></noscript>
-
-  <!-- Ad Tag (deferred to avoid competing with critical render) -->
-  <script is:inline>
-    (function() {
-      var adLoaded = false;
-      function loadAd() {
-        if (adLoaded) return;
-        adLoaded = true;
-        var events = ['scroll', 'mousemove', 'touchstart', 'keydown', 'click'];
-        for (var i = 0; i < events.length; i++) {
-          window.removeEventListener(events[i], loadAd, { passive: true });
-        }
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://quge5.com/88/tag.min.js';
-        s.setAttribute('data-zone', '272786');
-        s.setAttribute('data-cfasync', 'false');
-        document.head.appendChild(s);
-      }
-      var events = ['scroll', 'mousemove', 'touchstart', 'keydown', 'click'];
-      for (var i = 0; i < events.length; i++) {
-        window.addEventListener(events[i], loadAd, { once: true, passive: true });
-      }
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(function() { setTimeout(loadAd, 1500); }, { timeout: 3000 });
-      } else {
-        setTimeout(loadAd, 2500);
-      }
-    })();
-  </script>
 
   <!-- Google Analytics / GTM (Deferred to avoid competing with critical render) -->
   <script is:inline>
@@ -113,19 +87,20 @@ const resolvedOgImage = ogImage ? `${SITE_URL}${ogImage}` : `${SITE_URL}/og-imag
   </script>
 
   <title>{title} | {SITE_TITLE}</title>
-  <link rel="canonical" href={canonical || SITE_URL} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="canonical" href={resolvedCanonical} />
 
   <meta property="og:title" content={`${title} | ${SITE_TITLE}`} />
   <meta property="og:site_name" content={SITE_TITLE} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={resolvedOgImage} />
-  <meta property="og:url" content={canonical || SITE_URL} />
+  <meta property="og:url" content={resolvedCanonical} />
   <meta property="og:type" content={ogType || 'website'} />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={`${title} | ${SITE_TITLE}`} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:url" content={canonical || SITE_URL} />
+  <meta name="twitter:url" content={resolvedCanonical} />
   <meta name="twitter:image" content={resolvedOgImage} />
 
   {schema && <script type="application/ld+json" is:inline set:html={schema} />}
