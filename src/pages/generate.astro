@@ -1,5 +1,7 @@
 ---
 // src/pages/generate.astro
+// Tool page (generator runs client-side against /api/generate-prompt) — prerender the page shell.
+export const prerender = true;
 import Layout from '../layouts/Layout.astro';
 import PromptChatGenerator from '../components/PromptChatGenerator.astro';
 import { SITE_URL, SITE_TITLE } from '../consts';

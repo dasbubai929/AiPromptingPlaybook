@@ -1,4 +1,7 @@
 ---
+// Static content page with no request-time data — prerender at build time for
+// faster TTFB/LCP and more reliable crawling.
+export const prerender = true;
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
 import CategoryTabs from '../components/CategoryTabs.astro';
