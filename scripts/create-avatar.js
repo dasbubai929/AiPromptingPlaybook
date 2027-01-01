@@ -152,11 +152,16 @@ const svg = `<svg width="1200" height="1200" viewBox="0 0 1200 1200" xmlns="http
 </svg>`;
 
 async function run() {
-  await sharp(Buffer.from(svg))
-    .resize(1200, 1200)
-    .jpeg({ quality: 100, chromaSubsampling: '4:4:4' })
-    .toFile('public/mrittunjoy-das.jpg');
-  console.log('Successfully written high-res clear headshot to public/mrittunjoy-das.jpg');
+  // Render the vector portrait at a display-appropriate size. The avatar is shown
+  // at ~128px, so 512x512 comfortably covers retina displays without shipping a
+  // multi-megabyte image. WebP is the primary format; a PNG is written as a
+  // fallback for <picture>.
+  const base = sharp(Buffer.from(svg)).resize(512, 512);
+
+  await base.clone().webp({ quality: 82 }).toFile('public/mrittunjoy-das.webp');
+  await base.png({ compressionLevel: 9 }).toFile('public/mrittunjoy-das.png');
+
+  console.log('Written optimized 512x512 headshot to public/mrittunjoy-das.webp and .png');
 }
 
 run();

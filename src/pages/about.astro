@@ -51,11 +51,17 @@ const schema = JSON.stringify({
 
       <div class="my-10 rounded-xl border border-link/20 bg-surface/80 p-6 sm:p-8 backdrop-blur-sm shadow-lg">
         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-5">
-          <img 
-            src="/mrittunjoy-das.png" 
-            alt="Mrittunjoy Das - Founder & Creator" 
-            class="h-28 w-28 sm:h-32 sm:w-32 rounded-full object-cover object-center border-2 border-link/40 shadow-xl shrink-0 ring-4 ring-link/15" 
-          />
+          <picture>
+            <source srcset="/mrittunjoy-das.webp" type="image/webp" />
+            <img
+              src="/mrittunjoy-das.png"
+              alt="Mrittunjoy Das, founder and creator of AI Prompts Suite"
+              width="512"
+              height="512"
+              decoding="async"
+              class="h-28 w-28 sm:h-32 sm:w-32 rounded-full object-cover object-center border-2 border-link/40 shadow-xl shrink-0 ring-4 ring-link/15"
+            />
+          </picture>
           <div>
             <h2 class="text-xl sm:text-2xl font-semibold text-canvas">Mrittunjoy Das</h2>
             <p class="text-xs sm:text-sm font-mono text-link mt-0.5">Founder & Creator</p>
@@ -90,6 +96,22 @@ const schema = JSON.stringify({
         <li class="flex items-start gap-3">
           <span class="mt-1 text-link shrink-0">→</span>
           <span><strong class="text-canvas">Always evolving:</strong> We continuously update our library as AI capabilities and best practices advance.</span>
+        </li>
+      </ul>
+
+      <h2 class="text-xl font-semibold text-canvas">Editorial Transparency</h2>
+      <ul class="space-y-3">
+        <li class="flex items-start gap-3">
+          <span class="mt-1 text-link shrink-0">→</span>
+          <span><strong class="text-canvas">Independently operated:</strong> {SITE_TITLE} is an independent project created and maintained by Mrittunjoy Das. It is a separate site from <a href="https://taxdebtwealthsuite.com" target="_blank" rel="noopener noreferrer" class="text-link underline hover:text-link-deep transition-colors">TaxDebtWealthSuite.com</a>, which Das also built and runs.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="mt-1 text-link shrink-0">→</span>
+          <span><strong class="text-canvas">How prompts are prepared:</strong> Every prompt is organized by professional niche and refined for clarity and practical use. AI outputs vary by model and context, so we encourage you to review and test results — and to verify anything important — before relying on them.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="mt-1 text-link shrink-0">→</span>
+          <span><strong class="text-canvas">Feedback welcome:</strong> We read suggestions and bug reports sent through the contact page and update the library as best practices evolve.</span>
         </li>
       </ul>
 
