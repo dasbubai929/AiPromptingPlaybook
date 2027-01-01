@@ -670,4 +670,96 @@ export const promptGuides: Record<string, PromptGuide> = {
     pitfalls:
       'Brittle tests that break on harmless refactors waste time — test behavior, not implementation. Tests that depend on execution order or leave side effects will flake in CI; keep each test independent.',
   },
+
+  'incident-response-postmortem': {
+    whenToUse:
+      'Use this after a production incident is resolved, to turn messy notes, logs, or chat transcripts into a clear, blameless postmortem with owned action items. Ideal for SREs, on-call leads, and engineering teams running incident reviews.',
+    howToUse: [
+      'Paste the raw incident notes, alert logs, or the response chat transcript into the incident-notes field — completeness matters more than polish.',
+      'Fill in the service, time window, and team context; leave severity blank if unknown and let the prompt assess it.',
+      'Review the generated action items and assign real owners and dates before the review meeting.',
+    ],
+    proTips: [
+      'Include detection details — the prompt flags observability gaps when a human noticed before monitoring did.',
+      'Ask for the "where we got lucky" list; it surfaces fragile dependencies that should become real mechanisms.',
+      'Run the blameless-language check on the final draft so the postmortem improves systems instead of assigning personal blame.',
+    ],
+    exampleUsage:
+      'Service: checkout API; window: 14:05–14:48 UTC; severity: unknown. The prompt returns a SEV assessment, a 3-line summary, measured impact, a timestamped timeline, systemic root causes via 5 Whys, detection analysis, three reflective lists, and a SMART action-item table.',
+    variations: [
+      'Add "Produce a one-paragraph executive summary for leadership separately from the technical postmortem."',
+      'Append "Compare this incident to our last SEV2 and note whether the same root-cause pattern recurs."',
+    ],
+    pitfalls:
+      'The postmortem is only as good as the notes you feed it — vague inputs yield vague timelines. Keep the analysis systemic; never let it drift into naming individuals, and verify every action item is actually owned and verifiable.',
+  },
+
+  'technical-documentation-generator': {
+    whenToUse:
+      'Use this when you need a README, API doc, onboarding guide, or runbook written from real code context — especially when docs tend to drift from what the code actually does.',
+    howToUse: [
+      'Paste the relevant code, package.json, config, or a project description into the context field.',
+      'Specify the doc type, audience, and tone so the output matches your readers.',
+      'Review the "Assumptions / Open Questions" section and resolve anything the model flagged before publishing.',
+    ],
+    proTips: [
+      'Give it more context than you think you need — the prompt only documents what the context proves, so richer input means fewer TODOs.',
+      'Ask for runnable examples explicitly; the prompt is example-driven but benefits from naming the exact commands you want shown.',
+      'Use it to audit existing docs by pasting the current README and asking what claims the code does not support.',
+    ],
+    exampleUsage:
+      'Context: a Node CLI repo with package.json and src/. Doc type: README.md; audience: new contributors. You get a what-it-is intro, prerequisites, copy-pasteable install steps, a quick-start example, config notes, and troubleshooting — with unsupported claims removed and assumptions listed.',
+    variations: [
+      'Add "Generate an internal onboarding runbook for a new engineer joining this repo."',
+      'Append "Produce a short changelog entry summarizing recent changes from the provided git log."',
+    ],
+    pitfalls:
+      'Documentation quality is bounded by context quality — thin input produces thin, TODO-heavy docs. Always verify the examples actually run, and never publish invented features the code does not support.',
+  },
+
+  'database-schema-designer': {
+    whenToUse:
+      'Use this before writing backend code, when you need a normalized, production-ready schema with explicit relationships, constraints, indexing rationale, and safe migration notes.',
+    howToUse: [
+      'Describe the application domain, core entities, and the database engine you are using.',
+      'State your expected scale and access patterns — indexing advice depends entirely on how the data is queried.',
+      'Review the open-questions section and resolve ambiguities (multi-tenancy, soft vs hard delete) before implementing.',
+    ],
+    proTips: [
+      'Give real query patterns; the prompt tailors composite-index column order to your actual WHERE/JOIN/ORDER BY usage.',
+      'Name the engine explicitly — type and indexing choices (e.g., DECIMAL for money, timestamptz, FK indexing) differ by database.',
+      'Use the migration notes to plan additive, low-downtime changes before your tables grow large.',
+    ],
+    exampleUsage:
+      'Application: multi-tenant freelance marketplace; entities: Users, Projects, Proposals, Invoices; engine: PostgreSQL; scale: read-heavy, ~1M users. You get an ER overview, table definitions with constraints, a normalization analysis, an indexing strategy, integrity rules, and evolution notes.',
+    variations: [
+      'Add "Output the schema as migration SQL for the specified engine."',
+      'Append "Identify which queries would benefit from a materialized view or caching layer."',
+    ],
+    pitfalls:
+      'Avoid speculative indexes — every index taxes writes, and the prompt warns against pre-creating them without evidence. Schema decisions are expensive to reverse later, so confirm the open questions (tenancy model, delete strategy) before committing.',
+  },
+
+  'lesson-plan-designer': {
+    whenToUse:
+      'Use this when you need a complete, classroom-ready lesson plan with measurable objectives, aligned assessment, and timed activities — built on backward design rather than activity-first planning.',
+    howToUse: [
+      'Specify the subject, topic, learner audience, and lesson length so the plan fits your context.',
+      'Note prerequisite knowledge so the hook and activities start from the right place.',
+      'Adapt the success criteria and differentiation suggestions to your actual class before teaching.',
+    ],
+    proTips: [
+      'Lean on the ABCD objective format — observable verbs and degree criteria make the objectives genuinely measurable.',
+      'Use the performance task to check application, not recall; pair it with a quick formative check mid-lesson.',
+      'Fill in the differentiation section for your specific learners (mixed levels, ELL, advanced) rather than skipping it.',
+    ],
+    exampleUsage:
+      'Subject: introductory statistics; topic: categorical vs quantitative variables; audience: grade 9; length: 50 minutes. You get measurable objectives, an enduring understanding, a performance task, a formative exit check, and a timed learning sequence another teacher could follow.',
+    variations: [
+      'Add "Adapt this lesson for a fully online, self-paced format."',
+      'Append "Generate a one-page parent/guardian summary of what students will learn."',
+    ],
+    pitfalls:
+      'Beware objectives that use unobservable verbs like "understand" — the prompt deliberately forbids them, so keep them that way. A plan is a scaffold: adjust timing and materials to your real class rather than following it rigidly.',
+  },
 };

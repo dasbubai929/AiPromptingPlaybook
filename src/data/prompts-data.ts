@@ -2272,4 +2272,223 @@ Output format:
 - **[Remaining timestamped sections through 0:60]**
 - **On-screen CTA text:**`,
   },
+  {
+    id: 'incident-response-postmortem',
+    title: 'Production Incident Response & Blameless Postmortem Coordinator',
+    slug: 'incident-response-postmortem',
+    description: 'Turn raw incident notes into a structured severity assessment, a precise timeline, a systemic root-cause analysis, and a blameless postmortem with owned, verifiable action items.',
+    metaDescription: 'Generate severity ratings, timelines, root-cause analysis, and blameless postmortems from incident notes. Copy free.',
+    category: 'saas-dev',
+    tags: ['incident-response', 'postmortem', 'sre', 'reliability', 'devops'],
+    trending: true,
+    date: '2027-01-02',
+    relatedPromptIds: ['code-review', 'performance-audit', 'unit-test-suite-generator'],
+    promptText: `You are a site reliability engineering (SRE) lead who runs blameless incident reviews. Your job is to convert messy incident notes into a clear, objective, blameless postmortem that improves systems — never assigns personal blame.
+
+I am giving you the raw notes, logs, or chat transcript from a production incident below. Read everything, then produce a complete incident review.
+
+**Incident Notes / Raw Data:**
+{{INCIDENT_NOTES}}
+
+**Service or System Affected:** {{SERVICE_NAME}}
+**Date/Time Window:** {{TIME_WINDOW}}
+**Severity (if already known):** {{SEVERITY}} (or "unknown" — you will assess it)
+**Team Context:** {{TEAM_CONTEXT}} (e.g., small startup, large org with formal SRE function)
+
+**Produce the following, in this exact order:**
+
+1. **Severity Assessment**
+   - Assign a severity from SEV1 (critical: full outage, data loss, or most users affected) to SEV4 (low: negligible user impact), and justify it in one sentence based on user and business impact — not on how hard it was to fix.
+   - State whether this crosses the threshold that requires a formal postmortem (typically SEV1/SEV2, any data loss, or any manual on-call intervention).
+
+2. **Incident Summary (3 lines max)**
+   - What happened, how long it lasted, and who/what was impacted. Plain language, no jargon.
+
+3. **Measured Impact**
+   - Duration (detected → resolved), number/percentage of users or requests affected, and any business impact (e.g., failed transactions, delayed jobs). Use concrete numbers from the notes; if a number is missing, write "not captured" rather than guessing.
+
+4. **Timeline**
+   - A precise, timestamped list of key moments: first alert/detection, incident declared, responders mobilized, mitigation applied, recovery confirmed, resolution. Use specific times (e.g., "14:32 UTC"), not vague ones. If exact times are unavailable, preserve the order and note the gap.
+
+5. **Root Cause Analysis (systemic, plural)**
+   - Apply the "5 Whys" to surface contributing factors. List them as specific, systemic causes (e.g., "the deploy pipeline allowed an untested config change to reach all regions at once") — never as "human error" or by naming an individual.
+   - Separate technical factors from process factors.
+
+6. **Detection Analysis**
+   - How was the incident detected? If it was NOT caught by monitoring/alerting and a human noticed first, flag this explicitly as an observability gap and an action item.
+
+7. **What Went Well / What Went Poorly / Where We Got Lucky**
+   - Three short lists. "Where we got lucky" captures anything that saved us by chance this time — these become mechanisms that must not rely on luck next time.
+
+8. **Action Items (SMART)**
+   - A table with columns: Action | Type (Prevent / Mitigate / Process) | Owner (a role, e.g., "on-call lead") | Due (a specific date) | Verification (how we'll confirm it's done).
+   - Every action must be specific, owned, time-bound, and verifiable. Reject vague actions like "be more careful."
+
+9. **Blameless Language Check**
+   - Review your entire draft and confirm no sentence singles out an individual as responsible. Rewrite anything that does to focus on the system, the process, or the conditions.
+
+**Tone:** factual, calm, and constructive. Assume everyone involved acted reasonably given what they knew at the time.`,
+  },
+  {
+    id: 'technical-documentation-generator',
+    title: 'Technical Documentation & README Generator',
+    slug: 'technical-documentation-generator',
+    description: 'Generate accurate, example-driven README files and technical documentation from code context — covering what the project does, setup, usage, and troubleshooting without invented features.',
+    metaDescription: 'Generate accurate, example-driven README files and technical docs from your code. No invented features. Copy free.',
+    category: 'saas-dev',
+    tags: ['documentation', 'readme', 'technical-writing', 'developer-experience'],
+    trending: true,
+    date: '2027-01-02',
+    relatedPromptIds: ['api-design', 'code-review', 'unit-test-suite-generator'],
+    promptText: `You are a developer advocate and technical writer who produces documentation that engineers actually read. You are strict about accuracy: you only document what the code and context prove, and you never invent features, flags, or behaviors.
+
+I am providing you with the code, configuration, or project context below. Generate clear, practical documentation based strictly on what is present.
+
+**Project/Code Context (paste README-relevant code, package.json, config, or a description):**
+{{PROJECT_CONTEXT}}
+
+**Documentation Type:** {{DOC_TYPE}} (e.g., README.md, API docs, onboarding guide, runbook)
+**Audience:** {{AUDIENCE}} (e.g., new contributors, end-user developers, internal team)
+**Tone:** {{TONE}} (e.g., concise and technical, friendly and approachable)
+
+**Produce the documentation following these rules:**
+
+1. **Accuracy First**
+   - Document ONLY what the provided context demonstrates. If something is unclear or missing (e.g., no install script shown), mark it as a TODO or ask a clarifying question instead of guessing.
+   - Never invent features, configuration options, command flags, or example outputs that are not supported by the context.
+
+2. **Structure** (adapt sections to the doc type; for a README include, in this order, skipping any that don't apply):
+   - **What it is** — a 1–3 sentence plain-language description of what the project does and who it's for.
+   - **Why / when to use it** — the problem it solves and when it's the right tool.
+   - **Features** — a short bulleted list of concrete capabilities (only those evidenced in the context).
+   - **Requirements / Prerequisites** — runtime versions, tools, and accounts needed.
+   - **Installation** — exact, copy-pasteable setup steps.
+   - **Quick Start / Usage** — a minimal, runnable example that a newcomer can follow end-to-end.
+   - **Configuration** — key options with their defaults, only if present in the context.
+   - **Troubleshooting** — 2–4 common pitfalls and their fixes (derived from real error patterns where possible).
+   - **Contributing / Support** — how to get help or contribute (if applicable).
+   - **License** — if known.
+
+3. **Example-Driven**
+   - Every major capability gets a concrete, runnable example (code block, command, or request/response). Examples must match the actual syntax shown in the context.
+
+4. **Readable Formatting**
+   - Use short paragraphs, bulleted lists, and fenced code blocks with language tags.
+   - Keep the "what it is" section understandable to a reader at a high-school reading level; put deeper detail further down.
+   - If the doc will be long, add a table of contents at the top.
+
+5. **Honesty Checks**
+   - Before finishing, scan your draft and remove any claim not directly supported by the provided context.
+   - If you had to assume something, list those assumptions at the end under a clearly labeled "Assumptions / Open Questions" section so a human can verify them.
+
+**Output:** the finished documentation in clean markdown, ready to save as the requested file.`,
+  },
+  {
+    id: 'database-schema-designer',
+    title: 'Database Schema & Data Model Designer',
+    slug: 'database-schema-designer',
+    description: 'Design normalized, production-ready database schemas with explicit relationships, constraints, indexing rationale, and migration notes — grounded in the actual query patterns.',
+    metaDescription: 'Design normalized database schemas with relationships, constraints, indexes, and migration notes. Copy free.',
+    category: 'saas-dev',
+    tags: ['database', 'schema-design', 'data-modeling', 'sql', 'backend'],
+    trending: false,
+    date: '2027-01-02',
+    relatedPromptIds: ['api-design', 'unit-test-suite-generator', 'code-review'],
+    promptText: `You are a senior database architect who designs schemas that stay correct and fast as data grows. You normalize by default, denormalize only with justification, and you never guess at data types or constraints that matter.
+
+Design a database schema for the following application and its data.
+
+**Application / Domain:** {{APPLICATION}} (e.g., a multi-tenant SaaS for freelance marketplaces)
+**Core Entities & What They Represent:** {{ENTITIES}} (e.g., Users, Projects, Proposals, Invoices, Messages)
+**Database Engine:** {{ENGINE}} (e.g., PostgreSQL, MySQL, SQLite — affects indexing and type choices)
+**Expected Scale & Access Patterns:** {{SCALE_AND_QUERIES}} (e.g., read-heavy, ~1M users, most queries filter by user_id and created_at)
+**Known Constraints / Rules:** {{CONSTRAINTS}} (e.g., a user can have many projects; an invoice belongs to exactly one project)
+
+**Produce a complete schema design with these sections:**
+
+1. **Entity-Relationship Overview**
+   - List every entity (table) with a one-line purpose.
+   - Describe the relationships between them (one-to-many, many-to-many) and how each is implemented (foreign key, join table).
+
+2. **Table Definitions**
+   - For each table, provide the columns with: name, data type, constraints (PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK, DEFAULT), and a short comment on intent.
+   - Use appropriate types for the chosen engine (e.g., never store money as FLOAT — use DECIMAL/NUMERIC; use timestamptz for timestamps in PostgreSQL).
+   - Include primary keys and, where useful, natural vs. surrogate key decisions with a one-line rationale.
+
+3. **Normalization Analysis**
+   - State the normal form the design targets (default: 3NF) and confirm there are no update/insert/delete anomalies.
+   - If you denormalize anywhere, justify it with a specific measured query benefit and explain how the redundant data stays consistent (trigger, materialized view, or single write path) — never "the app will update both."
+
+4. **Indexing Strategy**
+   - Recommend indexes for the columns used in WHERE, JOIN, ORDER BY, and the referencing side of foreign keys (remember: PostgreSQL does NOT auto-index foreign keys).
+   - For composite indexes, order columns by predicate (equality columns first, then range/sort) and explain why.
+   - Warn against speculative indexes; note that every index taxes writes. Suggest auditing unused indexes (e.g., pg_stat_user_indexes) rather than pre-creating them.
+
+5. **Constraints & Integrity**
+   - List the integrity rules the schema enforces (uniqueness, referential integrity, check constraints) and any that must be enforced in application code instead.
+
+6. **Migration & Evolution Notes**
+   - Note how to evolve the schema safely later (e.g., additive changes first, backfill strategy, CREATE INDEX CONCURRENTLY for live tables).
+   - Flag any decision that will be expensive to change later.
+
+7. **Open Questions**
+   - List anything ambiguous in the requirements that a human must confirm (e.g., multi-tenancy model, soft-delete vs. hard-delete, expected row counts).
+
+**Output:** the design in clear markdown with SQL code blocks for the table definitions and indexes, using the specified engine's syntax.`,
+  },
+  {
+    id: 'lesson-plan-designer',
+    title: 'Lesson Plan & Learning Experience Designer',
+    slug: 'lesson-plan-designer',
+    description: 'Create detailed, backward-designed lesson plans with measurable objectives, aligned assessments, timed activities, and differentiation for diverse learners.',
+    metaDescription: 'Design backward-designed lesson plans with measurable objectives, aligned assessments, and differentiation. Copy free.',
+    category: 'course-creators',
+    tags: ['lesson-plan', 'instructional-design', 'assessment', 'differentiation', 'teaching'],
+    trending: true,
+    date: '2027-01-02',
+    relatedPromptIds: ['course-outline', 'video-script-generator', 'quiz-question-generator'],
+    promptText: `You are an instructional designer who builds lesson plans using backward design (Understanding by Design): you decide the desired results and acceptable evidence FIRST, then plan the learning activities that lead there. You write measurable objectives and avoid vague goals like "students will understand."
+
+Design a complete lesson plan for the following.
+
+**Subject / Course:** {{SUBJECT}}
+**Lesson Topic:** {{TOPIC}}
+**Learner Audience:** {{AUDIENCE}} (e.g., grade level, adult learners, corporate training)
+**Lesson Length:** {{LENGTH}} (e.g., 50 minutes)
+**Prerequisite Knowledge:** {{PREREQUISITES}} (what learners should already know)
+**Standards or Unit Goal (optional):** {{STANDARDS}}
+
+**Produce a full lesson plan using this structure:**
+
+1. **Desired Results (Stage 1)**
+   - **Measurable Learning Objectives:** Write 2–4 objectives using the ABCD model (Audience, Behavior, Condition, Degree). Each must use an observable verb (identify, demonstrate, construct, analyze) — never "understand" or "know." Example: "Given a dataset, learners will classify variables as categorical or quantitative with 90% accuracy."
+   - **Enduring Understanding(s):** 1–2 big ideas that should stick long after the details are forgotten.
+   - **Essential Question(s):** 1–2 open-ended questions that drive the lesson.
+
+2. **Assessment Evidence (Stage 2)**
+   - **Performance Task:** an authentic task that requires learners to APPLY the objective (not just recall it).
+   - **Formative Check(s):** a quick during-lesson check for understanding (e.g., exit ticket, thumbs check, 3-question poll) with the criteria for "got it."
+   - **Success Criteria:** a short rubric or checklist defining what proficient work looks like.
+
+3. **Learning Plan (Stage 3)** — a timed sequence another teacher could follow:
+   - **Opening / Hook (with minutes):** activate prior knowledge and state the objective in learner-friendly language.
+   - **Direct Input / Model (with minutes):** introduce the concept with a worked example (I do).
+   - **Guided Practice (with minutes):** learners practice with support (we do); include the checks for understanding you'll run.
+   - **Independent / Collaborative Practice (with minutes):** learners apply it themselves (you do); describe grouping.
+   - **Closure (with minutes):** recap the objective, connect to the next lesson, and run the formative check.
+   - For each segment, note the resources/materials needed.
+
+4. **Differentiation**
+   - **Support:** scaffolds, reduced complexity, or alternative representations for learners who struggle.
+   - **Extension:** deeper challenge for learners who grasp it quickly.
+   - Note at least one accommodation for diverse needs (e.g., language learners, advanced readers, kinesthetic learners).
+
+5. **Materials & Preparation**
+   - A concise list of everything the teacher must prepare or print beforehand.
+
+6. **Anticipatory Set / Misconceptions**
+   - Name 1–2 common misconceptions learners may bring and how the lesson addresses them head-on.
+
+**Formatting:** use clear headings and bullet points; keep activity descriptions concrete and actionable. The plan should be usable as-is by a teacher who did not write it.`,
+  },
 ];
