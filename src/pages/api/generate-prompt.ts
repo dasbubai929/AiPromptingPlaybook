@@ -1,6 +1,11 @@
 import type { APIRoute } from 'astro';
 import { prompts } from '../../data/prompts';
 import { categories } from '../../data/categories';
+// Cloudflare Workers bindings/secrets. On the @astrojs/cloudflare adapter the
+// runtime injects dashboard secrets here; a static import is required because
+// Workers restricts dynamic import()/new Function for this module.
+// @ts-ignore - module resolved by the Cloudflare runtime at build/deploy time.
+import { env as cfEnv } from 'cloudflare:workers';
 
 export const prerender = false;
 
@@ -93,12 +98,13 @@ async function resolveApiKey(locals: any, request: Request, provider: 'gemini' |
     : ['GEMINI_API_KEY', 'GOOGLE_GEMINI_API_KEY', 'GOOGLE_API_KEY', 'GEMINI_KEY', 'API_KEY', 'gemini_api_key'];
 
   try {
-    // 1. Cloudflare Workers / Pages runtime (Astro v6+), bindings imported from "cloudflare:workers"
+    // 1. Cloudflare Workers runtime bindings (static import) — the documented,
+    //    reliable path for secrets set via the dashboard / `wrangler secret put`.
     try {
-      const cfWorkers = await (new Function('return import("cloudflare:workers")')() as Promise<any>);
-      if (cfWorkers?.env) {
+      const envMap = cfEnv as any;
+      if (envMap) {
         for (const name of possibleNames) {
-          const val = cfWorkers.env[name];
+          const val = envMap[name];
           if (typeof val === 'string' && val.trim().length > 0) {
             return val.trim();
           }
@@ -106,7 +112,20 @@ async function resolveApiKey(locals: any, request: Request, provider: 'gemini' |
       }
     } catch (_) {}
 
-    // 2. Node.js & Cloudflare nodejs_compat: process.env
+    // 2. @astrojs/cloudflare adapter: Astro.locals.runtime.env (request scope)
+    try {
+      const runtimeEnv = locals?.runtime?.env;
+      if (runtimeEnv && typeof runtimeEnv === 'object') {
+        for (const name of possibleNames) {
+          const val = (runtimeEnv as any)[name];
+          if (typeof val === 'string' && val.trim().length > 0) {
+            return val.trim();
+          }
+        }
+      }
+    } catch (_) {}
+
+    // 3. Node.js / nodejs_compat process.env (local dev, node standalone)
     try {
       if (typeof process !== 'undefined' && process?.env) {
         for (const name of possibleNames) {
@@ -118,36 +137,11 @@ async function resolveApiKey(locals: any, request: Request, provider: 'gemini' |
       }
     } catch (_) {}
 
-    // 3. Vite / Astro import.meta.env
+    // 4. Vite / Astro import.meta.env (local dev)
     try {
       if (typeof import.meta !== 'undefined' && (import.meta as any)?.env) {
         for (const name of possibleNames) {
           const val = (import.meta as any).env[name];
-          if (typeof val === 'string' && val.trim().length > 0) {
-            return val.trim();
-          }
-        }
-      }
-    } catch (_) {}
-
-    // 4. Request context (if passed via Cloudflare request.cf)
-    try {
-      const cf = (request as any)?.cf;
-      if (cf?.env) {
-        for (const name of possibleNames) {
-          const val = cf.env[name];
-          if (typeof val === 'string' && val.trim().length > 0) {
-            return val.trim();
-          }
-        }
-      }
-    } catch (_) {}
-
-    // 5. Safely check locals WITHOUT touching locals.runtime
-    try {
-      if (locals && typeof locals === 'object') {
-        for (const name of possibleNames) {
-          const val = locals[name];
           if (typeof val === 'string' && val.trim().length > 0) {
             return val.trim();
           }
