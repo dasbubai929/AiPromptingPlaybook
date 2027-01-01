@@ -1076,5 +1076,339 @@ Once your automated email sequence is established, connect your email campaign t
 - **Directing email clicks to a dedicated sales page?** Send subscribers to a high-converting landing page crafted with the [High-Converting Landing Page Copy Generator](/prompts/landing-page-copy-generator).
 - **Mapping multi-channel customer touchpoints?** Pair your email sequence with the [Complete Marketing Funnel Architecture](/prompts/marketing-funnel-map-builder) to visualize your full awareness-to-conversion lifecycle.`,
   },
+  {
+    id: 'blameless-incident-postmortem',
+    title: 'How to Run a Blameless Incident Postmortem (and Use AI to Draft It)',
+    slug: 'blameless-incident-postmortem-guide',
+    excerpt: 'A practical, step-by-step guide to running blameless incident postmortems — severity assessment, timelines, root-cause analysis, and action items that actually get done.',
+    tags: ['incident-response', 'postmortem', 'sre', 'devops', 'reliability'],
+    date: '2027-01-02',
+    author: 'AI Prompts Suite',
+    readingTime: '9 min',
+    content: `## Why Blameless Postmortems Matter
+
+When a production incident hits, the instinct is often to find someone to blame. That instinct is exactly wrong. Blameless postmortems treat every incident as a **system failure, not a people failure** — based on the principle that people do not cause incidents; they trigger latent conditions that flawed systems allowed to surface.
+
+The goal is simple: understand what happened, why it was possible, and how to make it impossible (or at least harmless) next time. When teams punish honesty, engineers hide mistakes — and hidden mistakes are the ones that take down production again.
+
+## The Anatomy of a Good Postmortem
+
+A useful postmortem answers five questions in order:
+
+1. **What happened?** A plain-language summary anyone can understand.
+2. **How bad was it?** Measured impact, not vibes.
+3. **How did it unfold?** A precise timeline.
+4. **Why was it possible?** Systemic root causes, not "human error."
+5. **What changes now?** Owned, verifiable action items.
+
+Notice what is *not* on that list: names, blame, or vague resolutions like "be more careful."
+
+## Step 1: Assess Severity Objectively
+
+Severity should reflect **user and business impact**, not how hard the fix was. A common maturity model:
+
+| Severity | Meaning | Example |
+|----------|---------|---------|
+| SEV1 | Critical — full outage or data loss | Checkout completely down for all users |
+| SEV2 | Major — significant degradation | API errors for 30% of traffic |
+| SEV3 | Minor — limited impact | One non-critical feature broken |
+| SEV4 | Low — negligible impact | A cosmetic bug in an internal tool |
+
+A rule of thumb: if users noticed, it is at least a SEV2. If data was lost or money was affected, treat it as critical regardless of how quickly you fixed it.
+
+## Step 2: Build a Precise Timeline
+
+Vague timelines ("around 2pm") are useless for learning. Capture specific moments:
+
+- **Detection** — the first alert, or the moment a human noticed
+- **Declaration** — when the incident was officially called
+- **Mobilization** — when responders joined
+- **Mitigation** — when user impact stopped (not necessarily when it was fixed)
+- **Resolution** — when the underlying cause was fully remediated
+
+Two timestamps deserve special attention:
+
+- **If monitoring did not catch it and a human did,** that is an observability gap — write it down as an action item.
+- **The gap between detection and mitigation** is usually where the real lessons live.
+
+## Step 3: Find Systemic Root Causes (Not Human Error)
+
+Apply the "5 Whys" — keep asking "why?" until you reach a process or system condition you can actually change.
+
+**Weak (blames a person):**
+> "An engineer deployed a bad config at 1pm."
+
+**Strong (systemic):**
+> "The deploy pipeline allowed an untested configuration change to reach all regions simultaneously, with no canary stage and no automatic rollback on error-rate spikes."
+
+The second version points to a fixable mechanism. The first points at a person — and guarantees they will be more careful about hiding the next mistake.
+
+Separate **technical factors** (the bug, the misconfiguration) from **process factors** (missing tests, no rollback, unclear ownership). Both matter; the process factors are usually the deeper cause.
+
+## Step 4: Write Action Items That Actually Get Done
+
+The most common postmortem failure is an action list nobody owns. Every action item should be **SMART** and verifiable:
+
+| Action | Type | Owner | Due | Verification |
+|--------|------|-------|-----|--------------|
+| Add canary stage to deploy pipeline | Prevent | Platform lead | 2027-02-01 | A staged deploy is blocked by a synthetic error in staging |
+| Add alert for error-rate > 2% on checkout | Mitigate | On-call lead | 2027-01-20 | Synthetic traffic spike triggers the alert in 5 minutes |
+
+Reject actions like "be more careful" or "improve communication." If you cannot name an owner and a way to confirm it is done, it is not an action item — it is a wish.
+
+## Step 5: Run the Blameless Language Check
+
+Before publishing, read the draft specifically looking for sentences that single out an individual. Rewrite anything like "Sarah forgot to..." into "the checklist did not prompt for...". The subject of every sentence should be a system, a process, or a condition — never a person.
+
+## How AI Helps (and Where It Does Not)
+
+Drafting a postmortem from messy notes, logs, and chat transcripts is tedious, and that tedium is why postmortems get skipped. An AI assistant is genuinely useful here: it can assemble the timeline, apply the 5 Whys, and format the action-item table from raw incident notes in minutes.
+
+The [Production Incident Response & Blameless Postmortem Coordinator](/prompts/incident-response-postmortem) prompt does exactly this — paste in your incident notes and it returns a severity assessment, a measured-impact summary, a timestamped timeline, systemic root-cause analysis, a detection-gap flag, and a SMART action-item table, with a built-in blameless-language check.
+
+What AI cannot do is replace your judgment. It will not know that the "obvious" fix was rejected last quarter for good reasons, or that a particular team is already stretched thin. Use the draft as a starting point; the team still owns the conclusions and the commitments.
+
+## Common Pitfalls to Avoid
+
+- **Stopping at the technical cause.** "The null pointer was fixed" is not a root cause. Why was the null pointer possible?
+- **Vague action items.** "Improve monitoring" tells you nothing. Name the specific alert, the owner, and the date.
+- **Skipping the postmortem for "small" incidents.** Minor incidents are where patterns reveal themselves. A log of small incidents often predicts the next big one.
+- **Treating luck as a plan.** If you got lucky this time (traffic was low, the retry happened to work), that luck is an action item, not a resolution.
+
+## Conclusion
+
+A blameless postmortem is not paperwork — it is how a team converts a bad day into a permanently better system. Keep it objective, keep it systemic, and keep every action item owned and verifiable. Done well, the same incident that cost you an afternoon becomes the reason that class of incident never costs you one again.
+
+For the related engineering disciplines, see the [Automated Code Review Prompt](/prompts/automated-code-review) and the [SaaS Performance Optimization Plan](/prompts/saas-performance-optimization) — preventing incidents before they happen is always cheaper than reviewing them after.`,
+  },
+  {
+    id: 'technical-documentation-guide',
+    title: 'How to Write Technical Documentation Developers Actually Read',
+    slug: 'technical-documentation-guide',
+    excerpt: 'Practical principles for writing README files and technical docs that engineers trust — accurate, example-driven, and free of invented features.',
+    tags: ['technical-writing', 'documentation', 'readme', 'developer-experience'],
+    date: '2027-01-02',
+    author: 'AI Prompts Suite',
+    readingTime: '8 min',
+    content: `## Why Most Technical Documentation Fails
+
+Developers do not avoid documentation because they are lazy. They avoid it because most documentation **lies to them** — by omission, by drift, or by invention. A README that describes features that do not exist, install steps that no longer work, or examples copied from an older version teaches developers not to trust the next line either.
+
+Good documentation earns trust. Once a developer trusts your docs, they become your fastest onboarding path. Once they do not, they read the source code instead — and so should you, because the code is the only truthful spec you have.
+
+## Principle 1: Document Only What Is True
+
+The single most important rule: **never claim something the project does not do.** This sounds obvious and is violated constantly.
+
+Common ways documentation invents reality:
+
+- Describing a configuration option that the code does not read
+- Showing a command flag that was removed last release
+- Promising "easy extensibility" that the architecture does not support
+- Copying an example from the docs of a different version
+
+If you cannot point to the code, the config, or a test that proves a claim, do not write it. When something is genuinely unclear, mark it as a question rather than guessing. A doc that says "TODO: confirm the retry behavior" is honest; a doc that invents a behavior is a trap.
+
+## Principle 2: Lead With What It Is and Why
+
+A reader deciding whether to use your project needs two answers in the first few sentences:
+
+1. **What is this?** A plain-language description of what the project does.
+2. **Why / when would I use it?** The problem it solves and when it is the right tool.
+
+Resist the urge to open with architecture diagrams or installation trivia. Answer "what and why" first, then earn the reader's patience with the details.
+
+**Weak opening:**
+> "This is a Node.js toolkit leveraging event-driven primitives for scalable data orchestration pipelines."
+
+**Strong opening:**
+> "This library syncs records between your Postgres database and a search index automatically, so you never write a custom sync job again. Use it when you need search results to reflect database changes within seconds."
+
+The second version tells a busy developer exactly whether to keep reading.
+
+## Principle 3: Be Example-Driven
+
+Engineers learn by copying and running examples. Every major capability deserves a **concrete, runnable example** — a code block, a command, or a request/response pair.
+
+Rules for good examples:
+
+- **They must actually run.** Copy-paste them into a fresh environment before publishing.
+- **They match the real syntax.** An example using a renamed function is worse than no example.
+- **They are minimal.** Show the smallest thing that works; put advanced variations later.
+
+A single quick-start example that works end-to-end is worth more than ten fragments that almost work.
+
+## Principle 4: Structure for Skimming
+
+Developers skim before they read. Structure your docs so the skimmers find what they need:
+
+- **Short paragraphs** (2–3 sentences)
+- **Bulleted lists** for features, requirements, and options
+- **Fenced code blocks with language tags** so editors highlight them correctly
+- **A table of contents** for anything longer than a screen
+- **Headings that state outcomes**, not topics ("Install the CLI" beats "Installation")
+
+Put the essentials high and the depth lower. A reader at a high-school reading level should understand the "what it is" section; experts can go deeper further down.
+
+## A README Structure That Works
+
+For most projects, this order serves readers well (skip what does not apply):
+
+1. **What it is** — 1–3 sentences
+2. **Why / when to use it**
+3. **Features** — concrete, bulleted, only what exists
+4. **Requirements / prerequisites** — runtimes, tools, accounts
+5. **Installation** — exact, copy-pasteable steps
+6. **Quick start / usage** — a minimal runnable example
+7. **Configuration** — key options and defaults, only if present
+8. **Troubleshooting** — 2–4 real pitfalls and their fixes
+9. **Contributing / support** — how to get help
+10. **License** — if known
+
+The troubleshooting section is the most underrated. A few honest "if you see this error, do this" entries save readers hours and build enormous goodwill.
+
+## Keeping Docs From Drifting
+
+Documentation rots faster than code because nothing forces it to update. A few durable habits:
+
+- **Docs live next to the code.** A README in the repo is updated in the same pull request as the feature it describes.
+- **Treat docs as part of "done."** A feature is not complete until its docs reflect it.
+- **Prune aggressively.** Removing a stale section is better than leaving a lie on the page.
+- **Verify examples on release.** When you bump a major version, re-run every example.
+
+## How AI Helps (and the Trap to Avoid)
+
+AI assistants are useful drafting partners for documentation — they can assemble a README skeleton from your code, reformat walls of text, and spot sections that make no sense. But they have one dangerous habit: **they will confidently invent plausible-sounding features that do not exist.**
+
+That is why the [Technical Documentation & README Generator](/prompts/technical-documentation-generator) prompt is built around an "accuracy first" rule: it documents *only* what the provided code and context prove, marks gaps as TODOs instead of guessing, and lists its assumptions at the end so a human can verify them. Use AI to draft; use yourself to verify every claim against the real code.
+
+## Common Pitfalls
+
+- **Writing for the wrong audience.** A README for new contributors reads differently than API docs for end users. Know who you are writing for.
+- **Documenting the implementation, not the usage.** Users care about what the tool does for them, not how you wrote it.
+- **Hiding the quick start.** If the fastest path to "it works" is buried on page three, readers will leave.
+- **Assuming context.** The thing that is obvious to you (a required env var, a specific OS) is often the thing that blocks a newcomer.
+
+## Conclusion
+
+Technical documentation is a trust instrument. Every accurate claim, every working example, and every honest TODO either earns or spends that trust. Write only what is true, lead with what and why, prove it with runnable examples, and keep it honest as the code changes. Do that, and your docs stop being a chore readers skip and become the reason they choose your project.
+
+For turning raw code into clean, accurate docs, pair the [Technical Documentation & README Generator](/prompts/technical-documentation-generator) with the [RESTful API Design Specification](/prompts/restful-api-design-spec) prompt to keep your API contract and its documentation in sync.`,
+  },
+  {
+    id: 'database-schema-design-guide',
+    title: "How to Design a Database Schema That Won't Betray You Later",
+    slug: 'database-schema-design-guide',
+    excerpt: 'Practical database schema design — normalization, relationships, constraints, indexing that earns its keep, and migrations that do not take production down.',
+    tags: ['database', 'schema-design', 'data-modeling', 'sql', 'backend'],
+    date: '2027-01-02',
+    author: 'AI Prompts Suite',
+    readingTime: '9 min',
+    content: `## Schemas Are Forever (Well, Almost)
+
+Application code changes weekly. A database schema, once it holds real data, is far harder to change. A bad column type, a missing constraint, or an over-eager denormalization can haunt a project for years. The good news: most schema disasters are preventable with a handful of durable habits decided *before* the first migration runs.
+
+This guide covers the decisions that matter most — and the ones that quietly betray you later.
+
+## Start With the Entities, Not the Tables
+
+Before writing any SQL, list the **things** your domain contains and how they relate. For a freelance marketplace, that might be Users, Projects, Proposals, Invoices, and Messages. For each relationship, ask the question that determines everything downstream:
+
+- Is it **one-to-many**? (A user has many projects.)
+- Is it **many-to-many**? (Users collaborate on many projects via a join table.)
+- Is it **one-to-one**? (A user has one profile.)
+
+Getting the relationships right early is cheap. Discovering after launch that "invoices" needed to belong to projects all along is not.
+
+## Normalize by Default, Denormalize Only With a Reason
+
+Normalization (organizing data to remove redundancy and dependency) is your default because it prevents **update, insert, and delete anomalies** — the bugs where changing data in one place leaves it inconsistent somewhere else.
+
+Aim for at least **third normal form (3NF)**: each piece of data lives in exactly one place. If you find yourself storing the same value in two tables "for speed," stop and ask why.
+
+**Denormalization is a measured decision, not a vibe.** If you do denormalize:
+
+- Name the specific query it speeds up and the cost it introduces.
+- Decide how the redundant data stays consistent — a trigger, a materialized view, or a single write path. Never "the app will update both," because the app will eventually forget.
+
+## Choose Types and Constraints Deliberately
+
+The database should enforce your integrity rules, not your application code alone. Applications have bugs; databases have constraints.
+
+Type choices that matter:
+
+- **Never store money as FLOAT.** Use DECIMAL/NUMERIC. Floating-point rounding errors on currency are a real, recurring bug.
+- **Use timezone-aware timestamps** (e.g., \`timestamptz\` in PostgreSQL) for anything user-facing or global.
+- **Prefer the right width and precision** — but do not micro-optimize; readability beats shaving bytes.
+
+Constraints that prevent entire classes of bugs:
+
+- \`NOT NULL\` on columns that must always have a value
+- \`UNIQUE\` on things that must be unique (emails, slugs, account numbers)
+- \`FOREIGN KEY\` relationships so orphaned rows cannot exist
+- \`CHECK\` constraints for domain rules (e.g., \`amount > 0\`)
+
+Every rule you push into the database is a rule that cannot be violated by a buggy deploy.
+
+## Index for Your Real Queries — Not Imaginary Ones
+
+Indexes are the most misunderstood part of schema design. The mental model: **an index is a trade — you pay on every write to buy speed on specific reads.**
+
+Index the columns your actual queries use:
+
+- Columns in \`WHERE\` clauses
+- Columns in \`JOIN\` conditions
+- Columns in \`ORDER BY\` and \`GROUP BY\`
+- The referencing side of foreign keys (note: **PostgreSQL does not auto-index foreign keys**, a common source of slow deletes and joins)
+
+For composite indexes, **order columns by how they are used**: equality columns first, then range or sort columns. An index on \`(user_id, created_at)\` serves "this user's recent items" well; the same columns reversed often do not.
+
+Two warnings:
+
+- **Do not create speculative indexes.** An index "just in case" taxes every insert and update for a read that may never come. Audit actual usage (e.g., \`pg_stat_user_indexes\` in PostgreSQL) and drop what is unused.
+- **Do not index everything.** A table with a dozen indexes is slower to write and harder to reason about than one with the three that matter.
+
+## Plan Migrations Before You Need Them
+
+Schemas evolve. The difference between a painless evolution and an outage is planning the change before the table is huge and live.
+
+Durable migration habits:
+
+- **Additive changes first.** Adding a nullable column or a new table is safe; renaming or dropping is not. Split risky changes into safe steps.
+- **Backfill separately.** Add the column, then populate it in batches, then enforce constraints — rather than doing all three in one locking statement.
+- **Use non-blocking operations on live tables.** In PostgreSQL, \`CREATE INDEX CONCURRENTLY\` builds an index without locking writes.
+- **Flag expensive-to-reverse decisions.** Multi-tenancy model, soft-delete vs hard-delete, and primary-key strategy are painful to change later — decide them consciously, early.
+
+## Questions to Answer Before the First Migration
+
+Some decisions are expensive to reverse, so settle them deliberately:
+
+- **Multi-tenancy model?** Shared schema with a \`tenant_id\`, schema-per-tenant, or database-per-tenant? Each has very different implications.
+- **Soft delete or hard delete?** If you soft-delete, every query must remember the filter — and unique constraints get subtle.
+- **Expected scale?** A schema for 1,000 rows and one for 100 million rows can look very different in indexing and partitioning.
+
+Writing these down forces clarity and gives future teammates the context behind the design.
+
+## How AI Helps
+
+Schema design is exactly the kind of structured, pattern-heavy task an AI assistant is good at: it can draft table definitions, propose indexes for your stated query patterns, and flag normalization issues you missed.
+
+The [Database Schema & Data Model Designer](/prompts/database-schema-designer) prompt does this well — describe your domain, entities, engine, and access patterns, and it returns an entity-relationship overview, table definitions with constraints, a normalization analysis, an indexing strategy tuned to your queries, integrity rules, and migration notes. Crucially, it also surfaces **open questions** (tenancy model, delete strategy, row counts) that a human must confirm.
+
+Treat its output as a strong first draft. The AI does not know your growth trajectory, your compliance requirements, or the query you have not written yet — you do.
+
+## Common Pitfalls
+
+- **Storing multiple values in one column** (comma-separated lists, JSON where a join table belongs). It breaks querying and integrity.
+- **Letting the app enforce everything.** If the database allows it, some code path will eventually do it.
+- **Ignoring the foreign-key indexing gap** in PostgreSQL, then wondering why deletes and joins crawl.
+- **Denormalizing "for performance"** without a measured query to justify it — you pay in consistency for a speedup you never verified.
+
+## Conclusion
+
+A good schema is boring in the best way: correct relationships, honest types, constraints that enforce the rules, indexes that match real queries, and a migration path that does not require holding your breath. Most of the cost of schema design is paid in the ten minutes you spend deciding relationships and tenancy *before* writing SQL — and most of the pain is paid later if you skip that step.
+
+Design the schema as if it will outlive the code that reads it, because it usually will. For pairing a schema with a clean service boundary, see the [RESTful API Design Specification](/prompts/restful-api-design-spec) prompt, and use the [Unit Test Suite Generator](/prompts/unit-test-suite-generator) to prove your data-access logic behaves at the edges.`,
+  },
 ];
 
