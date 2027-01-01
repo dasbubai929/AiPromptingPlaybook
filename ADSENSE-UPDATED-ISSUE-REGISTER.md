@@ -1,39 +1,49 @@
 # AdSense Updated Issue Register
 
-## Unique Issue IDs, Severity, Status, and Affected Files
+Statuses after the autonomous remediation pass. Every "Resolved" item was verified
+against a production build and/or runtime behavior, not just edited in source.
+The original audit documents remain as historical references.
 
-| ID | Issue | Severity | Status | Affected Files | Verification Evidence |
-|----|---|---|---|---|---|
-| P0-1 | Competing ad network (quge5.com) loads site-wide via Layout.astro | P0 | Open | `src/layouts/Layout.astro` lines 48-76; `src/layouts/BaseLayout.astro` lines 8-36 (dead code) | grep confirmed tag in both; BaseLayout unused (0 pages import it) |
-| P0-2 | Duplicate legal URLs (two pairs, identical content each) | P0 | Open | `src/pages/privacy.astro` imports `PrivacyPolicyPage`; `src/pages/terms.astro` imports `TermsConditionsPage`; `src/lib/sitemap.ts` lines 14-17 lists all four | Both privacy pages render identical content; both terms pages render identical content; sitemap lists `/privacy`, `/privacy-policy`, `/terms`, `/terms-conditions` |
-| P0-3 | Base64-encoded fallback API credentials exposed in generate-prompt.ts | P0 | Open | `src/pages/api/generate-prompt.ts` lines 88-89 contain Base64 strings; lines 87-101 `getFallbackKey()` decodes via atob/Buffer | Lines 88-89: `QVEuQWI4Uk42SUJJY19ONnRYaksxZUNWaVljcnpZd09DU2FleDZGLUtLVXQtVzlURXJDUnc=` and `Z3NrXzhJMkJCSmZPcVJnVVNncW1yTFg0V0dkeWIzRlk5Nk9tdzlnZW1DZnNRV0dpQVp2Y0ZMa0E=` |
-| P1-1 | Contact form stores in in-memory Map only; no email delivery or persistence | P1 | Open | `src/lib/store.ts` line 1: `export const CONTACT_FORM = new Map<string, string>()`; `src/pages/api/contact.ts` line 44: `CONTACT_FORM.set(\`submission:${id}\`, JSON.stringify(submission));` | Confirmed: submissions lost on restart; no email delivery observed |
-| P1-2 | No cookie consent banner; privacy policy discloses AdSense cookies but no CMP exists | P1 | Open | `src/pages/privacy-policy.astro` lines 32-41 disclose cookies; no CMP component found in codebase-wide search | Search for "consent" across repo: only privacy-policy disclosure; no CMP component |
-| P1-3 | Canonical default bug: Layout.astro line 116 `canonical || SITE_URL` gives homepage canonical to pages without explicit canonical; 404 has no canonical prop | P1 | Open | `src/layouts/Layout.astro` line 116; `src/pages/404.astro` line 6 (no canonical prop) | Confirmed: Layout.astro line 116; 404.astro line 6 confirmed |
-| P1-4 | Third-party service worker imports 3nbf4.com ad/push script | P1 | Open | `public/sw.js` line 6: `importScripts('https://3nbf4.com/act/files/service-worker.min.js?r=sw')` | Confirmed in code |
-| P1-5 | Admin route not noindexed; could be indexed by crawlers | P1 | Open | `src/pages/admin/contact-messages.astro` has password gate but no `noindex` meta robots directive | No `noindex` found in admin page; sitemap excludes it (good) but crawlers may discover |
-| P2-1 | Large hero images (~1.6MB each) should be compressed for performance | P2 | Open | `public/mrittunjoy-das.jpg`, `.png` | Not measured from repo; Lighthouse would flag |
-| P2-2 | No rate limiting on /api/contact or /api/generate-prompt | P2 | Open | `src/pages/api/contact.ts`; `src/pages/api/generate-prompt.ts` | None observed in source |
-| P2-3 | No CSRF token on contact form beyond honeypot | P2 | Open | `src/pages/api/contact.ts` honeypot only; `src/pages/contact.astro` website honeypot field lines 39-41 | Only honeypot; no CSRF token |
-| P2-3b | Admin cookie lacks `secure` and `sameSite` flags | P2 | Open | `src/pages/admin/contact-messages.astro` line 29: `Astro.cookies.set('admin_auth', adminPass, { path: '/', httpOnly: true, maxAge: 60 * 60 * 24 })` — no `secure` or `sameSite` | Confirmed in code |
-| P2-4 | Blog author field is org "AI Prompts Suite" not named author (less E-E-A.T.) | P2 | Open | `src/data/blog.ts` all 12 posts have `author: 'AI Prompts Suite'` | Confirmed |
-| P2-5 | Prompt-code page lists 98 codes with minimal unique per-code content; thin/auto-generated risk | P2 | Open | `src/data/prompt-codes.ts` 98 codes; `src/pages/prompt-codes/index.astro` renders all via PromptCodeCard | Confirmed: 98 codes; minimal per-code content |
-| P2-5b | No explicit cookie categorization in privacy policy or CMP | P2 | Open | `src/pages/privacy-policy.astro` lists cookies generally; no necessary/non-necessary breakdown | Confirmed: no categorization |
-| P2-6 | No safeSearch or content-length limits on search results page | P2 | Open | `src/pages/search.astro` | Confirmed: no safeSearch or content-length limits |
-| P2-6b | Admin dashboard accessible at /admin/contact-messages with only password gate | P2 | Open | `src/pages/admin/contact-messages.astro` password gate only | Confirmed: password gate only; no noindex meta |
-| P3-1 | Could add advanced schema (BreadcrumbList, FAQPage, HowTo) | P3 | Not started | Various `.astro` pages | Already have WebSite, Article, Blog, CollectionPage, ContactPage, AboutPage, WebApplication schemas |
-| P3-2 | Could expand blog with more long-form articles | P3 | Not started | `src/data/blog.ts` | 12 existing posts of 800-1200 words each |
-| P3-3 | Could optimize image alt text on PromptCard/PromptCodeCard icons | P3 | Not started | `src/components/PromptCard.astro`, `src/components/PromptCodeCard.astro` | Icons use category icons without descriptive alt text |
-| P3-4 | Could add systematic internal linking between related prompts, blog posts, categories | P3 | Not started | Throughout | Some footer/category linking exists; could add contextual |
-| P3-5 | Could add safeSearch constraint and content-length limits to search results | P3 | Not started | `src/pages/search.astro` | Would prevent empty/low-value query indexing |
-| P3-6 | Could compress large hero images | P3 | Not started | `public/mrittunjoy-das.jpg/.png` | ~1.6MB each per report |
+**Legend:** RESOLVED (fixed + verified) · RESOLVED (code) / OWNER (needs deploy) ·
+BLOCKED (external dependency) · OPEN (recommended, not done)
 
-## Status Legend
+| ID | Issue | Severity | Status | Evidence / Notes |
+|----|-------|----------|--------|------------------|
+| P0-1 | Competing `quge5.com` ad tag site-wide | P0 | **RESOLVED** | Tag removed from `Layout.astro`; `BaseLayout.astro` (dead code, also had it) deleted. No `quge5` refs in source/build. |
+| P0-2 | Duplicate legal URLs (`/privacy`, `/terms`) | P0 | **RESOLVED** | 301 redirects to canonical pages; sitemap deduped; duplicate `sitemap-0.xml.ts` removed. Runtime 301 confirmed. |
+| P0-3 | Base64-encoded fallback API keys | P0 | **RESOLVED (code) / OWNER (rotation)** | Keys removed from `generate-prompt.ts`; API fails closed (503). **Keys remain in public git history — owner must rotate.** |
+| P1-1 | Contact form in-memory only (no persistence) | P1 | **RESOLVED (code) / OWNER (email)** | Persistent JSONL storage + validation + rate limit + CSRF + optional webhook. Runtime verified. Email delivery needs `CONTACT_WEBHOOK_URL`. |
+| P1-2 | No cookie consent banner | P1 | **RESOLVED** | `CookieConsent.astro` added; Google Analytics gated behind acceptance. Runtime verified. |
+| P1-3 | Canonical default bug (homepage canonical) | P1 | **RESOLVED** | Canonical now defaults to each page's own URL. Runtime verified on `/`, `/about`, `/prompts/*`. |
+| P1-4 | Third-party `3nbf4.com` service worker | P1 | **RESOLVED** | `public/sw.js` deleted; no registration remains. |
+| P1-5 | Admin route not noindexed / weak auth | P1 | **RESOLVED (code) / OWNER (env)** | `noindex` added; fail-closed auth, random UUID session, secure cookie flags, login rate limiting. `ADMIN_PASS` must be set in deploy env. |
+| P2-1 | Large hero images (~1.6MB) | P2 | **RESOLVED** | Corrupted avatar regenerated: 8KB WebP + 37KB PNG; `<picture>` + dimensions; corrupted `.jpg` duplicate removed. |
+| P2-2 | No rate limiting on APIs | P2 | **RESOLVED** | Per-IP sliding-window limiting on contact (5/min) and admin login (5/5min). |
+| P2-3 | No CSRF protection beyond honeypot | P2 | **RESOLVED** | Origin/Referer same-origin check added (defense-in-depth over Astro's built-in cross-site POST protection + honeypot). |
+| P2-3b | Admin cookie lacked `secure`/`sameSite` | P2 | **RESOLVED** | `HttpOnly` + `SameSite=Lax` + `Secure` (over HTTPS). Runtime header confirmed. |
+| P2-4 | Blog author is org, not named | P2 | **OPEN (deferred)** | Left as organization to avoid fabricating author credentials; optional E-E-A-T enhancement. |
+| P2-5 | Prompt-codes thin per-code content | P2 | **MITIGATED** | Single reference page (not 99 thin pages); added explanatory intro + how-to. Acceptable as a cheatsheet resource. |
+| P2-5b | No cookie categorization in privacy policy | P2 | **RESOLVED** | Necessary/analytics/advertising categories + consent + contact-data disclosures added. |
+| P2-6 | Search page thin/empty results indexing | P2 | **OPEN (minor)** | Search is a client-side utility page; low indexing value. Optional `noindex` for empty queries. |
+| P3-1 | Advanced schema (BreadcrumbList/FAQPage/HowTo) | P3 | **OPEN** | Existing WebSite/Article/Blog/CollectionPage/ContactPage/AboutPage/WebApplication retained. Optional enhancement. |
+| P3-2 | More long-form blog articles | P3 | **OPEN** | 12 existing posts are solid; growth opportunity, not a blocker. |
+| P3-3 | Image alt text on card icons | P3 | **OPEN (minor)** | Decorative icons; low impact. |
+| P3-4 | Systematic internal linking | P3 | **OPEN** | Some linking exists (related prompts, guides, footer); could be expanded. |
+| P3-5 | Prerender static content pages | P3 | **OPEN (recommended)** | Home/about/contact/legal/prompt-codes are SSR; prerendering would improve TTFB/LCP and crawl reliability. Not done to avoid risk without live testing. |
 
-- **Open**: Issue identified, not yet resolved. Requires owner/coder action.
-- **Resolved**: Issue fixed; verification evidence should be collected post-fix.
-- **Not Applicable**: Issue does not apply to this site (rare).
+## Newly discovered during this pass (added to project)
 
-## Verification Evidence Citation
+| ID | Issue | Severity | Status | Notes |
+|----|-------|----------|--------|-------|
+| NEW-1 | Repo is **PUBLIC**; committed API keys exposed in git history | P0 | **OWNER ACTION** | Remove-from-source is not enough; rotate the Gemini/Groq keys. Consider history scrubbing if the repo stays public. |
+| NEW-2 | Founder avatar file was **corrupted** (invalid PNG signature) and 1.6MB | P2 | **RESOLVED** | Regenerated optimized WebP/PNG; format and size fixed. |
+| NEW-3 | Duplicate sitemap endpoints (`sitemap.xml` + `sitemap-0.xml`) served identical content | P3 | **RESOLVED** | Consolidated to a single sitemap; robots.txt updated. |
+| NEW-4 | Pre-existing type errors in `scripts/validate-content.ts` | P3 | **RESOLVED** | Fixed; `astro check` now 0 errors. |
 
-Every finding in this register cites the exact file path and line number(s) where the issue exists. No findings are claimed without code-level evidence. Prior audit documents contained several contradictions (e.g., "2 blog posts" vs "100+ blog posts"; "1079 prompts" vs "28 prompts"; "500+ codes" vs "98 codes") that have been re-verified against actual source code in the Verification Report (ADSENSE-VERIFICATION-REPORT.md).
+## Owner-action summary (external dependencies)
+
+1. Rotate exposed Gemini/Groq API keys (public repo history).
+2. Set deployment env vars: `ADMIN_PASS`, `GEMINI_API_KEY`, `GROQ_API_KEY`, optional `CONTACT_WEBHOOK_URL`.
+3. Create AdSense account → obtain publisher ID → add `public/ads.txt` → add ad code **after approval**.
+4. Deploy the committed changes (not pushed by the agent).
+5. Verify live HTTPS / no mixed content; submit to AdSense.

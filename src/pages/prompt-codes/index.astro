@@ -34,6 +34,30 @@ const schema = JSON.stringify({
     </div>
   </section>
 
+  <!-- What are prompt codes & how to use them -->
+  <section class="mx-auto max-w-3xl px-4 pb-4 sm:px-6 lg:px-8">
+    <div class="rounded-xl border border-white/5 bg-white/[0.02] p-6 sm:p-8">
+      <h2 class="text-lg font-semibold tracking-tight text-canvas">What are prompt codes?</h2>
+      <p class="mt-3 text-sm text-body leading-relaxed">
+        A prompt code is a short command you drop into your message to tell the AI exactly what
+        transformation you want — for example <code class="rounded bg-ink px-1.5 py-0.5 font-mono text-xs text-link">/rewrite</code>
+        to rephrase text, <code class="rounded bg-ink px-1.5 py-0.5 font-mono text-xs text-link">/simplify</code> to use plain
+        language, or <code class="rounded bg-ink px-1.5 py-0.5 font-mono text-xs text-link">/expand</code> to add depth. Instead of
+        typing a long instruction every time, a single code does the work.
+      </p>
+      <h3 class="mt-6 text-sm font-semibold text-canvas">How to use them</h3>
+      <ol class="mt-3 space-y-2 text-sm text-body leading-relaxed list-decimal pl-5">
+        <li>Pick a code from the categories below that matches your goal.</li>
+        <li>Paste the code directly in front of the text or question you want transformed.</li>
+        <li>Add any specifics (tone, length, audience) after the code for a sharper result.</li>
+      </ol>
+      <p class="mt-4 text-xs text-mute leading-relaxed">
+        Codes work in most major AI assistants and chat models. Treat them as starting points — review
+        and edit outputs before using them anywhere important.
+      </p>
+    </div>
+  </section>
+
   <CategoryTabs activeCategory="prompt-codes" />
 
   <!-- Section Jump Navigation -->
