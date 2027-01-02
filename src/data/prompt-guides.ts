@@ -765,8 +765,11 @@ export const promptGuides: Record<string, PromptGuide> = {
   'competitor-ad-intelligence-research': {
     whenToUse:
       'Use this when you need to systematically analyze competitor advertising strategies to uncover winning hooks, targeting patterns, and strategic opportunities. Ideal for marketing strategy planning, competitive positioning, and identifying market gaps before launching campaigns.',
-    howToUse:
-      'First, identify 3-5 direct competitors in your space. Gather public ad data from Meta Ad Library, Google Ads Transparency Center, TikTok Creative Center, and LinkedIn Ad Library. Paste competitor ad copies, headlines, and CTAs into the prompt variables. Configure the timeframe (90 days typically works well) and platforms relevant to your audience. The AI will analyze patterns, detect targeting strategies, and surface actionable insights.',
+    howToUse: [
+      'Identify 3-5 direct competitors and gather their public ad data from Meta Ad Library, Google Ads Transparency Center, TikTok Creative Center, and LinkedIn Ad Library.',
+      'Paste competitor ad copies, headlines, and CTAs into the prompt variables, then configure the timeframe (90 days typically works well) and the platforms relevant to your audience.',
+      'Run the prompt to get pattern analysis, detected targeting strategies, and a prioritized list of actionable strategic opportunities.',
+    ],
     proTips: [
       'Focus on ads that have run for extended periods — longevity often indicates profitability.',
       'Look for patterns across multiple competitors, not just one-off successful ads.',
@@ -788,8 +791,11 @@ export const promptGuides: Record<string, PromptGuide> = {
   'brand-voice-tone-guide-generator': {
     whenToUse:
       'Use this when you need to create comprehensive brand voice documentation that ensures consistent communication across all marketing channels. Perfect for teams with multiple content creators, freelancers, or when onboarding new team members who need to understand your brand\'s communication style.',
-    howToUse:
-      'Gather your brand inputs: company name, industry, target audience, known personality traits, and 2-3 existing copy samples (website, social posts, emails). Paste these into the prompt variables. The AI generates a complete voice guide including voice foundation, tone matrix by context, language guidelines, before/after examples, and implementation toolkit. Review and refine the output to ensure it authentically represents your brand.',
+    howToUse: [
+      'Gather your brand inputs: company name, industry, target audience, known personality traits, and 2-3 existing copy samples (website, social posts, emails).',
+      'Paste these into the prompt variables so the AI generates a complete voice guide — voice foundation, tone matrix by context, language guidelines, before/after examples, and an implementation toolkit.',
+      'Review and refine the output to ensure it authentically represents your brand before distributing it to your team.',
+    ],
     proTips: [
       'Create a 1-page quick reference card from the full guide for daily use.',
       'Build voice validation into content workflows with checklist questions.',
@@ -811,8 +817,11 @@ export const promptGuides: Record<string, PromptGuide> = {
   'content-refresh-decay-detector': {
     whenToUse:
       'Use this when your existing content is losing rankings and traffic over time, or when you suspect articles are becoming outdated. Perfect for content audits, recovery campaigns, and establishing systematic content maintenance processes.',
-    howToUse:
-      'First, identify your content inventory and gather performance data from Google Analytics and Search Console. Focus on articles published more than 6 months ago. Input your website details, niche, and traffic goals. The AI will analyze decay signals, prioritize refresh candidates, and create a systematic update roadmap with specific actions for each article.',
+    howToUse: [
+      'Identify your content inventory and gather performance data from Google Analytics and Search Console, focusing on articles published more than 6 months ago.',
+      'Input your website details, niche, and traffic goals into the prompt variables.',
+      'Run the prompt to get decay signal analysis, prioritized refresh candidates, and a systematic update roadmap with specific actions for each article.',
+    ],
     proTips: [
       'Start with critical decay articles (traffic down >40%) for fastest ROI.',
       'Document what changes you make so you can measure what worked.',
@@ -834,8 +843,11 @@ export const promptGuides: Record<string, PromptGuide> = {
   'local-seo-google-business-optimizer': {
     whenToUse:
       'Use this when you have a local business that needs to dominate local search results and Google Maps. Ideal for businesses with physical locations, service-area businesses, or anyone targeting local customers in specific geographic areas.',
-    howToUse:
-      'Gather your business information: name, type, primary location, service area, website, and current Google Business Profile status. Input these into the prompt. The AI will create a comprehensive optimization plan including GBP optimization, citation building strategy, local landing page templates, keyword research, and a 90-day action plan.',
+    howToUse: [
+      'Gather your business information: name, type, primary location, service area, website, and current Google Business Profile status.',
+      'Input these into the prompt variables.',
+      'Run the prompt to get a comprehensive optimization plan including GBP optimization, a citation building strategy, local landing page templates, keyword research, and a 90-day action plan.',
+    ],
     proTips: [
       'NAP consistency is critical — even small inconsistencies hurt rankings. Verify everywhere.',
       'Reviews are your most powerful local ranking factor — aim for 5-10 new reviews monthly.',
@@ -857,8 +869,11 @@ export const promptGuides: Record<string, PromptGuide> = {
   'student-persona-learning-journey': {
     whenToUse:
       'Use this when designing a new course or improving an existing one to better understand and serve your students. Perfect for course creators who want to reduce drop-off rates, increase engagement, and create more student-centered learning experiences.',
-    howToUse:
-      'Define your course topic, level, length, price point, and primary goal. Input these into the prompt. The AI will create 3-4 detailed student personas with demographics, goals, pain points, and learning preferences. It will then map the complete learning journey for each persona across 6 stages (awareness, consideration, enrollment, learning, completion, advocacy) with specific touchpoints and metrics.',
+    howToUse: [
+      'Define your course topic, level, length, price point, and primary goal, then input these into the prompt variables.',
+      'Run the prompt to get 3-4 detailed student personas with demographics, goals, pain points, and learning preferences.',
+      'Use the output to map each persona\'s complete learning journey across 6 stages (awareness, consideration, enrollment, learning, completion, advocacy) with specific touchpoints and metrics.',
+    ],
     proTips: [
       'Base personas on real student research — surveys, interviews, and analytics beat assumptions.',
       'Learning journeys are not linear — students move back and forth between stages.',
@@ -880,8 +895,11 @@ export const promptGuides: Record<string, PromptGuide> = {
   'course-sales-page-launch-strategy': {
     whenToUse:
       'Use this when you need to create a complete course sales page and launch strategy from scratch, or when revamping an existing course launch. Perfect for course creators who want to maximize conversions and revenue from their launches.',
-    howToUse:
-      'Gather your course details: name, topic, description, target audience, price, length, and launch type. Input your existing email list size and audience relationship (cold, warm, hot). The AI will create complete sales page copy with all sections, a 12-email launch sequence, detailed timeline and checklist, scarcity strategy, and metrics framework.',
+    howToUse: [
+      'Gather your course details: name, topic, description, target audience, price, length, and launch type.',
+      'Input your existing email list size and audience relationship (cold, warm, hot) into the prompt variables.',
+      'Run the prompt to get complete sales page copy with all sections, a 12-email launch sequence, a detailed timeline and checklist, a scarcity strategy, and a metrics framework.',
+    ],
     proTips: [
       'Focus on transformation and outcomes, not just course features and content.',
       'Social proof is critical — collect testimonials before launch if possible.',
