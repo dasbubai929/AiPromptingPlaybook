@@ -762,4 +762,142 @@ export const promptGuides: Record<string, PromptGuide> = {
     pitfalls:
       'Beware objectives that use unobservable verbs like "understand" — the prompt deliberately forbids them, so keep them that way. A plan is a scaffold: adjust timing and materials to your real class rather than following it rigidly.',
   },
+  'competitor-ad-intelligence-research': {
+    whenToUse:
+      'Use this when you need to systematically analyze competitor advertising strategies to uncover winning hooks, targeting patterns, and strategic opportunities. Ideal for marketing strategy planning, competitive positioning, and identifying market gaps before launching campaigns.',
+    howToUse:
+      'First, identify 3-5 direct competitors in your space. Gather public ad data from Meta Ad Library, Google Ads Transparency Center, TikTok Creative Center, and LinkedIn Ad Library. Paste competitor ad copies, headlines, and CTAs into the prompt variables. Configure the timeframe (90 days typically works well) and platforms relevant to your audience. The AI will analyze patterns, detect targeting strategies, and surface actionable insights.',
+    proTips: [
+      'Focus on ads that have run for extended periods — longevity often indicates profitability.',
+      'Look for patterns across multiple competitors, not just one-off successful ads.',
+      'Document findings in a competitive intelligence repository for quarterly reviews.',
+      'Balance competitive analysis with your own first-party performance data.',
+      'Set time limits for research to avoid analysis paralysis — 80% confidence is enough to start testing.',
+    ],
+    exampleUsage:
+      'B2B SaaS company analyzing 3 project management competitors. Variables: YOUR_BUSINESS="project management software for remote teams", COMPETITOR_NAMES="Competitor A, B, C", TIMEFRAME="last 90 days", PLATFORMS="Meta, Google Ads, LinkedIn". Output reveals competitor A dominates Meta with "async collaboration" angle, competitor B uses productivity stats on LinkedIn, competitor C has minimal paid presence. Strategic opportunities: own "hybrid team" angle, increase LinkedIn spend (underutilized by competitors), test stat-driven headlines.',
+    variations: [
+      'Add "Focus specifically on seasonal campaign timing and promotional calendars."',
+      'Append "Generate counter-positioning ad copy based on identified competitor weaknesses."',
+      'Modify to analyze only organic social content instead of paid ads.',
+      'Add "Include budget allocation hypothesis with estimated spend ranges."',
+    ],
+    pitfalls:
+      'Never attempt to access private competitor data or engage in industrial espionage. High ad volume doesn\'t guarantee success — competitors might be burning money. Don\'t copy competitor ads directly; use their successful angles as inspiration for unique execution. Always validate insights with your own market testing rather than assuming competitor patterns will work identically for your brand.',
+  },
+  'brand-voice-tone-guide-generator': {
+    whenToUse:
+      'Use this when you need to create comprehensive brand voice documentation that ensures consistent communication across all marketing channels. Perfect for teams with multiple content creators, freelancers, or when onboarding new team members who need to understand your brand\'s communication style.',
+    howToUse:
+      'Gather your brand inputs: company name, industry, target audience, known personality traits, and 2-3 existing copy samples (website, social posts, emails). Paste these into the prompt variables. The AI generates a complete voice guide including voice foundation, tone matrix by context, language guidelines, before/after examples, and implementation toolkit. Review and refine the output to ensure it authentically represents your brand.',
+    proTips: [
+      'Create a 1-page quick reference card from the full guide for daily use.',
+      'Build voice validation into content workflows with checklist questions.',
+      'Include the voice guide in AI content generation system prompts for consistency.',
+      'Schedule quarterly voice audits to ensure continued alignment.',
+      'Train new team members with the guide on day 1, review examples in week 1.',
+    ],
+    exampleUsage:
+      'Sustainable skincare brand "PureLeaf Botanicals" targeting environmentally-conscious women 25-45. Variables: BRAND_NAME="PureLeaf Botanicals", INDUSTRY="organic skincare", AUDIENCE="eco-conscious women", PERSONALITY_TRAITS="natural, knowledgeable, warm, trustworthy". Output creates voice foundation (Grounded, Educational, Warm, Transparent), tone matrix for Instagram/LinkedIn/email, language guidelines (USE: "nourish", "balance"; AVOID: "miracle", "anti-aging"), and before/after transformation examples showing generic copy becoming on-brand.',
+    variations: [
+      'Add "Generate platform-specific voice calibration guides for TikTok and YouTube."',
+      'Append "Create a voice consistency scoring rubric for content reviews."',
+      'Modify to focus only on email marketing voice guidelines.',
+      'Add "Include voice evolution guidelines for brand repositioning scenarios."',
+    ],
+    pitfalls:
+      'Avoid creating guides that are too abstract ("innovative and customer-centric" gives no actionable guidance) or too rigid (micromanaging every word choice kills authenticity). Don\'t ignore platform differences — Instagram tone shouldn\'t be forced into LinkedIn posts. Ensure the guide actually gets used by creating quick reference cards and building validation into workflows. Schedule regular audits because brands and audiences evolve.',
+  },
+  'content-refresh-decay-detector': {
+    whenToUse:
+      'Use this when your existing content is losing rankings and traffic over time, or when you suspect articles are becoming outdated. Perfect for content audits, recovery campaigns, and establishing systematic content maintenance processes.',
+    howToUse:
+      'First, identify your content inventory and gather performance data from Google Analytics and Search Console. Focus on articles published more than 6 months ago. Input your website details, niche, and traffic goals. The AI will analyze decay signals, prioritize refresh candidates, and create a systematic update roadmap with specific actions for each article.',
+    proTips: [
+      'Start with critical decay articles (traffic down >40%) for fastest ROI.',
+      'Document what changes you make so you can measure what worked.',
+      'Not all decay requires a full rewrite — sometimes updating stats and examples recovers rankings.',
+      'Set up monthly monitoring to catch decay early before it becomes critical.',
+      'Focus refresh efforts on high-revenue articles first, not just high-traffic ones.',
+    ],
+    exampleUsage:
+      'A tech blog with 50+ articles notices 15 articles losing 20-40% traffic over 6 months. Using the prompt with WEBSITE="techblog.com", NICHE="software development", AGE_RANGE="6 months", CURRENT_TRAFFIC="50k monthly", TRAFFFIC_GOAL="recover 25% lost traffic". Output identifies 5 critical decay articles, prioritizes them by revenue impact, provides specific update actions (update stats, add new sections, improve metadata), and creates a 90-day execution plan.',
+    variations: [
+      'Add "Focus specifically on seasonal content and holiday-related articles."',
+      'Append "Generate before/after content comparisons for portfolio building."',
+      'Modify to analyze only competitor content gaps instead of your own decay.',
+      'Add "Include content consolidation recommendations for overlapping articles."',
+    ],
+    pitfalls:
+      'Don\'t refresh every article equally — prioritize by business impact, not just traffic loss. Avoid major rewrites without first testing small updates (stats, examples, metadata). Don\'t ignore the prevention strategy — ongoing monitoring prevents future decay. Be careful not to keyword-stuff during updates; maintain natural readability.',
+  },
+  'local-seo-google-business-optimizer': {
+    whenToUse:
+      'Use this when you have a local business that needs to dominate local search results and Google Maps. Ideal for businesses with physical locations, service-area businesses, or anyone targeting local customers in specific geographic areas.',
+    howToUse:
+      'Gather your business information: name, type, primary location, service area, website, and current Google Business Profile status. Input these into the prompt. The AI will create a comprehensive optimization plan including GBP optimization, citation building strategy, local landing page templates, keyword research, and a 90-day action plan.',
+    proTips: [
+      'NAP consistency is critical — even small inconsistencies hurt rankings. Verify everywhere.',
+      'Reviews are your most powerful local ranking factor — aim for 5-10 new reviews monthly.',
+      'Add photos weekly to your Google Business Profile — fresh content signals activity.',
+      'Focus on your primary service area first, then expand to secondary areas.',
+      'Local SEO takes 60-90 days for significant results — be patient and consistent.',
+    ],
+    exampleUsage:
+      'A dental clinic in Austin, TX wants to rank for "dental implants Austin". Using the prompt with BUSINESS_NAME="Austin Dental Center", BUSINESS_TYPE="dental clinic", PRIMARY_LOCATION="Austin, TX", SERVICE_AREA="Austin, Round Rock, Cedar Park". Output creates GBP optimization checklist, builds Tier 1-3 citation strategy, provides local landing page template for "dental-implants-austin", identifies 15 local keywords, and creates 90-day action plan with weekly tasks.',
+    variations: [
+      'Add "Focus specifically on multi-location businesses with different service areas."',
+      'Append "Generate local link building outreach email templates."',
+      'Modify to prioritize review management and response strategies.',
+      'Add "Include local social media integration strategy."',
+    ],
+    pitfalls:
+      'Never use fake addresses or virtual offices — Google will suspend your profile. Don\'t incentivize reviews with discounts or rewards (violates Google guidelines). Avoid keyword stuffing in your business description. Don\'t ignore negative reviews — respond professionally and take conversations offline. Be consistent with NAP across all platforms.',
+  },
+  'student-persona-learning-journey': {
+    whenToUse:
+      'Use this when designing a new course or improving an existing one to better understand and serve your students. Perfect for course creators who want to reduce drop-off rates, increase engagement, and create more student-centered learning experiences.',
+    howToUse:
+      'Define your course topic, level, length, price point, and primary goal. Input these into the prompt. The AI will create 3-4 detailed student personas with demographics, goals, pain points, and learning preferences. It will then map the complete learning journey for each persona across 6 stages (awareness, consideration, enrollment, learning, completion, advocacy) with specific touchpoints and metrics.',
+    proTips: [
+      'Base personas on real student research — surveys, interviews, and analytics beat assumptions.',
+      'Learning journeys are not linear — students move back and forth between stages.',
+      'Drop-off is normal — focus on reducing it, not eliminating it completely.',
+      'Different personas need different journeys — don\'t force one-size-fits-all.',
+      'Track metrics at each journey stage to identify where students struggle most.',
+    ],
+    exampleUsage:
+      'A business course creator targeting busy professionals wants to improve completion rates. Using the prompt with TOPIC="digital marketing for small business", LEVEL="beginner", LENGTH="6 weeks", PRICE="$199", PRIMARY_GOAL="launch profitable marketing campaign". Output creates 3 personas (Time-Crunched Professional, Career Switcher, Side Hustler), maps their 6-stage journeys with specific touchpoints, identifies 3 critical drop-off points with prevention strategies, and provides persona-specific customization recommendations.',
+    variations: [
+      'Add "Focus specifically on cohort-based courses with scheduled live sessions."',
+      'Append "Generate email sequence templates for each journey stage."',
+      'Modify to prioritize mobile-first learning experiences.',
+      'Add "Include accessibility considerations for diverse learning needs."',
+    ],
+    pitfalls:
+      'Don\'t create personas based on assumptions — validate with real student feedback. Avoid mapping idealized journeys that don\'t match real behavior. Don\'t ignore the drop-off analysis — this is where most students leave. Be careful not to over-customize to the point of creating multiple course versions. Remember that personas evolve as your course and audience mature.',
+  },
+  'course-sales-page-launch-strategy': {
+    whenToUse:
+      'Use this when you need to create a complete course sales page and launch strategy from scratch, or when revamping an existing course launch. Perfect for course creators who want to maximize conversions and revenue from their launches.',
+    howToUse:
+      'Gather your course details: name, topic, description, target audience, price, length, and launch type. Input your existing email list size and audience relationship (cold, warm, hot). The AI will create complete sales page copy with all sections, a 12-email launch sequence, detailed timeline and checklist, scarcity strategy, and metrics framework.',
+    proTips: [
+      'Focus on transformation and outcomes, not just course features and content.',
+      'Social proof is critical — collect testimonials before launch if possible.',
+      'Test your sales page and checkout flow before launch day — broken links kill conversions.',
+      'Launch is a process, not a single day — build anticipation over 2-4 weeks.',
+      'Always over-deliver to students — refunds and bad reviews cost more than they\'re worth.',
+    ],
+    exampleUsage:
+      'A fitness coach launching a 12-week home workout program. Using the prompt with COURSE_NAME="Home Fitness Revolution", TOPIC="bodyweight training", AUDIENCE="busy parents", PRICE="$297", LENGTH="12 weeks", LAUNCH_TYPE="open/close cart", LIST_SIZE="5,000", RELATIONSHIP="warm". Output creates complete sales page with problem-agitation-solution structure, 12-email launch sequence (5 pre-launch, 5 launch, 2 post-launch), 4-week timeline with daily tasks, ethical scarcity strategy (cart closes in 7 days), and metrics framework targeting 3% conversion rate.',
+    variations: [
+      'Add "Focus specifically on webinar launch strategy with live presentation."',
+      'Append "Generate social media content calendar for launch promotion."',
+      'Modify to prioritize evergreen launch with automated evergreen sequences.',
+      'Add "Include upsell and downsell strategy for cart abandonment recovery."',
+    ],
+    pitfalls:
+      'Never use fake scarcity (countdown timers that reset, false "only 3 spots left") — it destroys trust. Don\'t focus only on features; always connect to transformations and outcomes. Avoid launching without testing your checkout flow. Don\'t ignore post-launch — onboarding and follow-up sequences determine refunds and reviews. Be honest about deadlines and honor them.',
+  },
 };

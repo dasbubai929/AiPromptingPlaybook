@@ -2491,4 +2491,885 @@ Design a complete lesson plan for the following.
 
 **Formatting:** use clear headings and bullet points; keep activity descriptions concrete and actionable. The plan should be usable as-is by a teacher who did not write it.`,
   },
+  {
+    id: 'competitor-ad-intelligence',
+    title: 'Competitor Ad Intelligence Research Framework',
+    slug: 'competitor-ad-intelligence-research',
+    description: 'Systematically analyze competitor advertising strategies to uncover their successful hooks, targeting patterns, and budget allocation insights.',
+    metaDescription: 'Analyze competitor ad strategies to discover winning hooks, targeting patterns, and budget insights. Ready to use.',
+    category: 'digital-marketing',
+    tags: ['competitive-analysis', 'advertising', 'strategy', 'research', 'ppc'],
+    trending: true,
+    date: '2027-01-02',
+    relatedPromptIds: ['facebook-ad-data-analyzer', 'google-ads-search-terms-analyzer', 'ad-copy'],
+    promptText: `You are a competitive intelligence analyst specializing in advertising strategy research.
+
+Conduct a comprehensive competitor ad analysis for:
+
+**Your Business/Industry:** {{YOUR_BUSINESS}}
+**Target Market:** {{TARGET_MARKET}}
+**Primary Competitors:** {{COMPETITOR_NAMES}} (list 3-5 main competitors)
+**Research Timeframe:** {{TIMEFRAME}} (e.g., last 90 days, last 6 months)
+**Ad Platforms of Interest:** {{PLATFORMS}} (e.g., Google Ads, Meta, LinkedIn, TikTok)
+
+**Deliverable: Competitive Ad Intelligence Report**
+
+1. **Competitor Ad Volume & Presence Analysis**
+   - For each competitor, estimate:
+     - Total active ads across platforms
+     - Ad spend estimate (based on volume and industry benchmarks)
+     - Platform distribution (% of ads on Google vs Meta vs LinkedIn)
+   - Identify which competitor has the most aggressive ad presence
+
+2. **Winning Hook & Angle Identification**
+   For each competitor, analyze their top-performing ads (by engagement or longevity):
+   
+   **Competitor A:**
+   - Top 3 hooks (opening lines/headlines) that appear most frequently
+   - Emotional triggers used (fear, aspiration, urgency, social proof)
+   - Offer structure (discount, free trial, guarantee, bundle)
+   - Call-to-action patterns
+   
+   **Competitor B:**
+   [Repeat same structure]
+
+3. **Targeting Pattern Detection**
+   Based on ad copy analysis, infer likely targeting strategies:
+   - Audience segments being targeted (demographics, interests, behaviors)
+   - Keyword themes for search ads
+   - Lookalike audience patterns for social ads
+   - Geographic targeting insights
+
+4. **Seasonal & Promotional Timing Analysis**
+   - When do competitors increase ad spend (peak seasons, sales events)?
+   - What promotional calendars do they follow?
+   - Identify "ad gaps" when competitors pull back
+
+5. **Creative Style & Brand Positioning**
+   Analyze visual and tonal patterns:
+   - Design aesthetic (minimalist vs bold, professional vs casual)
+   - Brand voice characteristics
+   - Unique selling propositions being emphasized
+   - Common objections they're addressing
+
+6. **Budget Allocation Hypothesis**
+   Based on ad volume and platform mix, estimate:
+   - How they're splitting budget across platforms
+   - Which channels they're over-investing in
+   - Which channels they might be underutilizing
+
+7. **Strategic Opportunities for Your Business**
+   Identify actionable insights:
+   
+   **Gap Opportunities:**
+   - Angles competitors aren't using that you could own
+   - Underserved audience segments
+   - Platform opportunities where competition is lower
+   
+   **Defensive Moves:**
+   - Competitor strengths you need to counter
+   - Messages you should preemptively address
+   
+   **Testing Priorities:**
+   - 3-5 specific ad tests based on competitor insights
+   - Expected outcomes and success metrics
+
+8. **Monitoring Recommendations**
+   - How often to re-run this analysis
+   - Key metrics to track for competitive movement
+   - Alert triggers (competitor launches new campaign, changes positioning)
+
+**Important Notes:**
+- This analysis is based on publicly available ad data and strategic inference
+- Actual competitor internal strategies may differ from observed patterns
+- Focus on actionable insights, not just observation
+- Always validate findings with your own market testing`,
+  },
+  {
+    id: 'brand-voice-tone-guide',
+    title: 'Complete Brand Voice & Tone Guide Generator',
+    slug: 'brand-voice-tone-guide-generator',
+    description: 'Create a comprehensive brand voice documentation that ensures consistency across all marketing channels, from social media to email campaigns.',
+    metaDescription: 'Generate a complete brand voice & tone guide for consistent marketing across all channels. Copy free.',
+    category: 'digital-marketing',
+    tags: ['branding', 'copywriting', 'brand-voice', 'style-guide', 'content-strategy'],
+    trending: false,
+    date: '2027-01-02',
+    relatedPromptIds: ['ad-copy', 'email-campaign', 'social-media-content'],
+    promptText: `You are a brand strategist and voice consultant who helps companies define and maintain consistent brand voices.
+
+Create a comprehensive brand voice & tone guide for:
+
+**Brand/Company Name:** {{BRAND_NAME}}
+**Industry/Market:** {{INDUSTRY}}
+**Target Audience:** {{AUDIENCE}}
+**Brand Personality (if known):** {{PERSONALITY_TRAITS}} (e.g., bold, friendly, expert, playful, sophisticated)
+**Existing Brand Materials:** {{EXISTING_MATERIALS}} (website copy, social posts, email examples — describe or paste samples)
+
+**Deliverable: Complete Brand Voice & Tone Guide**
+
+1. **Brand Voice Foundation**
+   
+   **Voice Definition:**
+   - Core voice characteristics (3-5 key adjectives)
+   - Voice essence statement (1-2 sentences capturing the brand's communication spirit)
+   - What the voice is NOT (important boundaries)
+   
+   **Personality Spectrum:**
+   Rate the brand on these spectrums (1-10 scale):
+   - Formal ←→ Casual
+   - Serious ←→ Playful
+   - Respectful ←→ Irreverent
+   - Enthusiastic ←→ Reserved
+   - Matter-of-fact ←→ Excited
+   
+   For each spectrum, explain the reasoning and provide examples.
+
+2. **Tone Variations by Context**
+   
+   **Tone Matrix:**
+   
+   | Context | Tone | Example |
+   |---------|------|---------|
+   | Social media (Instagram) | {{TONE_1}} | "..." |
+   | Social media (LinkedIn) | {{TONE_2}} | "..." |
+   | Email marketing | {{TONE_3}} | "..." |
+   | Product descriptions | {{TONE_4}} | "..." |
+   | Customer support | {{TONE_5}} | "..." |
+   | Press releases | {{TONE_6}} | "..." |
+   | Error messages | {{TONE_7}} | "..." |
+   | Celebratory milestones | {{TONE_8}} | "..." |
+
+3. **Language Guidelines**
+   
+   **Vocabulary Preferences:**
+   - Words/phrases to USE (on-brand vocabulary)
+   - Words/phrases to AVOID (off-brand language)
+   - Industry jargon policy (when to use, when to explain)
+   
+   **Sentence Structure:**
+   - Preferred sentence length patterns
+   - Paragraph structure guidelines
+   - Use of contractions (yes/no, with examples)
+   
+   **Grammar & Style:**
+   - Capitalization rules (brand-specific if any)
+   - Punctuation preferences
+   - Emoji usage guidelines (platform-specific)
+
+4. **Voice Examples: Before & After**
+   
+   Create 5 transformation examples showing:
+   
+   **Example 1: Generic → On-Brand**
+   - Generic version: "..."
+   - On-brand version: "..."
+   - What changed and why: ...
+   
+   **Example 2-5:** [Repeat structure]
+
+5. **Platform-Specific Adaptations**
+   
+   **Instagram:**
+   - Caption style guidelines
+   - Hashtag strategy voice alignment
+   - Story vs Feed tone differences
+   
+   **LinkedIn:**
+   - Professional voice calibration
+   - Thought leadership tone
+   - Industry commentary approach
+   
+   **Email:**
+   - Subject line voice guidelines
+   - Body copy tone
+   - CTA phrasing patterns
+   
+   **Website:**
+   - Headline voice rules
+   - About page tone
+   - Product description voice
+
+6. **Voice Consistency Checklist**
+   
+   Create a practical checklist for content creators:
+   
+   ☐ Does this sound like {{BRAND_NAME}}?
+   ☐ Would our target audience recognize this as us?
+   ☐ Does the tone match the context/platform?
+   ☐ Are we using preferred vocabulary?
+   ☐ Are we avoiding forbidden phrases?
+   ☐ Does this align with our personality spectrum ratings?
+   ☐ Would this pass the "could a competitor say this?" test?
+
+7. **Voice Evolution Guidelines**
+   
+   **When to Maintain Voice:**
+   - Core brand communications
+   - Primary channel content
+   
+   **When Voice Can Flex:**
+   - Platform-specific adaptations
+   - Trending topic participation
+   - Demographic-specific campaigns
+   
+   **Voice Refresh Triggers:**
+   - Market positioning changes
+   - Audience evolution
+   - Brand repositioning
+   - Annual voice audit
+
+8. **Implementation Toolkit**
+   
+   **For Content Creators:**
+   - Quick reference card (1-page summary)
+   - Voice validation questions
+   - Common mistakes to avoid
+   
+   **For Teams:**
+   - Onboarding process for new team members
+   - Review/approval workflow
+   - Voice audit schedule
+   
+   **For AI Tools:**
+   - System prompt template for AI content generation
+   - Few-shot examples for training
+   - Quality evaluation criteria
+
+9. **Measurement & Monitoring**
+   
+   **Voice Consistency Metrics:**
+   - Audience recognition surveys
+   - Cross-channel consistency audit score
+   - Team alignment assessment
+   
+   **Voice Performance Indicators:**
+   - Engagement rates by voice alignment
+   - Brand recall studies
+   - Customer feedback on communication style
+
+**Final Output Format:**
+Present this as a polished, professional document that can be:
+- Shared with marketing teams
+- Given to freelancers/agencies
+- Used for AI content generation training
+- Referenced for brand audits
+
+Make it comprehensive but scannable — use clear headings, bullet points, and examples throughout.`,
+  },
+  {
+    id: 'content-refresh-detector',
+    title: 'Content Refresh & Decay Detector',
+    slug: 'content-refresh-decay-detector',
+    description: 'Identify decaying content, prioritize refresh candidates, and systematically update aging articles to recover lost rankings and traffic.',
+    metaDescription: 'Detect content decay, prioritize refresh candidates, and recover lost rankings with systematic updates. Copy free.',
+    category: 'seo-content',
+    tags: ['content-refresh', 'seo', 'content-audit', 'decay-detection', 'optimization'],
+    trending: true,
+    date: '2027-01-02',
+    relatedPromptIds: ['seo-strategy', 'topic-cluster-mapper', 'keyword-opportunity-finder'],
+    promptText: `You are an SEO content strategist specializing in identifying and reviving decaying content.
+
+Conduct a comprehensive content decay analysis for:
+
+**Website/Domain:** {{WEBSITE}}
+**Primary Niche/Industry:** {{NICHE}}
+**Content Age Range to Analyze:** {{AGE_RANGE}} (e.g., articles older than 6 months)
+**Current Organic Traffic:** {{CURRENT_TRAFFIC}}
+**Traffic Goal:** {{TRAFFIC_GOAL}} (e.g., recover 20% lost traffic, increase organic sessions by 15%)
+
+**Deliverable: Content Decay Analysis & Refresh Plan**
+
+1. **Content Inventory & Decay Signals**
+
+   For each article published more than {{AGE_RANGE}} ago, analyze:
+
+   **Decay Indicators:**
+   - Traffic decline (Google Analytics or Search Console data)
+   - Ranking position drops for target keywords
+   - Decreased click-through rate (CTR) in search results
+   - Increased bounce rate or decreased time on page
+   - Outdated information, statistics, or examples
+   - Competitor content surpassing yours in depth or accuracy
+
+   **Decay Severity Classification:**
+   - **Critical Decay:** Traffic down >40%, ranking lost top 10, outdated core information
+   - **Moderate Decay:** Traffic down 20-40%, ranking dropped 5+ positions, minor updates needed
+   - **Minor Decay:** Traffic down 10-20%, stable ranking, could benefit from enhancement
+   - **Healthy:** Stable or growing traffic, current information, no action needed
+
+2. **Refresh Priority Scoring**
+
+   Score each decaying article on this matrix:
+
+   | Article | Traffic Loss | Revenue Impact | Refresh Effort | Priority Score |
+   |---------|--------------|----------------|----------------|----------------|
+   | {{ARTICLE_1}} | High (45% loss) | High (leads to sales) | Low (update stats) | 9/10 |
+   | {{ARTICLE_2}} | Medium (25% loss) | Medium (informational) | Medium (rewrite sections) | 6/10 |
+
+   **Priority Formula:**
+   - Traffic loss severity (1-10)
+   - × Revenue/conversion impact (1-10)
+   - ÷ Refresh effort required (1-10)
+   - = Priority score (higher = refresh first)
+
+3. **Keyword & Search Intent Refresh**
+
+   For each high-priority article:
+
+   **Current Keyword Analysis:**
+   - Original target keyword
+   - Current ranking position (if any)
+   - Search volume trend (growing, stable, declining)
+
+   **Updated Keyword Opportunities:**
+   - New related keywords that have emerged since publication
+   - Long-tail variations with lower competition
+   - Search intent shifts (informational → commercial, or vice versa)
+
+   **Semantic Keyword Additions:**
+   - LSI keywords to improve topical relevance
+   - Question-based keywords for FAQ sections
+   - Comparison keywords (if applicable to niche)
+
+4. **Content Update Roadmap**
+
+   For each article to refresh, specify:
+
+   **Quick Wins (30 minutes or less):**
+   - Update statistics and data points
+   - Add current year references
+   - Refresh examples or case studies
+   - Update internal links
+
+   **Medium Effort (1-2 hours):**
+   - Expand thin sections with more detail
+   - Add new H2/H3 sections based on current search intent
+   - Improve meta description and title tag
+   - Add FAQ section targeting People Also Ask questions
+
+   **Major Refresh (3+ hours):**
+   - Complete rewrite to match current best practices
+   - Add new media (images, video, infographics)
+   - Restructure for better readability and scannability
+   - Consolidate with related articles (content merging)
+
+5. **Competitive Gap Analysis**
+
+   For top 3-5 decaying articles:
+
+   **Competitor Content Audit:**
+   - What are competitors covering that you're missing?
+   - What's their content depth (word count, sections, media)?
+   - What's their publishing date (more recent = advantage)?
+   - What keywords are they ranking for that you've lost?
+
+   **Differentiation Opportunities:**
+   - Angles competitors aren't covering
+   - Unique insights or data you can add
+   - Better user experience elements (tools, calculators, templates)
+
+6. **Refresh Execution Plan**
+
+   **Month 1: Critical Decay Articles**
+   - Week 1: Identify and prioritize top 5 critical decay articles
+   - Week 2-3: Execute major refreshes (rewrite, expand, optimize)
+   - Week 4: Monitor rankings and traffic recovery
+
+   **Month 2: Moderate Decay Articles**
+   - Week 1-2: Medium effort updates (add sections, improve metadata)
+   - Week 3-4: Quick win updates (stat refreshes, link updates)
+
+   **Month 3: Enhancement & Monitoring**
+   - Add new content sections based on emerging keywords
+   - Implement internal linking improvements
+   - Set up monthly decay monitoring dashboard
+
+7. **Prevention Strategy**
+
+   **Ongoing Content Health Monitoring:**
+   - Monthly traffic and ranking checks for all articles
+   - Quarterly content audit (full inventory review)
+   - Annual comprehensive refresh cycle
+
+   **Content Maintenance Triggers:**
+   - Traffic drop >15% month-over-month
+   - Ranking drop >5 positions for target keyword
+   - Competitor publishes significantly better content
+   - Information becomes outdated (statistics, laws, best practices)
+
+   **Update Frequency Guidelines:**
+   - **Fast-moving niches** (tech, news, trends): Refresh every 3-4 months
+   - **Medium-paced niches** (marketing, business, health): Refresh every 6 months
+   - **Evergreen niches** (how-to guides, foundational concepts): Refresh every 12 months
+
+8. **Measurement & Success Metrics**
+
+   **Recovery Metrics:**
+   - Traffic recovery percentage (target: 70-90% of lost traffic)
+   - Ranking improvement for refreshed keywords
+   - CTR improvement from updated meta descriptions
+
+   **Engagement Metrics:**
+   - Time on page increase
+   - Bounce rate decrease
+   - Page views per session increase
+
+   **Conversion Metrics:**
+   - Improved conversion rate from organic traffic
+   - Increased email signups or sales from refreshed content
+
+**Important Notes:**
+- Content decay is natural — even the best content needs periodic refreshes
+- Focus refresh efforts on high-impact articles first (revenue, traffic)
+- Document what changes you make so you can measure what worked
+- Not all decay requires a full rewrite — sometimes small updates recover rankings`,
+  },
+  {
+    id: 'local-seo-optimizer',
+    title: 'Local SEO & Google Business Profile Optimizer',
+    slug: 'local-seo-google-business-optimizer',
+    description: 'Optimize your Google Business Profile, build local citations, and create location-specific landing pages to dominate local search results.',
+    metaDescription: 'Optimize Google Business Profile, build local citations, and create location landing pages. Copy free.',
+    category: 'seo-content',
+    tags: ['local-seo', 'google-business-profile', 'citations', 'local-marketing', 'maps'],
+    trending: false,
+    date: '2027-01-02',
+    relatedPromptIds: ['seo-strategy', 'keyword-opportunity-finder'],
+    promptText: `You are a local SEO specialist who helps businesses dominate local search results and Google Maps.
+
+Create a comprehensive local SEO optimization plan for:
+
+**Business Name:** {{BUSINESS_NAME}}
+**Business Type:** {{BUSINESS_TYPE}} (e.g., restaurant, dental clinic, law firm, retail store)
+**Primary Location:** {{CITY}}, {{STATE}}
+**Service Area:** {{SERVICE_AREA}} (cities/regions you serve)
+**Website:** {{WEBSITE}}
+**Current Google Business Profile Status:** {{GBP_STATUS}} (optimized, partially optimized, not claimed)
+
+**Deliverable: Complete Local SEO Optimization Plan**
+
+1. **Google Business Profile Optimization**
+
+   **Profile Completeness Audit:**
+   - Business name, category, address, phone (NAP consistency)
+   - Business hours (including holidays)
+   - Business description (750 characters, keyword-optimized)
+   - Services/products listed
+   - Photos (minimum 10, ideally 50+)
+   - Attributes (wheelchair accessible, wifi, payment methods)
+
+   **Optimization Actions:**
+   - **Primary Category:** Select most specific relevant category
+   - **Secondary Categories:** Add 3-5 additional relevant categories
+   - **Business Description:** Write compelling 750-character description with primary keyword, unique value proposition, and call-to-action
+   - **Services Section:** List all services with descriptions and pricing (if applicable)
+   - **Products Section:** Add products with images and prices (for retail/e-commerce)
+
+   **Photo Strategy:**
+   - **Cover Photo:** Professional, high-resolution, represents business best
+   - **Logo:** Clean, readable at small sizes
+   - **Interior Photos:** 5-10 images showing ambiance, layout, cleanliness
+   - **Exterior Photos:** 3-5 images showing storefront, signage, parking
+   - **Team Photos:** 3-5 images of staff (humanizes business)
+   - **Product/Service Photos:** 10-20 images of what you offer
+   - **Video:** 1-2 minute walkthrough or service demonstration
+
+   **Post Strategy:**
+   - Weekly GBP posts (offers, updates, events)
+   - Use keywords naturally in post content
+   - Include call-to-action buttons
+   - Add relevant photos to posts
+
+2. **NAP Consistency & Citation Building**
+
+   **NAP (Name, Address, Phone) Audit:**
+   - Verify NAP is identical across all platforms
+
+   **Citation Building Plan:**
+
+   **Tier 1: Core Directories (Must Have)**
+   - Google Business Profile
+   - Yelp
+   - Bing Places
+   - Apple Maps (via Apple Business Connect)
+   - Facebook Business Page
+   - Better Business Bureau (if applicable)
+
+   **Tier 2: Industry-Specific Directories**
+   - For restaurants: TripAdvisor, OpenTable, Zagat
+   - For healthcare: Healthgrades, Vitals, WebMD Doctor
+   - For legal: Avvo, Martindale, Justia
+   - For home services: Angi, HomeAdvisor, Thumbtack
+
+   **Tier 3: Local Directories**
+   - City/county business directories
+   - Chamber of Commerce
+   - Local news/business journals
+   - Neighborhood associations
+
+3. **Local Landing Page Strategy**
+
+   For each city/region in {{SERVICE_AREA}}, create a dedicated landing page:
+
+   **Page URL Structure:**
+   - {{WEBSITE}}/{{CITY}}-{{SERVICE}}
+
+   **Page Content Template:**
+   - **H1:** {{SERVICE}} in {{CITY}}, {{STATE}}
+   - **Opening Paragraph:** Mention city name naturally, state service offered, include local reference
+   - **Local Social Proof:** Customer testimonials from local residents
+   - **Local Keywords Integration:** "{{SERVICE}} {{CITY}}", "{{SERVICE}} near me"
+   - **Embedded Google Map:** Show business location with directions
+   - **Local-Specific FAQs:** Address location-specific questions
+   - **Schema Markup:** LocalBusiness schema with address and geo coordinates
+
+4. **Local Keyword Research**
+
+   **Keyword Categories:**
+   - **Primary Local Keywords:** "{{SERVICE}} {{CITY}}", "{{SERVICE}} {{STATE}}"
+   - **Long-Tail Local Keywords:** "best {{SERVICE}} in {{CITY}}", "affordable {{SERVICE}} {{CITY}}"
+   - **Question-Based Local Keywords:** "where to find {{SERVICE}} in {{CITY}}"
+
+5. **Local Link Building Strategy**
+
+   **Local Link Opportunities:**
+   - Sponsorship links (local sports teams, community events)
+   - Local media outreach (newspapers, business journals)
+   - Business partnership links (cross-promotions, associations)
+   - Community engagement (workshops, meetups, local content)
+
+6. **Review Management Strategy**
+
+   **Review Generation Plan:**
+   - Train staff to request reviews after positive interactions
+   - Provide review link via SMS or email within 1 hour
+   - Make it easy: one-click link to Google review form
+
+   **Review Response Strategy:**
+   - Respond to ALL reviews within 24-48 hours
+   - Thank positive reviewers by name
+   - Address negative reviews professionally
+
+   **Review Velocity Goal:**
+   - Target: 5-10 new reviews per month
+
+7. **Local SEO Tracking & Measurement**
+
+   **Monthly Tracking Dashboard:**
+   - Google Business Profile metrics (views, actions, photo views)
+   - Local search rankings for target keywords
+   - Citation tracking (active citations, NAP consistency)
+   - Review metrics (count, rating, velocity)
+   - Organic traffic from local search
+
+8. **90-Day Local SEO Action Plan**
+
+   **Days 1-30: Foundation**
+   - Week 1: Claim/optimize Google Business Profile
+   - Week 2: Build Tier 1 citations
+   - Week 3: Create 2-3 location-specific landing pages
+   - Week 4: Implement review generation process
+
+   **Days 31-60: Expansion**
+   - Week 5-6: Build Tier 2 industry-specific citations
+   - Week 7: Create remaining location landing pages
+   - Week 8: Launch local link building outreach
+   - Week 9: Add 20+ photos to Google Business Profile
+
+   **Days 61-90: Optimization**
+   - Week 10-11: Monitor rankings, adjust strategy
+   - Week 12: Analyze results, plan next quarter
+   - Ongoing: Weekly GBP posts, monthly review responses
+
+**Important Notes:**
+- Local SEO is a marathon, not a sprint — expect 60-90 days for significant results
+- NAP consistency is critical — even small inconsistencies hurt rankings
+- Reviews are your most powerful local ranking factor and social proof
+- Focus on your primary service area first, then expand to secondary areas`,
+  },
+  {
+    id: 'student-persona-mapper',
+    title: 'Student Persona & Learning Journey Mapper',
+    slug: 'student-persona-learning-journey',
+    description: 'Build detailed student personas and map their complete learning journey from discovery to course completion to reduce drop-off and increase engagement.',
+    metaDescription: 'Build student personas and map learning journeys to reduce drop-off and increase course completion. Copy free.',
+    category: 'course-creators',
+    tags: ['student-persona', 'learning-journey', 'course-design', 'student-experience', 'engagement'],
+    trending: true,
+    date: '2027-01-02',
+    relatedPromptIds: ['course-outline', 'quiz-question-generator', 'video-script-generator'],
+    promptText: `You are a learning experience designer specializing in student-centered course design and journey mapping.
+
+Create comprehensive student personas and learning journey maps for:
+
+**Course Topic:** {{TOPIC}}
+**Course Level:** {{LEVEL}} (beginner, intermediate, advanced)
+**Course Length:** {{LENGTH}} (e.g., 6 weeks, 12 modules)
+**Price Point:** {{PRICE}} (free, $50-200, $500+)
+**Primary Goal:** {{PRIMARY_GOAL}} (what students want to achieve)
+
+**Deliverable: Student Personas & Learning Journey Maps**
+
+1. **Student Persona Development**
+
+   Create 3-4 distinct student personas based on your target audience:
+
+   **Persona Template:**
+
+   **Persona 1: {{PERSONA_NAME}}**
+   
+   **Demographics:**
+   - Age range, occupation, income level, location type
+   
+   **Background:**
+   - Education level, current role/experience, technical proficiency, previous course experience
+   
+   **Goals & Motivations:**
+   - Primary goal, why they want this course, what success looks like, personal stakes
+   
+   **Pain Points & Objections:**
+   - Biggest frustration, previous failed attempts, concerns, time constraints
+   
+   **Learning Preferences:**
+   - Preferred learning style, format, pace, device
+   
+   **Buying Behavior:**
+   - Research process, decision triggers, price sensitivity, trust signals
+   
+   **Where They Spend Time:**
+   - Online communities, social media, content sources, influencers they follow
+
+   **Persona 2-4:** [Repeat for each distinct student type]
+
+2. **Learning Journey Mapping**
+
+   Map the complete student journey for each persona:
+
+   **Stage 1: AWARENESS (Discovery)**
+   - Student mindset, touchpoints, questions they're asking
+   - Content that captures them, success metrics
+
+   **Stage 2: CONSIDERATION (Evaluation)**
+   - Student mindset, touchpoints, questions they're asking
+   - Content that converts them, success metrics
+
+   **Stage 3: ENROLLMENT (Commitment)**
+   - Student mindset, touchpoints, questions they're asking
+   - Support that sets them up, success metrics
+
+   **Stage 4: LEARNING (Engagement)**
+   - Student mindset, touchpoints, questions they're asking
+   - Engagement strategies, success metrics
+
+   **Stage 5: COMPLETION (Achievement)**
+   - Student mindset, touchpoints, questions they're asking
+   - Support that drives completion, success metrics
+
+   **Stage 6: ADVOCACY (Loyalty)**
+   - Student mindset, touchpoints, actions they can take
+   - Success metrics
+
+3. **Drop-Off Risk Analysis**
+
+   Identify where students are most likely to drop out:
+
+   **Critical Drop-Off Points:**
+   
+   **Point 1: After Enrollment (Days 1-7)**
+   - Risk level, why, prevention strategies
+   
+   **Point 2: Middle of Course (Weeks 2-4)**
+   - Risk level, why, prevention strategies
+   
+   **Point 3: Before Completion (Final 20%)**
+   - Risk level, why, prevention strategies
+
+4. **Persona-Specific Course Customization**
+
+   Tailor course elements to each persona:
+   - Pacing, content depth, support level, bonus content, communication style
+
+5. **Learning Journey Optimization Plan**
+
+   **Quick Wins (First 30 Days):**
+   - Create welcome sequence, add progress tracking, set up community welcome
+
+   **Medium-Term (60-90 Days):**
+   - Build persona-specific emails, create alumni community, develop referral program
+
+   **Long-Term (Ongoing):**
+   - Gather student feedback, update personas, iterate journey
+
+6. **Measurement Framework**
+
+   **Journey Metrics to Track:**
+   - Awareness stage: traffic, opt-in rate, social engagement
+   - Consideration stage: conversion rate, free training attendance
+   - Learning stage: weekly active learners, completion rates
+   - Completion stage: course completion rate, certificate downloads
+   - Advocacy stage: testimonial rate, referral rate
+
+**Important Notes:**
+- Student personas should be based on real student research (surveys, interviews, analytics)
+- Learning journeys are not linear — students move back and forth between stages
+- Drop-off is normal — focus on reducing it, not eliminating it completely
+- Different personas need different journeys — don't force one-size-fits-all`,
+  },
+  {
+    id: 'course-sales-page-strategy',
+    title: 'Course Sales Page & Launch Strategy',
+    slug: 'course-sales-page-launch-strategy',
+    description: 'Write high-converting course sales page copy and design a complete launch strategy with email sequences, scarcity elements, and timeline planning.',
+    metaDescription: 'Write course sales pages and design launch strategies with email sequences and scarcity. Copy free.',
+    category: 'course-creators',
+    tags: ['sales-page', 'course-launch', 'copywriting', 'email-marketing', 'conversion'],
+    trending: false,
+    date: '2027-01-02',
+    relatedPromptIds: ['drip-email-campaign-architect', 'landing-page-copy', 'ad-copy'],
+    promptText: `You are a course launch strategist who has generated millions in revenue through high-converting sales pages and launch sequences.
+
+Create a complete course sales page and launch strategy for:
+
+**Course Name:** {{COURSE_NAME}}
+**Course Topic:** {{TOPIC}}
+**Course Description:** {{DESCRIPTION}} (brief overview of what students will learn)
+**Target Audience:** {{AUDIENCE}}
+**Course Price:** {{PRICE}}
+**Course Length:** {{LENGTH}} (e.g., 6 weeks, 12 modules, lifetime access)
+**Launch Type:** {{LAUNCH_TYPE}} (evergreen, open/close cart, webinar launch)
+**Existing Email List Size:** {{LIST_SIZE}}
+**Current Audience Relationship:** {{RELATIONSHIP}} (cold, warm, hot)
+
+**Deliverable: Complete Sales Page & Launch Strategy**
+
+1. **Course Sales Page Copy**
+
+   **Headline Section (Above the Fold)**
+   - Primary headline (6-12 words, benefit-focused, includes transformation)
+   - Subheadline (1-2 sentences clarifying what course is and who it's for)
+   - Hero visual recommendation
+   - Primary CTA button (action-oriented, low-friction)
+   - Trust indicator (money-back guarantee, student count, rating)
+
+   **Problem Section**
+   - Hook: "Sound familiar?"
+   - Pain points list (3-5 specific struggles)
+   - Agitation paragraph (emphasizing cost of inaction)
+
+   **Solution Section**
+   - Transition: "What if you could {{DREAM_OUTCOME}}?"
+   - Solution reveal (1-2 paragraphs)
+   - Course transformation promise (5-7 specific outcomes)
+
+   **Course Structure Section**
+   - Module breakdown with titles and key learnings
+   - Time commitment per module
+   - Bonus materials
+
+   **What's Included Section**
+   - Deliverables list (video lessons, resources, quizzes, community, certificate)
+   - Bonuses with value
+
+   **Social Proof Section**
+   - Student testimonials (3-5 with name, photo, specific result)
+   - Statistics (student count, completion rate, satisfaction)
+
+   **Instructor Bio Section**
+   - Credibility statement (2-3 paragraphs)
+   - Relevant experience, achievements, personal connection
+
+   **FAQ Section**
+   - Common objections and answers (5-8 questions)
+
+   **Guarantee Section**
+   - Risk reversal statement
+
+   **Pricing Section**
+   - Price presentation strategy
+   - Urgency/scarcity elements
+
+   **Final CTA Section**
+   - Closing summary
+   - Final CTA button
+
+2. **Launch Email Sequence**
+
+   **Pre-Launch Sequence (7-14 days before cart opens)**
+   - Email 1: Teaser
+   - Email 2: Problem agitation
+   - Email 3: Story/relatability
+   - Email 4: Solution preview
+   - Email 5: Early access offer
+
+   **Launch Sequence (Cart Open)**
+   - Email 6: Cart opens announcement
+   - Email 7: Social proof
+   - Email 8: FAQ/objection handling
+   - Email 9: Bonus spotlight
+   - Email 10: Scarcity alert
+
+   **Post-Launch Sequence (Cart Closing)**
+   - Email 11: Final hours urgency
+   - Email 12: Cart closed (with waitlist option)
+
+3. **Launch Timeline & Checklist**
+
+   **4 Weeks Before Launch:**
+   - Finalize content, write sales page, design graphics, write email sequence, set up automation
+
+   **3 Weeks Before Launch:**
+   - Build anticipation, send teaser email, create countdown graphics, set up payment
+
+   **2 Weeks Before Launch:**
+   - Send problem-agitation emails, share story content, host Q&A, prepare bonuses
+
+   **1 Week Before Launch:**
+   - Send early access email, final review, test links, schedule posts
+
+   **Launch Day:**
+   - Send announcement, post on social media, monitor sales page, respond to questions
+
+   **During Launch (Days 2-7):**
+   - Send daily emails, share social proof, address objections, track conversions
+
+   **Post-Launch:**
+   - Send final urgency emails, thank purchasers, analyze metrics, gather feedback
+
+4. **Scarcity & Urgency Strategy**
+
+   **Ethical Scarcity Types:**
+   - Real scarcity (limited spots, limited bonus availability)
+   - Real urgency (cart closing date, price increase, bonus expiration)
+
+   **Avoid Fake Scarcity:**
+   - False "only 3 spots left" when you have unlimited capacity
+   - Countdown timers that reset
+   - False deadlines that keep extending
+
+5. **Launch Metrics & Optimization**
+
+   **Pre-Launch Metrics:**
+   - Email list growth, open rates, click-through rates, social engagement
+
+   **Launch Metrics:**
+   - Sales page conversion rate (target: 2-5%), email conversion rate, average order value
+
+   **Post-Launch Metrics:**
+   - Total revenue vs. goal, customer acquisition cost, ROI, student satisfaction, refund rate
+
+6. **Launch Type Comparison**
+
+   **Evergreen Launch:** Automated, passive income, no deadlines
+   **Open/Cart Launch:** High urgency, community feeling, higher conversions
+   **Webinar Launch:** High engagement, immediate sales, builds authority
+   **Hybrid Approach:** Launch with open/cart, transition to evergreen
+
+**Important Notes:**
+- Focus on value and transformation, not just features
+- Social proof is critical — collect testimonials before launch if possible
+- Test your sales page and checkout flow before launch day
+- Launch is a process, not a single day — build anticipation over weeks
+- Always over-deliver to students — refunds and bad reviews cost more than they're worth`,
+  },
 ];
